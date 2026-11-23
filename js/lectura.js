@@ -19,7 +19,7 @@
     queue=[];
     var els=host.querySelectorAll('h2,h3,p,li,.myth,.notice');
     [].forEach.call(els,function(el){
-      if(el.closest('.read-bar')||el.closest('.btn-row'))return;
+      if(el.closest('.read-bar')||el.closest('.btn-row')||el.closest('.toc'))return;
       if(el.tagName==='LI'&&el.querySelector('li'))return;
       var t=(el.innerText||el.textContent).replace(/\s*\n+\s*/g,'. ').replace(/\.\s*\./g,'.').replace(/\s+/g,' ').trim();if(!t)return;
       (t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t]).forEach(function(s,i){if(s.trim())queue.push({el:el,t:s.trim(),first:i===0})});

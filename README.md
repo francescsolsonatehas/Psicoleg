@@ -10,6 +10,7 @@ Web de salut mental **en català, castellà i anglès**: fitxes psicoeducatives 
 - **Cerca i índex A-Z** (`cerca.html`): cerca a tot el web en cada idioma; l'índex es genera a `js/search/<idioma>.js` en compilar.
 - **Qui ho revisa i fonts** (`fonts-i-revisio.html`) i una línia de revisió al peu de fitxes i guies.
 - Mode clar/fosc, mida de text ajustable, lectura en veu alta, `prefers-reduced-motion`.
+- **Sortida ràpida** (botó o Esc dues vegades) a les pàgines de temes sensibles: la llista és `QUICK_EXIT` a `build/build.py` i el codi, a `js/sortida.js`. Cada fitxa de trastorn té un índex «En aquesta pàgina».
 
 Publicat amb GitHub Pages: https://francescsolsonatehas.github.io/Psicoleg/ (català), `/es/` (castellano), `/en/` (English).
 

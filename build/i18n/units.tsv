@@ -21,6 +21,15 @@ b54fb4	Canviar entre mode clar i fosc
 f048d5	<span#0>Ansietat i relacionats</span>
 74ea04	🌊 Trastorn d'ansietat generalitzada
 f92070	<strong>Informació, no diagnòstic</strong>Aquesta fitxa és informativa. Només un professional pot valorar la teva situació.
+ed0e53	En aquesta pàgina
+8b9e4b	<strong>En aquesta pàgina</strong>
+cade4d	<a#0>Què és</a>
+2460cd	<a#0>Símptomes</a>
+2b556d	<a#0>Mites</a>
+bde237	<a#0>Quan consultar</a>
+b3d56e	<a#0>Tractaments</a>
+d950b3	<a#0>Familiars i amics</a>
+7d2df5	<a#0>Fonts</a>
 6d461b	Què és
 a7b435	Totes les persones sentim ansietat de tant en tant. Quan la preocupació és constant, desproporcionada i interfereix en la feina, les relacions o el descans, pot tractar-se d'un trastorn d'ansietat generalitzada (TAG).
 2109de	<strong>Font principal:</strong> <a#0>Canal Salut: Ansietat</a> (en català)
@@ -195,6 +204,8 @@ ccba15	<a#0>NICE: Bipolar disorder: assessment and management (CG185)</a> <span#
 28e53e	Esgotament causat per un estrès laboral cronificat que no s'ha pogut gestionar.
 64b677	<span#0>Estrès i feina</span>
 8f4913	🔥 Burnout (esgotament professional)
+7c1e89	<a#0>Què sol ajudar</a>
+47bbc9	<a#0>Eines gratuïtes</a>
 3641e4	El burnout, o síndrome de desgast ocupacional, és el que pot aparèixer quan l'estrès a la feina es manté durant molt de temps i no es resol. L'Organització Mundial de la Salut (OMS) el descriu a la CIE-11 com un fenomen laboral, no com una malaltia ni un trastorn mental, i només el relaciona amb el context de la feina. No és el mateix que una setmana dura: l'esgotament es manté i canvia la manera de viure la feina. Els símptomes s'assemblen als de la depressió o l'ansietat i poden coincidir-hi, per això convé que ho valori un professional.
 a784d2	<strong>Font principal:</strong> <a#0>OMS: Burn-out an "occupational phenomenon": International Classification of Diseases</a> (en anglès)
 8a90be	Esgotament i sensació de no tenir energia, també després de descansar
@@ -1009,30 +1020,35 @@ dccc68	<span#0>Recursos</span>
 8fb740	Trobar ajuda
 44bb74	Telèfons i serveis per a diferents moments. Si dubtes, truca: ningú no et jutjarà.
 316285	<strong>Urgent: perill per a tu o per a algú altre</strong>No esperis. Truca ara.
-504fd4	Telèfons d'ajuda
+f28e21	Si estàs en perill ara
+bd8472	Si hi ha risc per a la vida o la integritat de qualsevol persona, no esperis.
 5c1d09	Risc immediat per a la vida o la integritat.
 3096b4	Línia de prevenció de la conducta suïcida
 de44b0	Gratuïta, confidencial i oberta 24 h tots els dies. Per a qui pensa a fer-se mal i per a familiars.
-4ce439	ANAR – infants i adolescents
-7c3a16	Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. També al 116 111. Familiars i centres escolars: 600 50 51 52.
-e3e534	Salut Respon (Catalunya)
-7df180	Atenció sanitària telefònica 24 h; orienta cap als serveis de salut.
-5da90f	Telèfon de l'Esperança
-fc1461	Suport emocional per escoltar i acompanyar (Barcelona).
-965408	Més serveis a Catalunya
-fab684	Prevenció del suïcidi de Barcelona
-71c692	Telèfon gratuït i confidencial, 24 h tots els dies, de l'Ajuntament de Barcelona amb la Fundació Ajuda i Esperança. Per a qui té pensaments de fer-se mal.
-fffcdf	Xat Joves de Barcelona
-aa3db5	Xat de suport emocional per WhatsApp, gratuït i confidencial, 24 h, per a joves de 14 a 25 anys. Servei de l'Ajuntament de Barcelona.
-d76655	Més serveis a tot Espanya
+80d32b	Vull parlar amb algú
+6d20f4	Per a un moment difícil, encara que no sigui una emergència.
 368bb2	Telèfon de l'Esperança (xarxa estatal)
 232f76	Orientació i suport en crisi emocional, 24 h tots els dies, gratuït i confidencial, atès per voluntariat.
-57d306	FAD Joventut
-cc6864	Orientació gratuïta sobre benestar emocional, conductes de risc i addiccions, per a joves i famílies. De dilluns a divendres, de 9 a 21 h.
-5fb2b0	Samaritans (en anglès)
-3a7582	Suport emocional gratuït per a persones que parlen anglès.
+5da90f	Telèfon de l'Esperança
+fc1461	Suport emocional per escoltar i acompanyar (Barcelona).
+fab684	Prevenció del suïcidi de Barcelona
+71c692	Telèfon gratuït i confidencial, 24 h tots els dies, de l'Ajuntament de Barcelona amb la Fundació Ajuda i Esperança. Per a qui té pensaments de fer-se mal.
 673061	Creu Roja Te Escucha
 85bc06	Suport psicosocial i emocional gratuït, anònim i confidencial, atès per voluntariat. Cada dia, de 10 a 14 h i de 16 a 20 h.
+5fb2b0	Samaritans (en anglès)
+3a7582	Suport emocional gratuït per a persones que parlen anglès.
+e3e534	Salut Respon (Catalunya)
+7df180	Atenció sanitària telefònica 24 h; orienta cap als serveis de salut.
+a93818	Joves i famílies
+44d786	Serveis pensats per a menors, adolescents i joves, i per a les seves famílies.
+4ce439	ANAR – infants i adolescents
+7c3a16	Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. També al 116 111. Familiars i centres escolars: 600 50 51 52.
+fffcdf	Xat Joves de Barcelona
+aa3db5	Xat de suport emocional per WhatsApp, gratuït i confidencial, 24 h, per a joves de 14 a 25 anys. Servei de l'Ajuntament de Barcelona.
+57d306	FAD Joventut
+cc6864	Orientació gratuïta sobre benestar emocional, conductes de risc i addiccions, per a joves i famílies. De dilluns a divendres, de 9 a 21 h.
+0afc2a	Per a un problema concret
+ddc584	Quan el que et preocupa és un tema específic: l'alimentació o la violència de gènere.
 88f20f	ACAB (Barcelona)
 a866d2	Associació contra l'Anorèxia i la Bulímia: orientació per a persones amb trastorns de la conducta alimentària i per a les seves famílies.
 2273d3	016 – violència de gènere

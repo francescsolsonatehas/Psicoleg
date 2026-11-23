@@ -16,6 +16,9 @@ NAV = [("index.html", "Inici"), ("trastorns.html", "Trastorns"), ("eines.html", 
 
 FOOT_EXTRA = [("pla.html", "El meu pla"), ("cerca.html", "Cerca i índex")]
 
+# Pàgines amb temes sensibles (violència, autolesions, trauma): hi surt el botó «Sortida ràpida».
+QUICK_EXIT = {"ajuda.html", "joves.html", "trastorns/autolesions-suicidi.html", "trastorns/estres-posttraumatic.html", "trastorns/tept-complex.html"}
+
 LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7d6e"/><stop offset="1" stop-color="#6c8ebf"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="url(#g)"/><path d="M20 28c-6-4-9-7.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3.500-3 7-9 11z" fill="#fff" opacity=".95"/></svg>'
 
 
@@ -23,6 +26,7 @@ def page(path, title, desc, body, current="", root="", extra_head="", ld=""):
     AC = ' aria-current="page"'
     nav = "".join(
         f'<li><a href="{root}{h}"{AC if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    qe = ' data-quick-exit' if path in QUICK_EXIT else ''
     foot_nav = "".join(f'<li><a href="{root}{h}">{t}</a></li>' for h, t in NAV + FOOT_EXTRA)
     url = BASE + path
     return f'''<!DOCTYPE html>
@@ -53,7 +57,7 @@ def page(path, title, desc, body, current="", root="", extra_head="", ld=""):
 <script>try{{var t=localStorage.getItem('psi-theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);var f=localStorage.getItem('psi-fs');if(f)document.documentElement.style.setProperty('--fs',f)}}catch(e){{}}</script>
 {ld}{extra_head}
 </head>
-<body>
+<body{qe}>
 <a class="skip" href="#main">Salta al contingut</a>
 <header class="site-header"><div class="container nav">
   <a class="brand" href="{root}index.html">{LOGO}<span>{NAME}</span></a>
@@ -87,6 +91,7 @@ def page(path, title, desc, body, current="", root="", extra_head="", ld=""):
 <script src="{root}js/i18n.js" defer></script>
 <script src="{root}js/main.js" defer></script>
 <script src="{root}js/lectura.js" defer></script>
+<script src="{root}js/sortida.js" defer></script>
 {{SCRIPTS}}
 </body>
 </html>'''
@@ -155,7 +160,7 @@ for c in CONDITIONS:
     extra = ''
     if c["slug"] == "burnout":
         extra = """
-  <h2>Eines gratuïtes per al burnout</h2>
+  <h2 id="eines-gratuites">Eines gratuïtes per al burnout</h2>
   <p>Totes són gratuïtes i no et demanen cap compte. Les teves dades es guarden només al teu dispositiu.</p>
   <h3>A aquest web</h3>
   <ul>
@@ -178,10 +183,17 @@ for c in CONDITIONS:
         return f'<li><a href="{e(u)}" rel="noopener">{e(t)}</a> <span class="muted">{LT[l]}</span></li>'
     t0, u0, l0 = c["sources"][0]
     main_src = f'<p class="muted" style="font-size:.9rem"><strong>Font principal:</strong> <a href="{e(u0)}" rel="noopener">{e(t0)}</a> {LT[l0]}</p>'
-    src_block = ('<div class="sources"><strong>Fonts d\'aquesta fitxa</strong>'
+    src_block = ('<div class="sources" id="fonts"><strong>Fonts d\'aquesta fitxa</strong>'
                  '<p>Aquesta fitxa és una síntesi divulgativa feta amb ajuda d\'IA a partir d\'aquestes fonts. No les substitueix: consulta-les per ampliar o contrastar la informació.</p>'
                  '<ul>' + "".join(src_item(*x) for x in c["sources"]) + '</ul>'
                  '<p>Classificacions de referència: CIE-11 i DSM-5-TR.</p></div>')
+    toc_items = [("que-es", "Què és"), ("simptomes", "Símptomes"), ("mites", "Mites"), ("quan-consultar", "Quan consultar"),
+                 ("tractaments", c.get("treatment_title", "Tractaments")), ("familiars", "Familiars i amics")]
+    if c["slug"] == "burnout":
+        toc_items.append(("eines-gratuites", "Eines gratuïtes"))
+    toc_items.append(("fonts", "Fonts"))
+    toc = ('<nav class="toc" aria-label="En aquesta pàgina"><strong>En aquesta pàgina</strong><ul>'
+           + "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc_items) + '</ul></nav>')
     body = f'''
 <section class="page-hero"><div class="container narrow">
   <p class="crumbs"><a href="../trastorns.html">← Tots els trastorns</a></p>
@@ -192,13 +204,14 @@ for c in CONDITIONS:
 <section style="padding-top:20px"><div class="container narrow article" data-read>
   {crisi}
   <div class="notice"><strong>Informació, no diagnòstic</strong>Aquesta fitxa és informativa. Només un professional pot valorar la teva situació.</div>
-  <h2>Què és</h2><p>{e(c["what"])}</p>
+  {toc}
+  <h2 id="que-es">Què és</h2><p>{e(c["what"])}</p>
   {main_src}
-  <h2>Símptomes habituals</h2>{li(c["symptoms"])}
-  <h2>Mites i realitats</h2>{mites}
-  <h2>Quan consultar un professional</h2><p>{e(c["when"])}</p>
-  <h2>{e(c.get("treatment_title", "Quins tractaments recomanen les guies clíniques"))}</h2><p>{e(c["treatment"])}</p>
-  <h2>Consells per a familiars i amics</h2>{li(c["family"])}{extra}
+  <h2 id="simptomes">Símptomes habituals</h2>{li(c["symptoms"])}
+  <h2 id="mites">Mites i realitats</h2>{mites}
+  <h2 id="quan-consultar">Quan consultar un professional</h2><p>{e(c["when"])}</p>
+  <h2 id="tractaments">{e(c.get("treatment_title", "Quins tractaments recomanen les guies clíniques"))}</h2><p>{e(c["treatment"])}</p>
+  <h2 id="familiars">Consells per a familiars i amics</h2>{li(c["family"])}{extra}
   <div class="btn-row"><a class="btn btn-primary" href="../ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="../eines.html">Eines d'autoajuda</a></div>
   {src_block}
   {review_note('../')}
@@ -813,22 +826,28 @@ body = f'''
 </div></section>
 <section style="padding-top:10px"><div class="container narrow">
   <div class="notice warn" id="urgent" role="alert"><strong>Urgent: perill per a tu o per a algú altre</strong>No esperis. Truca ara.</div>
-  <h2 style="margin-top:1.2em">Telèfons d'ajuda</h2>
+  <h2 id="perill" style="margin-top:1.2em">Si estàs en perill ara</h2>
+  <p class="muted">Si hi ha risc per a la vida o la integritat de qualsevol persona, no esperis.</p>
   {res("Emergències", "Risc immediat per a la vida o la integritat.", "112", "tel:112")}
   {res("Línia de prevenció de la conducta suïcida", "Gratuïta, confidencial i oberta 24 h tots els dies. Per a qui pensa a fer-se mal i per a familiars.", "024", "tel:024")}
-  {res("ANAR – infants i adolescents", "Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. També al 116 111. Familiars i centres escolars: 600 50 51 52.", "900 20 20 10", "tel:900202010", True)}
-  {res("Salut Respon (Catalunya)", "Atenció sanitària telefònica 24 h; orienta cap als serveis de salut.", "061", "tel:061", True)}
-  {res("Telèfon de l'Esperança", "Suport emocional per escoltar i acompanyar (Barcelona).", "93 414 48 48", "tel:934144848", True)}
 
-  <h2 style="margin-top:2em">Més serveis a Catalunya</h2>
-  {res("Prevenció del suïcidi de Barcelona", "Telèfon gratuït i confidencial, 24 h tots els dies, de l'Ajuntament de Barcelona amb la Fundació Ajuda i Esperança. Per a qui té pensaments de fer-se mal.", "900 92 55 55", "tel:900925555", True)}
-  {res("Xat Joves de Barcelona", "Xat de suport emocional per WhatsApp, gratuït i confidencial, 24 h, per a joves de 14 a 25 anys. Servei de l'Ajuntament de Barcelona.", "679 33 33 63", "https://wa.me/34679333363", True)}
-
-  <h2 style="margin-top:2em">Més serveis a tot Espanya</h2>
+  <h2 id="parlar" style="margin-top:2em">Vull parlar amb algú</h2>
+  <p class="muted">Per a un moment difícil, encara que no sigui una emergència.</p>
   {res("Telèfon de l'Esperança (xarxa estatal)", "Orientació i suport en crisi emocional, 24 h tots els dies, gratuït i confidencial, atès per voluntariat.", "717 003 717", "tel:717003717", True)}
-  {res("FAD Joventut", "Orientació gratuïta sobre benestar emocional, conductes de risc i addiccions, per a joves i famílies. De dilluns a divendres, de 9 a 21 h.", "900 16 15 15", "tel:900161515", True)}
-  {res("Samaritans (en anglès)", "Suport emocional gratuït per a persones que parlen anglès.", "900 525 100", "tel:900525100", True)}
+  {res("Telèfon de l'Esperança", "Suport emocional per escoltar i acompanyar (Barcelona).", "93 414 48 48", "tel:934144848", True)}
+  {res("Prevenció del suïcidi de Barcelona", "Telèfon gratuït i confidencial, 24 h tots els dies, de l'Ajuntament de Barcelona amb la Fundació Ajuda i Esperança. Per a qui té pensaments de fer-se mal.", "900 92 55 55", "tel:900925555", True)}
   {res("Creu Roja Te Escucha", "Suport psicosocial i emocional gratuït, anònim i confidencial, atès per voluntariat. Cada dia, de 10 a 14 h i de 16 a 20 h.", "900 107 917", "tel:900107917", True)}
+  {res("Samaritans (en anglès)", "Suport emocional gratuït per a persones que parlen anglès.", "900 525 100", "tel:900525100", True)}
+  {res("Salut Respon (Catalunya)", "Atenció sanitària telefònica 24 h; orienta cap als serveis de salut.", "061", "tel:061", True)}
+
+  <h2 id="joves" style="margin-top:2em">Joves i famílies</h2>
+  <p class="muted">Serveis pensats per a menors, adolescents i joves, i per a les seves famílies.</p>
+  {res("ANAR – infants i adolescents", "Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. També al 116 111. Familiars i centres escolars: 600 50 51 52.", "900 20 20 10", "tel:900202010", True)}
+  {res("Xat Joves de Barcelona", "Xat de suport emocional per WhatsApp, gratuït i confidencial, 24 h, per a joves de 14 a 25 anys. Servei de l'Ajuntament de Barcelona.", "679 33 33 63", "https://wa.me/34679333363", True)}
+  {res("FAD Joventut", "Orientació gratuïta sobre benestar emocional, conductes de risc i addiccions, per a joves i famílies. De dilluns a divendres, de 9 a 21 h.", "900 16 15 15", "tel:900161515", True)}
+
+  <h2 id="concret" style="margin-top:2em">Per a un problema concret</h2>
+  <p class="muted">Quan el que et preocupa és un tema específic: l'alimentació o la violència de gènere.</p>
   {res("ACAB (Barcelona)", "Associació contra l'Anorèxia i la Bulímia: orientació per a persones amb trastorns de la conducta alimentària i per a les seves famílies.", "93 454 91 09", "tel:934549109", True)}
   {res("016 – violència de gènere", "Informació i atenció, gratuïta i confidencial, 24 h, en 53 idiomes. La trucada no surt a la factura, però pot quedar al registre del telèfon: esborra-la si cal.", "016", "tel:016")}
 
