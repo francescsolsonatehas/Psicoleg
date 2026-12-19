@@ -28,7 +28,11 @@
     {k:'psi-panic',t:__('Registre de pànic'),dtm:true,ts:function(x){return x.t},f:function(x){return [[__('Intensitat'),__('màxim ')+x.i+'/100 · '+x.m+' min'],[__('Símptomes'),(x.s||[]).map(function(i){return SYM[i]}).join(', ')],[__('Situació'),x.c],[__('Temia que'),x.f],[__('Què vaig fer'),x.w]]}},
     {k:'psi-expo',t:__('Ansietat social · Jerarquia d\'exposició'),ts:function(x){return x.id},f:function(x){return [[__('Situació'),x.t],[__('Por esperada'),x.s+'/100'],[__('Estat'),x.done?(__('fet')+(x.after!=null?__(' · por real ')+x.after+'/100':'')):__('pendent')]]}},
     {k:'psi-soc-thoughts',t:__('Ansietat social · Registre de pensaments'),ts:function(x){return x.t},f:function(x){return [[__('Situació'),x.sit],[__('Predicció'),x.pred?x.pred+' ('+x.b1+'%)':''],[__('Distorsions'),(x.dist||[]).map(function(i){return DIST[i]}).join(', ')],[__('A favor'),x.f],[__('En contra'),x.a],[__('Alternatiu'),x.alt?x.alt+' ('+x.b2+'%)':'']]}},
-    {k:'psi-experiments',t:__('Ansietat social · Experiments conductuals'),ts:function(x){return x.id},f:function(x){return [[__('Experiment'),x.do],[__('Predicció'),x.pred+__(' · ansietat prevista ')+x.a1],[__('Resultat'),x.res!=null?x.res+__(' · ansietat real ')+x.a2:__('pendent')],[__('Après'),x.learn]]}}
+    {k:'psi-experiments',t:__('Ansietat social · Experiments conductuals'),ts:function(x){return x.id},f:function(x){return [[__('Experiment'),x.do],[__('Predicció'),x.pred+__(' · ansietat prevista ')+x.a1],[__('Resultat'),x.res!=null?x.res+__(' · ansietat real ')+x.a2:__('pendent')],[__('Après'),x.learn]]}},
+    {k:'psi-screen',t:__('Qüestionaris (PHQ-9, GAD-7 i CBI)'),ts:function(x){return x.t},f:function(x){
+      var C=window.PSI_CRIB,N={phq:'PHQ-9',gad:'GAD-7',cbi:'CBI'};
+      if(x.k==='cbi')return [[__('Qüestionari'),N.cbi],[__('Resultat'),C?C.CBI.filter(function(sc){return x.s&&x.s[sc.id]!=null}).map(function(sc){return sc.name+': '+x.s[sc.id]+'/100'}).join(' · '):'']];
+      var b=C&&C.TESTS[x.k]&&C.TESTS[x.k].bands[x.b];return [[__('Qüestionari'),N[x.k]||x.k],[__('Resultat'),x.s+(b?' · '+b[1]:'')]]}}
   ];
   var KEYS=SRC.map(function(s){return s.k});
 

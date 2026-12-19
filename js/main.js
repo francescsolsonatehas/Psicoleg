@@ -11,4 +11,5 @@
   document.getElementById('fs-down').addEventListener('click',function(){setFs(fs-.1)});
   var btn=document.getElementById('menu-btn'),menu=document.getElementById('menu');
   btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  [].forEach.call(document.querySelectorAll('[data-print]'),function(b){b.addEventListener('click',function(){window.print()})});
 })();

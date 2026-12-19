@@ -1,4 +1,4 @@
-name: Enllaços i traduccions
+name: Enllaços, traduccions i proves
 
 on:
   push:
@@ -25,6 +25,11 @@ jobs:
           git diff --exit-code --stat || (echo "Les pàgines generades no coincideixen amb el codi font: executa python3 build/build.py i fes commit." && exit 1)
       - name: Enllaços interns, ancores i telèfons
         run: python3 scripts/check-links.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Proves (qüestionaris, detecció de crisi i estructura de les pàgines)
+        run: node --test tests/*.test.js
       - name: Enllaços externs (només setmanal o manual)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/check-links.py --external

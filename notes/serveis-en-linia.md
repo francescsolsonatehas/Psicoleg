@@ -22,7 +22,7 @@ Abans de publicar qualsevol número, truca-hi o comprova la web oficial: els hor
 - ⚠ **Obro Feel:** xat emocional per a joves de 14 anys o més, de la Fundació Ajuda i Esperança. No s'ha trobat l'horari.
 - ⚠ **Joves en Xat: Ajuda en Crisi:** missatgeria 24 h, segons la Diputació. No se sap si és el mateix servei que el Xat Joves.
 - ✔ **Konsulta'm** (12–22, +22 i +65): gratuït, sense cita, **però presencial**.
-- ⚠ **Telèfon de l'Esperança:** 93 414 48 48 no confirmat. També consten el 682 900 500 (24 h, directori sense data) i el 717 003 717 (confirmat, vegeu Espanya).
+- ⚠ **Telèfon de l'Esperança:** 93 414 48 48 no confirmat (retirat del web el 18/12/2026; s'hi manté el 717 003 717). També consten el 682 900 500 (24 h, directori sense data) i el 717 003 717 (confirmat, vegeu Espanya).
 - ⚠ **Psicologia Sense Fronteres Catalunya:** atenció individual en línia gratuïta, amb cita. Font antiga.
 - ⚠ **Intress:** psicoteràpia en línia (caf@intress.org). Font antiga.
 - ⚠ **Línia d'acompanyament emocional del Vallès Occidental:** 900 293 534, de 9 a 21 h. Font antiga.

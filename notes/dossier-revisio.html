@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><title>Dossier de revisió professional · Psicòleg</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><style>
+body{font-family:Georgia,'Times New Roman',serif;line-height:1.5;color:#111;max-width:860px;margin:2em auto;padding:0 1.2em}
+h1{font-size:2rem;margin:0 0 .2em}h2{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.2em;margin-top:2.2em}
+h3{font-size:1.2rem;margin:1.6em 0 .3em}h4{font-size:1rem;margin:1.1em 0 .2em;text-transform:uppercase;letter-spacing:.04em;color:#444}
+p,li{font-size:.98rem}.meta,.muted{color:#555;font-size:.88rem}.lead{font-style:italic}
+code{font-family:Menlo,monospace;font-size:.85em;background:#f1f1ee;padding:1px 4px}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.88rem}th,td{border:1px solid #999;padding:5px 7px;vertical-align:top;text-align:left}th{background:#eee}
+.tag,.pri{font-size:.7rem;font-weight:700;border:1px solid #555;border-radius:99px;padding:1px 8px;vertical-align:middle;font-family:Arial,sans-serif}.pri{background:#111;color:#fff}
+.alert{border-left:4px solid #b3261e;background:#fdf1f0;padding:8px 12px;margin:.8em 0}
+.flags{border-left:4px solid #888;background:#f5f5f2;padding:6px 12px;margin:.8em 0;font-size:.9rem}
+.rev{border:1.5px solid #333;border-radius:6px;padding:8px 12px;margin:1em 0 .4em;font-size:.9rem;page-break-inside:avoid}
+.line{display:block;border-bottom:1px solid #999;height:1.4em}
+.fitxa{page-break-before:always}.fitxa:first-of-type{page-break-before:auto}
+nav.toc ul{columns:2}nav.toc li{font-size:.9rem}
+@media print{body{margin:0;max-width:none;padding:0}a{color:#000;text-decoration:none}h2{page-break-before:always}h2:first-of-type{page-break-before:auto}}
+</style></head><body>
+<h1>Dossier de revisió professional</h1>
+<p class="lead">Web «Psicòleg»: informació i eines d'autoajuda en salut mental, en català, castellà i anglès</p>
+<table>
+<tr><th>Versió del contingut</th><td>commit <code>0421378</code> · generat el 2026-12-19</td></tr>
+<tr><th>Codi i textos</th><td><a href="https://github.com/francescsolsonatehas/Psicoleg">https://github.com/francescsolsonatehas/Psicoleg</a> (públic)</td></tr>
+<tr><th>Web</th><td>Ara mateix no està publicat. Tot el contingut a revisar és en aquest document, sense necessitat de veure el web.</td></tr>
+<tr><th>Volum</th><td>Uns 14.411 mots (32 pàgines A4 aproximadament).</td></tr>
+</table>
+<nav class="toc"><ul><li><a href="#s-context">1. Context i què es demana</a></li><li><a href="#s-prioritats">2. Prioritats</a></li><li><a href="#s-criteris">3. Criteris de revisió</a></li><li><a href="#s-fitxes">4. Fitxes de trastorns (22)</a></li><li><a href="#s-cribratges">5. Qüestionaris (PHQ-9, GAD-7, CBI)</a></li><li><a href="#s-assistent">6. Assistent d'IA</a></li><li><a href="#s-ajuda">7. Trobar ajuda</a></li><li><a href="#s-guies">8. Guies</a></li><li><a href="#s-eines">9. Eines i pla personal</a></li><li><a href="#s-preguntes">10. Preguntes concretes</a></li></ul></nav>
+
+<h2 id="s-context">1. Context i què es demana</h2>
+<p><b>Què és.</b> Un web de psicoeducació i autoajuda per al públic general, sense comptes ni cookies: les dades dels registres es guarden només al navegador de la persona. Inclou fitxes de 22 trastorns i condicions, eines d'autoajuda (respiració, grounding, relaxació, registres d'ànim, son i pànic, teràpia cognitivo-conductual per a la depressió i l'ansietat social), tres qüestionaris orientatius, guies per parlar-ne i demanar ajuda, un pla personal i un assistent d'IA opcional.</p>
+<p><b>Principis de disseny.</b> No substitueix un professional ni un tractament; no diagnostica; sempre hi ha visible una barra amb el 112 i el 024; els resultats dels qüestionaris són orientatius.</p>
+<p><b>Com s'ha elaborat.</b> Els textos els ha redactat una eina d'intel·ligència artificial a partir de fonts públiques (OMS, Canal Salut, NHS, NICE, NIMH, MedlinePlus, INSST i altres). Cada fitxa cita les fonts amb enllaç. Les versions en castellà i anglès són traduccions fetes amb la mateixa eina. <b>Cap professional sanitari no n'ha revisat encara el contingut</b>: el web ho indica així a totes les fitxes.</p>
+<p><b>Què demanem.</b> Una revisió des de la psicologia clínica (i, per als fàrmacs, la psiquiatria) de: la correcció i la prudència del contingut, els riscos per a persones vulnerables, el llenguatge (clar, sense estigma), les omissions importants i els límits que cal dir. No cal revisar el codi.</p>
+<p><b>Què lliurem i què us demanem.</b> Els comentaris sobre aquest document (Word, PDF o paper); un abast clar (què heu revisat i què no); i, si accepteu constar-hi, nom, càrrec, número de col·legiat/da i data de revisió, que el web mostrarà. Les correccions les incorporem nosaltres.</p>
+
+<h2 id="s-prioritats">2. Prioritats</h2>
+<p>Podeu començar pel que té més risc o més mencions de medicació.</p>
+<table><tr><th>Prioritat 1</th><td><a href="#f-ansietat-generalitzada">Trastorn d&#x27;ansietat generalitzada</a> · <a href="#f-trastorn-de-panic">Trastorn de pànic i agorafòbia</a> · <a href="#f-estres-posttraumatic">Trastorn d&#x27;estrès posttraumàtic (TEPT)</a> · <a href="#f-depressio">Depressió</a> · <a href="#f-trastorn-bipolar">Trastorn bipolar</a> · <a href="#f-burnout">Burnout (esgotament professional)</a> · <a href="#f-trastorns-alimentaris">Trastorns de la conducta alimentària</a> · <a href="#f-esquizofrenia">Esquizofrènia i trastorns psicòtics</a> · <a href="#f-autolesions-suicidi">Autolesions i pensaments suïcides</a> · <a href="#q-phq">PHQ-9</a> · <a href="#q-gad">GAD-7</a> · <a href="#q-cbi">CBI</a> · <a href="#a-assistent">Assistent d'IA</a> · <a href="#h-ajuda">Trobar ajuda</a> · <a href="#h-calma">Calma't ara</a></td></tr>
+<tr><th>Prioritat 2</th><td><a href="#f-ansietat-social">Trastorn d&#x27;ansietat social</a> · <a href="#f-toc">Trastorn obsessivocompulsiu (TOC)</a> · <a href="#f-trastorn-limit-personalitat">Trastorn límit de la personalitat</a> · <a href="#f-tdah">TDAH (Trastorn per dèficit d&#x27;atenció i hiperactivitat)</a> · <a href="#f-trastorn-espectre-autista">Trastorn de l&#x27;espectre autista (TEA)</a> · <a href="#f-addiccions">Addiccions i consum problemàtic</a> · <a href="#f-insomni">Insomni i problemes de son</a> · <a href="#f-dol">Dol i pèrdues</a> · <a href="#f-fobies">Fòbies específiques</a> · <a href="#f-tept-complex">TEPT complex i trauma continuat</a> · <a href="#f-ansietat-per-la-salut">Ansietat per la salut (hipocondria)</a> · <a href="#f-trastorns-del-son">Altres trastorns del son (apnea, somnolència, malsons)</a> · <a href="#f-trastorns-alimentaris-per-edats">Trastorns alimentaris per etapes de la vida</a> · <a href="#s-guies">Guies</a> · <a href="#s-eines">Eines i pla</a></td></tr></table>
+
+<h2 id="s-criteris">3. Criteris de revisió</h2>
+<ul><li><b>Correcció:</b> les definicions, els símptomes i els tractaments coincideixen amb la pràctica clínica i amb les fonts citades?</li>
+<li><b>Prudència:</b> els termes i xifres (durades, freqüències, llindars) són defensables? Hi ha afirmacions massa categòriques?</li>
+<li><b>Seguretat:</b> hi ha res que pugui fer mal a una persona vulnerable (mètodes, normalització de conductes de risc, falses tranquil·litzacions)? Els missatges de crisi són adequats?</li>
+<li><b>Llenguatge:</b> és clar, respectuós i sense estigma? El nivell és accessible?</li>
+<li><b>Derivació:</b> es diu bé quan i a qui consultar? Es respecta que el diagnòstic i la medicació són de professionals?</li>
+<li><b>Omissions:</b> falta alguna cosa important en cada fitxa?</li>
+<li><b>Fonts:</b> són adequades i actuals? Falta una guia clínica de referència?</li></ul>
+
+<h2 id="s-fitxes">4. Fitxes de trastorns i condicions (22)</h2>
+<section class="fitxa" id="f-ansietat-generalitzada">
+<h3>🌊 Trastorn d&#x27;ansietat generalitzada <span class="tag">Ansietat i relacionats</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/ansietat-generalitzada.html</code> (també en castellà i anglès)</p>
+<p class="lead">Preocupació excessiva i difícil de controlar, la major part dels dies, durant mesos.</p>
+<div class="flags"><b>Xifres i terminis que apareixen:</b> més de sis mesos</div>
+<h4>Què és</h4><p>Totes les persones sentim ansietat de tant en tant. Quan la preocupació és constant, desproporcionada i interfereix en la feina, les relacions o el descans, pot tractar-se d&#x27;un trastorn d&#x27;ansietat generalitzada (TAG).</p>
+<h4>Símptomes habituals</h4><ul><li>Preocupació constant per molts temes (salut, feina, família, diners)</li><li>Inquietud, sensació d&#x27;estar «al límit»</li><li>Cansament i dificultat per concentrar-se</li><li>Tensió muscular, mal de cap o problemes digestius</li><li>Dificultat per agafar el son o son poc reparador</li><li>Irritabilitat</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Només cal «deixar de pensar-hi».<br><b>Realitat:</b> L&#x27;ansietat no és una qüestió de voluntat. Hi ha tractaments eficaços i habilitats que s&#x27;aprenen.</li><li><b>Mite:</b> L&#x27;ansietat sempre és dolenta.<br><b>Realitat:</b> És una resposta natural que ens protegeix. Es converteix en problema quan és intensa, constant i desproporcionada.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si la preocupació t&#x27;ocupa gran part del dia, et costa funcionar amb normalitat o fa més de sis mesos que dura, consulta amb el teu metge de família o un psicòleg.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Les guies clíniques recomanen com a primera opció la teràpia cognitivo-conductual (TCC), que ensenya a gestionar les preocupacions. En alguns casos el professional pot valorar també tractament farmacològic. La decisió sempre és d&#x27;un professional sanitari.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Escolta sense minimitzar («no és per tant»).</li><li>Evita donar-li la raó en cada por, però també forçar-lo a enfrontar-s&#x27;hi de cop.</li><li>Anima&#x27;l a demanar ajuda i ofereix-te a acompanyar-lo a la primera visita.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/a/ansietat/">Canal Salut: Ansietat</a> <span class="muted">(en català)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/generalised-anxiety-disorder/overview/">NHS: Generalised anxiety disorder (GAD)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/cg113">NICE: Generalised anxiety disorder and panic disorder in adults (CG113)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders">OMS: Anxiety disorders</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-trastorn-de-panic">
+<h3>💨 Trastorn de pànic i agorafòbia <span class="tag">Ansietat i relacionats</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/trastorn-de-panic.html</code> (també en castellà i anglès)</p>
+<p class="lead">Atacs de pànic inesperats i por que tornin a passar.</p>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> medicació</div>
+<h4>Què és</h4><p>Un atac de pànic és una onada intensa de por que arriba al seu punt màxim en pocs minuts. Quan es repeteixen i genera por constant a patir-ne un altre, parlem de trastorn de pànic. Pot anar acompanyat d&#x27;evitar llocs o situacions (agorafòbia).</p>
+<h4>Símptomes habituals</h4><ul><li>Palpitacions, ofec, pressió al pit</li><li>Marejos, formigueig, sudoració o tremolors</li><li>Sensació d&#x27;irrealitat o de perdre el control</li><li>Por de «tornar-se boig» o de morir (tot i que l&#x27;atac no és perillós en si mateix)</li><li>Evitar llocs on s&#x27;han tingut atacs</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Un atac de pànic pot provocar un infart.<br><b>Realitat:</b> L&#x27;atac és molt desagradable però no és perillós. Si és la primera vegada o tens dubtes, consulta sempre un metge per descartar causes físiques.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si has tingut un atac de pànic per primera vegada, consulta per descartar causes físiques. Si es repeteixen o comencen a limitar la teva vida, busca ajuda professional.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>La TCC amb exposició gradual i tècniques de respiració i interpretació de les sensacions és el tractament amb més evidència. El professional pot valorar també medicació.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Durant l&#x27;atac, mantén la calma, parla amb veu suau i recorda-li que passarà.</li><li>No l&#x27;ajudis a evitar-ho tot: l&#x27;evitació manté el problema.</li><li>Respecta el seu ritme en l&#x27;exposició gradual.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/mental-health/conditions/panic-disorder/">NHS: Panic disorder</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/cg113">NICE: Generalised anxiety disorder and panic disorder in adults (CG113)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/publications/panic-disorder-when-fear-overwhelms">NIMH: Panic Disorder: What You Need to Know</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/panicdisorder.html">MedlinePlus: Trastorno de pánico</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-ansietat-social">
+<h3>🫥 Trastorn d&#x27;ansietat social <span class="tag">Ansietat i relacionats</span></h3>
+<p class="meta">Pàgina: <code>trastorns/ansietat-social.html</code> (també en castellà i anglès)</p>
+<p class="lead">Por intensa a ser jutjat o avergonyit en situacions socials.</p>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> medicació</div>
+<h4>Què és</h4><p>Va més enllà de la timidesa. Hi ha una por persistent a ser avaluat negativament, que porta a evitar situacions com parlar en públic, conèixer gent o menjar davant dels altres.</p>
+<h4>Símptomes habituals</h4><ul><li>Por intensa abans i durant situacions socials</li><li>Roseguera, sudoració, tremolor, veu tremolosa</li><li>Anticipar l&#x27;escena durant dies</li><li>Evitar situacions o suportar-les amb gran malestar</li><li>Autocrítica després d&#x27;una interacció</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> És només timidesa.<br><b>Realitat:</b> La timidesa és un tret de caràcter. L&#x27;ansietat social causa un malestar significatiu i limita la vida.</li></ul>
+<h4>Quan consultar un professional</h4><p>Quan la por t&#x27;impedeix estudiar, treballar, fer amistats o participar en activitats que t&#x27;agradarien.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>La TCC centrada en pensaments i exposició gradual a les situacions temudes. També es pot valorar medicació.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>No l&#x27;obliguis a exposar-se de cop.</li><li>Celebra els petits avenços.</li><li>Evita burlar-te o etiquetar-lo de «vergonyós».</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/mental-health/conditions/social-anxiety/">NHS: Social anxiety (social phobia)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/cg159">NICE: Social anxiety disorder: recognition, assessment and treatment (CG159)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness">NIMH: Social Anxiety Disorder: What You Need to Know</a> <span class="muted">(en anglès)</span></li><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/a/ansietat/">Canal Salut: Ansietat</a> <span class="muted">(en català)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-toc">
+<h3>🔁 Trastorn obsessivocompulsiu (TOC) <span class="tag">Ansietat i relacionats</span></h3>
+<p class="meta">Pàgina: <code>trastorns/toc.html</code> (també en castellà i anglès)</p>
+<p class="lead">Pensaments intrusius (obsessions) i rituals (compulsions) que alleugen l&#x27;angoixa breument.</p>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> fàrmacs, inhibidors de la recaptació de serotonina</div>
+<h4>Què és</h4><p>Les obsessions són pensaments, imatges o impulsos no desitjats que provoquen angoixa. Les compulsions són conductes o actes mentals repetits per reduir-la. Ocupa molt de temps i interfereix en la vida diària.</p>
+<h4>Símptomes habituals</h4><ul><li>Pors de contaminació, d&#x27;errors, de fer mal o de tenir «pensaments terribles»</li><li>Rentar-se, comprovar, ordenar o repetir de forma excessiva</li><li>Necessitat de simetria o exactitud</li><li>Rituals mentals (comptar, resar, repetir frases)</li><li>Demanar tranquil·litat constantment</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> El TOC és ser molt ordenat.<br><b>Realitat:</b> Ser ordenat és un tret. El TOC provoca sofriment i no és un gust.</li><li><b>Mite:</b> Tenir pensaments intrusius vol dir que ets perillós.<br><b>Realitat:</b> Són molt comuns. En el TOC tenen un pes desproporcionat, però no signifiquen res sobre qui ets.</li></ul>
+<h4>Quan consultar un professional</h4><p>Quan els rituals ocupen més d&#x27;una hora al dia, generen malestar o limiten la vida.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>La TCC amb exposició i prevenció de resposta és el tractament de primera línia. Els fàrmacs inhibidors de la recaptació de serotonina poden ser útils en alguns casos, sempre amb prescripció.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>No participis en els rituals ni donis tranquil·litat repetida: sense voler, els reforça.</li><li>Mostra empatia sense judici.</li><li>Facilita l&#x27;accés a un especialista en TOC.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/t/trastorn-obsessivocompulsiu-toc/">Canal Salut: Trastorn obsessivocompulsiu (TOC)</a> <span class="muted">(en català)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/overview/">NHS: Obsessive compulsive disorder (OCD)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/treatment/">NHS: Treatment of OCD</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/cg31">NICE: Obsessive-compulsive disorder and body dysmorphic disorder: treatment (CG31)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd">NIMH: Obsessive-Compulsive Disorder (OCD)</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-estres-posttraumatic">
+<h3>⚡ Trastorn d&#x27;estrès posttraumàtic (TEPT) <span class="tag">Trauma i dol</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/estres-posttraumatic.html</code> (també en castellà i anglès)</p>
+<p class="lead">Reaccions persistents després d&#x27;una experiència traumàtica.</p>
+<h4>Què és</h4><p>Pot aparèixer després d&#x27;haver viscut o presenciat un esdeveniment amenaçador (accident, agressió, violència, guerra, pèrdua sobtada). El cos i la ment es queden en «alerta» mesos o anys després.</p>
+<h4>Símptomes habituals</h4><ul><li>Records o malsons recurrents</li><li>Evitar persones, llocs o converses relacionades</li><li>Hipervigilància, ensurts, irritabilitat</li><li>Emocions apagades o sensació de desconnexió</li><li>Culpa o pensaments negatius sobre un mateix o el món</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Només els soldats pateixen TEPT.<br><b>Realitat:</b> Qualsevol persona exposada a un trauma pot desenvolupar-lo.</li><li><b>Mite:</b> Cal «superar-ho» sol.<br><b>Realitat:</b> Les persones es poden recuperar amb el suport i tractament adequats.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si més d&#x27;un mes després d&#x27;un fet traumàtic els símptomes continuen o empitjoren, o si afecten la teva vida.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Teràpies centrades en el trauma (TCC centrada en el trauma, EMDR) són les que tenen més evidència. Han de ser dutes per professionals formats.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>No pressionis perquè expliqui el que va passar.</li><li>Ofereix un entorn previsible i segur.</li><li>Cuida&#x27;t tu també: acompanyar un trauma desgasta.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/overview/">NHS: PTSD (post-traumatic stress disorder)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/treatment/">NHS: Treatment of PTSD</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/ng116">NICE: Post-traumatic stress disorder (NG116)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/topics/post-traumatic-stress-disorder-ptsd">NIMH: Traumatic Events and Post-Traumatic Stress Disorder (PTSD)</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/posttraumaticstressdisorder.html">MedlinePlus: Trastorno de estrés postraumático</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-depressio">
+<h3>🌧️ Depressió <span class="tag">Estat d&#x27;ànim</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/depressio.html</code> (també en castellà i anglès)</p>
+<p class="lead">Tristesa persistent o pèrdua d&#x27;interès que afecta la vida diària.</p>
+<div class="alert"><b>Punt d'atenció.</b> Valoreu el llindar de dues setmanes, els tractaments segons gravetat i el missatge sobre el pensament de mort.</div>
+<div class="flags"><b>Xifres i terminis que apareixen:</b> més de dues setmanes<br><b>Menciona medicació o tractament mèdic:</b> antidepressius</div>
+<h4>Què és</h4><p>La depressió és més que estar trist uns dies. És un trastorn de l&#x27;estat d&#x27;ànim que afecta la forma de sentir, pensar i actuar, i que dura setmanes o mesos.</p>
+<h4>Símptomes habituals</h4><ul><li>Tristesa o buit la major part del dia</li><li>Pèrdua d&#x27;interès o plaer en les activitats</li><li>Canvis en la gana, el pes o el son</li><li>Cansament i manca d&#x27;energia</li><li>Sentiments de culpa o d&#x27;inutilitat</li><li>Dificultat per concentrar-se o decidir</li><li>Pensaments de mort o de no voler viure (veure l&#x27;apartat d&#x27;ajuda urgent)</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> És debilitat o falta de voluntat.<br><b>Realitat:</b> És un problema de salut amb causes biològiques, psicològiques i socials.</li><li><b>Mite:</b> Si tens una vida «bona», no pots estar deprimit.<br><b>Realitat:</b> La depressió pot aparèixer sense un motiu aparent.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si els símptomes duren més de dues setmanes i afecten la teva vida. Si tens pensaments de fer-te mal, demana ajuda immediatament (112 / 024).</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Segons la gravetat: psicoteràpia (TCC, activació conductual, teràpia interpersonal), antidepressius o una combinació. L&#x27;exercici, la rutina del son i el suport social ajuden com a complement.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Escolta sense intentar «animar» a la força.</li><li>Proposa petites activitats compartides, sense exigir.</li><li>Pren seriosament qualsevol comentari sobre no voler viure i pregunta-li directament amb calma.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/d/depressio/">Canal Salut: Depressió</a> <span class="muted">(en català)</span></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/depression">OMS: Depressive disorder (depression)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/ng222">NICE: Depression in adults: treatment and management (NG222)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/clinical-depression/overview/">NHS: Depression in adults</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-trastorn-bipolar">
+<h3>🎢 Trastorn bipolar <span class="tag">Estat d&#x27;ànim</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/trastorn-bipolar.html</code> (també en castellà i anglès)</p>
+<p class="lead">Alternança d&#x27;episodis d&#x27;ànim elevat (mania/hipomania) i de depressió.</p>
+<div class="alert"><b>Punt d'atenció.</b> Esmenta fàrmacs: convé que ho miri també un psiquiatre. Valoreu l&#x27;avís de no abandonar la medicació sense consultar.</div>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> estabilitzadors, medicació</div>
+<h4>Què és</h4><p>Es caracteritza per canvis marcats de l&#x27;estat d&#x27;ànim i de l&#x27;energia. Els episodis d&#x27;eufòria o irritabilitat intensa s&#x27;alternen amb episodis depressius, amb períodes d&#x27;estabilitat entremig.</p>
+<h4>Símptomes habituals</h4><ul><li>Períodes amb molta energia, poc son i molta activitat</li><li>Idees grandioses, parla accelerada, impulsivitat</li><li>Despeses o conductes de risc</li><li>Períodes depressius amb tristesa i falta d&#x27;energia</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Són canvis d&#x27;humor normals.<br><b>Realitat:</b> Els episodis bipolars són més intensos i duradors i afecten el funcionament.</li><li><b>Mite:</b> Amb medicació ja no cal teràpia.<br><b>Realitat:</b> La psicoeducació i la rutina són pilars del tractament.</li></ul>
+<h4>Quan consultar un professional</h4><p>Consulta amb un psiquiatre si has notat períodes amb energia i activitat inusualment alts o canvis d&#x27;humor marcats.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>El tractament habitual combina estabilitzadors de l&#x27;ànim prescrits per psiquiatria amb psicoeducació i regularitat de rutines (son, horaris). No s&#x27;ha d&#x27;abandonar la medicació sense consultar el professional.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Aprèn a reconèixer els senyals d&#x27;alerta d&#x27;un nou episodi.</li><li>Evita discutir idees durant un episodi maníac.</li><li>Ajuda a mantenir horaris regulars de son.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/t/trastorn-bipolar/">Canal Salut: Trastorn bipolar</a> <span class="muted">(en català)</span></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/bipolar-disorder">OMS: Bipolar disorder</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/cg185">NICE: Bipolar disorder: assessment and management (CG185)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/bipolar-disorder/overview/">NHS: Bipolar disorder</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-burnout">
+<h3>🔥 Burnout (esgotament professional) <span class="tag">Estrès i feina</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/burnout.html</code> (també en castellà i anglès)</p>
+<p class="lead">Esgotament causat per un estrès laboral cronificat que no s&#x27;ha pogut gestionar.</p>
+<div class="alert"><b>Punt d'atenció.</b> La CIE-11 el defineix com a fenomen ocupacional, no com a malaltia ni trastorn mental; la fitxa ho segueix. Valoreu el to i la derivació. Té un bloc d&#x27;eines gratuïtes.</div>
+<h4>Què és</h4><p>El burnout, o síndrome de desgast ocupacional, és el que pot aparèixer quan l&#x27;estrès a la feina es manté durant molt de temps i no es resol. L&#x27;Organització Mundial de la Salut (OMS) el descriu a la CIE-11 com un fenomen laboral, no com una malaltia ni un trastorn mental, i només el relaciona amb el context de la feina. No és el mateix que una setmana dura: l&#x27;esgotament es manté i canvia la manera de viure la feina. Els símptomes s&#x27;assemblen als de la depressió o l&#x27;ansietat i poden coincidir-hi, per això convé que ho valori un professional.</p>
+<h4>Símptomes habituals</h4><ul><li>Esgotament i sensació de no tenir energia, també després de descansar</li><li>Distància mental respecte de la feina: cinisme, negativitat o desmotivació</li><li>Sensació de ser menys eficaç, de no arribar a res o de fer-ho tot malament</li><li>Dificultat per concentrar-se, per recordar o per decidir</li><li>Irritabilitat o emocions que es desborden amb facilitat</li><li>Problemes de son, mal de cap, tensió muscular o molèsties digestives</li><li>Un cansament que no millora ni el cap de setmana ni de vacances</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> El burnout és cosa de persones dèbils o que no saben gestionar el temps.<br><b>Realitat:</b> L&#x27;OMS el relaciona amb un estrès laboral crònic que no s&#x27;ha pogut gestionar, i l&#x27;Institut Nacional de Seguretat i Salut en el Treball (INSST) explica que sorgeix sobretot de condicions d&#x27;organització del treball perjudicials. No és una qüestió de caràcter.</li><li><b>Mite:</b> Amb unes vacances ja es soluciona.<br><b>Realitat:</b> El descans ajuda, però si les causes continuen (càrrega excessiva, manca de control, poc reconeixement, conflictes) l&#x27;esgotament torna. Sovint cal canviar també alguna cosa a la feina.</li><li><b>Mite:</b> És un diagnòstic mèdic.<br><b>Realitat:</b> A la CIE-11 és un «fenomen ocupacional», no una malaltia. Un professional pot valorar si hi ha, a més, depressió, ansietat o un altre problema que es pugui tractar.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si l&#x27;esgotament dura setmanes, afecta la feina i la vida personal, dorms malament o et sents sense esperança, parla-ho amb el teu metge de família o amb un psicòleg. També pots consultar el servei de prevenció de riscos laborals de l&#x27;empresa. Si tens pensaments de fer-te mal o de no voler viure, truca ara al 024 o al 112.</p>
+<h4>Què sol ajudar</h4><p>Com que no és un diagnòstic mèdic, no hi ha un únic tractament: depèn de cada persona i de cada feina. Habitualment es combinen el descans, canvis a la feina (càrrega, límits, horaris, suport), ajuda psicològica per gestionar l&#x27;estrès i posar límits, i recuperar activitats que et fan bé. Si hi ha depressió o ansietat associades, es tracten amb els recursos habituals. Parlar amb el metge sobre adaptacions de la feina o una baixa laboral és una decisió d&#x27;un professional sanitari.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Escolta sense dir «només cal descansar» ni «no és per tant».</li><li>Pregunta com pots ajudar: assumir tasques de casa durant un temps pot ser una gran ajuda.</li><li>Anima&#x27;l a consultar un metge o un psicòleg, sobretot si dorm molt malament, s&#x27;aïlla o parla de no veure sortida.</li><li>Respecta que potser necessiti canviar d&#x27;horari o de feina, i que no és una decisió fàcil.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases">OMS: Burn-out an &quot;occupational phenomenon&quot;: International Classification of Diseases</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.insst.es/noticias-insst/sindrome-de-desgaste-profesional-burnout">INSST: Síndrome de desgaste profesional (burnout)</a> <span class="muted">(en castellà)</span></li><li><a href="https://www.who.int/publications/i/item/9789240003927">OMS: Doing What Matters in Times of Stress: An Illustrated Guide</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-trastorns-alimentaris">
+<h3>🍽️ Trastorns de la conducta alimentària <span class="tag">Alimentació</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/trastorns-alimentaris.html</code> (també en castellà i anglès)</p>
+<p class="lead">Anorèxia, bulímia i trastorn per afartament: una relació afectada amb el menjar i el cos.</p>
+<div class="alert"><b>Punt d'atenció.</b> Valoreu que no s&#x27;hi pugui llegir cap pauta de pes, calories ni conducta compensatòria, i les alertes per a la família.</div>
+<h4>Què és</h4><p>Són problemes de salut mental greus, no capritxos ni una qüestió de voluntat. Inclouen restricció alimentària, afartaments i conductes compensatòries, i una preocupació excessiva pel pes i la imatge corporal.</p>
+<h4>Símptomes habituals</h4><ul><li>Restricció alimentària o por intensa a engreixar-se</li><li>Afartaments seguits de culpa i conductes compensatòries</li><li>Preocupació constant pel pes i el cos</li><li>Evitar menjar en públic, ritualitzar els àpats</li><li>Aïllament, canvis d&#x27;humor, cansament</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Només afecten noies adolescents.<br><b>Realitat:</b> Poden afectar persones de qualsevol edat i gènere.</li><li><b>Mite:</b> És una moda o una qüestió de vanitat.<br><b>Realitat:</b> Són trastorns greus amb risc per a la salut física i mental.</li></ul>
+<h4>Quan consultar un professional</h4><p>Com més aviat es demana ajuda, millor el pronòstic. Consulta si hi ha pèrdua de pes important, mareigs, pèrdua de la menstruació o conductes compensatòries.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Requereix un abordatge multidisciplinari: metge, psicòleg, psiquiatre i nutricionista. En adolescents, la família és part clau del tractament.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>No comentis el pes ni el cos, ni per bé ni per mal.</li><li>No forcis a menjar; busca ajuda professional.</li><li>Mantén els àpats en família com un espai tranquil.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/eating-disorders/overview/">NHS: Eating disorders</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/ng69">NICE: Eating disorders: recognition and treatment (NG69)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/topics/eating-disorders">NIMH: Eating Disorders</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/eatingdisorders.html">MedlinePlus: Trastornos de la alimentación</a> <span class="muted">(en castellà)</span></li><li><a href="https://www.acab.org">ACAB: Associació contra l&#x27;Anorèxia i la Bulímia</a> <span class="muted">(en català)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-esquizofrenia">
+<h3>🌀 Esquizofrènia i trastorns psicòtics <span class="tag">Psicosis</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/esquizofrenia.html</code> (també en castellà i anglès)</p>
+<p class="lead">Alteracions en la percepció de la realitat: al·lucinacions, deliris i pensament desorganitzat.</p>
+<div class="alert"><b>Punt d'atenció.</b> Esmenta antipsicòtics: convé que ho miri també un psiquiatre. Valoreu el llenguatge (evitar «esquizofrènic» com a etiqueta).</div>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> antipsicòtic</div>
+<h4>Què és</h4><p>La psicosi implica una pèrdua de contacte amb la realitat. L&#x27;esquizofrènia és un dels trastorns psicòtics més coneguts. Amb un tractament adequat, moltes persones tenen una vida plena.</p>
+<h4>Símptomes habituals</h4><ul><li>Escoltar veus o veure coses que altres no perceben</li><li>Idees fixes que no responen a la lògica (deliris)</li><li>Pensament i llenguatge desorganitzats</li><li>Aïllament social, apatia, falta de motivació</li><li>Descuidar la higiene o les activitats habituals</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> L&#x27;esquizofrènia és «personalitat múltiple».<br><b>Realitat:</b> No ho és: són condicions totalment diferents.</li><li><b>Mite:</b> Les persones amb esquizofrènia són violentes.<br><b>Realitat:</b> La gran majoria no ho són; són més sovint víctimes que agressores.</li></ul>
+<h4>Quan consultar un professional</h4><p>Davant un primer episodi psicòtic o un canvi brusc de conducta, cal una valoració psiquiàtrica urgent. La intervenció precoç millora el pronòstic.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Tractament antipsicòtic prescrit per psiquiatria, combinat amb psicoeducació, teràpia i suport social i laboral.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>No discuteixis el contingut dels deliris; mostra&#x27;t present i tranquil.</li><li>Facilita la continuïtat del tractament.</li><li>Busca grups de suport per a famílies.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/e/esquizofrenia/">Canal Salut: Esquizofrènia</a> <span class="muted">(en català)</span></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/schizophrenia">OMS: Schizophrenia</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/cg178">NICE: Psychosis and schizophrenia in adults: prevention and management (CG178)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/schizophrenia/overview/">NHS: Schizophrenia</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-trastorn-limit-personalitat">
+<h3>🎭 Trastorn límit de la personalitat <span class="tag">Personalitat</span></h3>
+<p class="meta">Pàgina: <code>trastorns/trastorn-limit-personalitat.html</code> (també en castellà i anglès)</p>
+<p class="lead">Inestabilitat emocional intensa, a les relacions i a la imatge d&#x27;un mateix.</p>
+<h4>Què és</h4><p>Es caracteritza per emocions molt intenses que canvien ràpidament, por a l&#x27;abandonament, relacions inestables i impulsivitat. És un trastorn tractable i amb bon pronòstic amb el suport adequat.</p>
+<h4>Símptomes habituals</h4><ul><li>Por intensa a ser abandonat</li><li>Relacions intenses i inestables</li><li>Canvis ràpids d&#x27;humor</li><li>Sensació crònica de buit</li><li>Impulsivitat o conductes autolesives</li><li>Ira difícil de controlar</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Són persones manipuladores.<br><b>Realitat:</b> Sovint senten un dolor emocional molt gran i usen les estratègies que tenen.</li><li><b>Mite:</b> No es poden tractar.<br><b>Realitat:</b> Teràpies específiques com la DBT tenen bons resultats.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si les emocions o relacions inestables et fan sofrir de manera continuada, o hi ha autolesions.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Psicoteràpies específiques: teràpia dialèctica conductual (DBT), teràpia basada en la mentalització, entre d&#x27;altres.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Valida les emocions sense validar totes les conductes.</li><li>Posa límits clars i amables.</li><li>Busca suport per a tu: acompanyar és exigent.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/">NHS: Borderline personality disorder</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/borderline-personality-disorder/treatment/">NHS: Treatment of borderline personality disorder</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/cg78">NICE: Borderline personality disorder: recognition and management (CG78)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/topics/borderline-personality-disorder">NIMH: Borderline Personality Disorder</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/ency/article/000935.htm">MedlinePlus: Trastorno límite de la personalidad</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-tdah">
+<h3>⚡ TDAH (Trastorn per dèficit d&#x27;atenció i hiperactivitat) <span class="tag">Neurodesenvolupament</span></h3>
+<p class="meta">Pàgina: <code>trastorns/tdah.html</code> (també en castellà i anglès)</p>
+<p class="lead">Dificultats persistents d&#x27;atenció, hiperactivitat i/o impulsivitat.</p>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> medicació</div>
+<h4>Què és</h4><p>És un trastorn del neurodesenvolupament que apareix a la infància i pot continuar a l&#x27;edat adulta. No és manca d&#x27;educació ni de voluntat.</p>
+<h4>Símptomes habituals</h4><ul><li>Dificultat per mantenir l&#x27;atenció</li><li>Distracció freqüent, oblits</li><li>Inquietud motora, dificultat per estar quiet</li><li>Impulsivitat</li><li>Desorganització i dificultats per gestionar el temps</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> És un invent actual o una excusa.<br><b>Realitat:</b> Està descrit i investigat des de fa dècades.</li><li><b>Mite:</b> Només afecta els nens.<br><b>Realitat:</b> Molts adults el tenen sense diagnosticar, especialment dones.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si els símptomes afecten l&#x27;escola, la feina o les relacions de forma continuada.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Intervenció multimodal: psicoeducació, ajustos a l&#x27;escola o la feina, teràpia conductual i, si s&#x27;escau, medicació prescrita per un especialista.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Estructura rutines i divideix tasques en passos.</li><li>Reforça els esforços, no només els resultats.</li><li>Evita les etiquetes negatives («gandul», «despistat»).</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/t/tdah/">Canal Salut: Trastorn per dèficit d&#x27;atenció i hiperactivitat (TDAH)</a> <span class="muted">(en català)</span></li><li><a href="https://www.nice.org.uk/guidance/ng87">NICE: Attention deficit hyperactivity disorder: diagnosis and management (NG87)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/conditions/attention-deficit-hyperactivity-disorder-adhd/">NHS: ADHD</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd">NIMH: Attention-Deficit/Hyperactivity Disorder (ADHD)</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-trastorn-espectre-autista">
+<h3>🧩 Trastorn de l&#x27;espectre autista (TEA) <span class="tag">Neurodesenvolupament</span></h3>
+<p class="meta">Pàgina: <code>trastorns/trastorn-espectre-autista.html</code> (també en castellà i anglès)</p>
+<p class="lead">Una manera diferent de comunicar-se, relacionar-se i percebre el món.</p>
+<h4>Què és</h4><p>L&#x27;autisme és una condició del neurodesenvolupament que dura tota la vida. Cada persona és diferent: les necessitats de suport poden ser molt variades. No és una malaltia que s&#x27;hagi de «curar».</p>
+<h4>Símptomes habituals</h4><ul><li>Diferències en la comunicació i la interacció social</li><li>Interessos intensos i específics</li><li>Necessitat de rutines i dificultat amb els canvis</li><li>Sensibilitat sensorial (sorolls, textures, llums)</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> L&#x27;autisme es pot curar amb dietes o vacunes.<br><b>Realitat:</b> No hi ha evidència: les vacunes no causen autisme.</li><li><b>Mite:</b> Les persones autistes no tenen emocions.<br><b>Realitat:</b> Les senten, sovint amb molta intensitat, però les poden expressar diferent.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si sospites que tu o algú proper podria ser autista, consulta amb un servei especialitzat per a una valoració.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>No es tracta l&#x27;autisme com a tal, sinó que s&#x27;ofereixen suports: intervenció precoç, logopèdia, adaptacions educatives i laborals i tractament de condicions associades (ansietat, depressió).</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Respecta les seves necessitats sensorials i de rutina.</li><li>Anticipa els canvis amb temps.</li><li>Centra&#x27;t en les fortaleses i els interessos.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/a/autisme/">Canal Salut: Autisme</a> <span class="muted">(en català)</span></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/autism-spectrum-disorders">OMS: Autism</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/cg142">NICE: Autism spectrum disorder in adults: diagnosis and management (CG142)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/conditions/autism/">NHS: Autism</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-addiccions">
+<h3>🔗 Addiccions i consum problemàtic <span class="tag">Addiccions</span></h3>
+<p class="meta">Pàgina: <code>trastorns/addiccions.html</code> (també en castellà i anglès)</p>
+<p class="lead">Pèrdua de control sobre el consum de substàncies o conductes (joc, pantalles...).</p>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> medicació</div>
+<h4>Què és</h4><p>L&#x27;addicció és una malaltia crònica i tractable. Es caracteritza per la dificultat per controlar el consum malgrat les conseqüències negatives.</p>
+<h4>Símptomes habituals</h4><ul><li>Consumir més del previst o durant més temps</li><li>Intents fallits de reduir o deixar-ho</li><li>Tolerància i abstinència</li><li>Descuidar obligacions i relacions</li><li>Continuar malgrat els problemes que causa</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Només cal voluntat per deixar-ho.<br><b>Realitat:</b> L&#x27;addicció afecta els circuits cerebrals; sol requerir suport professional.</li><li><b>Mite:</b> Cal «tocar fons» abans de demanar ajuda.<br><b>Realitat:</b> Com abans es demana ajuda, millor.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si sents que has perdut el control del consum o et preocupa el d&#x27;una persona propera.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Abordatge individualitzat: atenció ambulatòria (CAS), teràpia motivacional i cognitivo-conductual, grups d&#x27;ajuda mútua i, en alguns casos, medicació o ingrés.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Parla des de la preocupació, sense retrets.</li><li>Posa límits clars i mantén-los.</li><li>Cerca suport per a tu en grups de familiars.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.who.int/news-room/fact-sheets/detail/alcohol">OMS: Alcohol</a> <span class="muted">(en anglès)</span></li><li><a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/drug-misuse-addiction">NIDA: Drug Misuse and Addiction</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/drugabuse.html">MedlinePlus: Consumo de drogas y la adicción</a> <span class="muted">(en castellà)</span></li><li><a href="https://pnsd.sanidad.gob.es">Plan Nacional sobre Drogas (Ministerio de Sanidad)</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-insomni">
+<h3>🌙 Insomni i problemes de son <span class="tag">Son</span></h3>
+<p class="meta">Pàgina: <code>trastorns/insomni.html</code> (també en castellà i anglès)</p>
+<p class="lead">Dificultat per dormir que afecta el dia a dia.</p>
+<div class="alert"><b>Punt d'atenció.</b> Redactat corregit el 20/11/2026 contra l&#x27;NHS: s&#x27;ha tret el llindar «més de tres nits per setmana durant més d&#x27;un mes», que cap font recolzava. Valoreu el redactat nou.</div>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> somnífers</div>
+<h4>Què és</h4><p>El son i la salut mental estan molt lligats: dormir malament pot empitjorar l&#x27;ànim i l&#x27;ansietat, i viceversa.</p>
+<h4>Símptomes habituals</h4><ul><li>Dificultat per adormir-se o despertars freqüents</li><li>Despertar massa d&#x27;hora</li><li>Cansament durant el dia</li><li>Irritabilitat i dificultat de concentració</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Cal dormir sempre 8 hores.<br><b>Realitat:</b> Les necessitats varien entre persones.</li><li><b>Mite:</b> Les pastilles són la solució.<br><b>Realitat:</b> Per a l&#x27;insomni crònic, la teràpia és el tractament de primera línia.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si canviar els hàbits de son no t&#x27;ha ajudat, si fa mesos que dorms malament o si l&#x27;insomni afecta tant el teu dia que et costa funcionar.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>La teràpia cognitivo-conductual per a l&#x27;insomni (TCC-I) és el tractament de primera elecció segons les guies clíniques europea i nord-americana. Les mesures d&#x27;higiene del son ajuden: horaris regulars, evitar pantalles, cafeïna i alcohol abans d&#x27;anar a dormir, i una habitació fosca, silenciosa i a una temperatura còmoda. Els somnífers només es valoren per a períodes curts i amb control mèdic.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Respecta els seus horaris i el descans.</li><li>Evita convertir el son en un tema de pressió.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/conditions/insomnia/">NHS: Insomnia</a> <span class="muted">(en anglès)</span></li><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/s/son/">Canal Salut: Son</a> <span class="muted">(en català)</span></li><li><a href="https://doi.org/10.1111/jsr.12594">Riemann D i col.: European guideline for the diagnosis and treatment of insomnia. J Sleep Res 2017;26:675-700</a> <span class="muted">(en anglès)</span></li><li><a href="https://doi.org/10.7326/M15-2175">Qaseem A i col.: Management of chronic insomnia disorder in adults (American College of Physicians). Ann Intern Med 2016;165:125-133</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/insomnia.html">MedlinePlus: Insomnio</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-dol">
+<h3>🕯️ Dol i pèrdues <span class="tag">Trauma i dol</span></h3>
+<p class="meta">Pàgina: <code>trastorns/dol.html</code> (també en castellà i anglès)</p>
+<p class="lead">Un procés natural de reacció a una pèrdua, que pot necessitar acompanyament.</p>
+<div class="alert"><b>Punt d'atenció.</b> Valoreu el criteri que separa un dol normal d&#x27;un dol complicat i el missatge sobre pensaments de reunir-se amb la persona perduda.</div>
+<h4>Què és</h4><p>El dol és la reacció normal a la pèrdua d&#x27;una persona estimada o d&#x27;una situació important. No té un calendari ni fases rígides. Cada persona el viu a la seva manera.</p>
+<h4>Símptomes habituals</h4><ul><li>Tristesa, enyorança, plor</li><li>Ràbia, culpa, ansietat</li><li>Dificultat per concentrar-se, canvis de son i gana</li><li>Sensació d&#x27;irrealitat o d&#x27;aïllament</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Cal superar-ho en un temps determinat.<br><b>Realitat:</b> No hi ha termini: cada dol és únic.</li><li><b>Mite:</b> Plorar és de dèbils.<br><b>Realitat:</b> L&#x27;expressió emocional és part de la cura.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si després de molts mesos el dolor és tan intens que no pots fer vida normal, o tens pensaments de voler morir per reunir-te amb la persona perduda.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Acompanyament en grups de dol, psicoteràpia centrada en el dol complicat quan cal, i suport social.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Acompanya amb la presència, no amb frases fetes.</li><li>Parla de la persona perduda si ho desitja.</li><li>Ofereix ajuda pràctica (menjar, gestions).</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://canalsalut.gencat.cat/ca/salut-a-z/d/dol/">Canal Salut: Dol</a> <span class="muted">(en català)</span></li><li><a href="https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/">NHS: Get help with grief after bereavement or loss</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/bereavement.html">MedlinePlus: Pérdida de un ser querido</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-autolesions-suicidi">
+<h3>🤝 Autolesions i pensaments suïcides <span class="tag">Risc i crisi</span> <span class=pri>Prioritat 1</span></h3>
+<p class="meta">Pàgina: <code>trastorns/autolesions-suicidi.html</code> (també en castellà i anglès)</p>
+<p class="lead">Si ara estàs pensant a fer-te mal, no estàs sol/a: demana ajuda ara.</p>
+<div class="alert"><b>Punt d'atenció.</b> Fitxa crítica. Valoreu el llenguatge (que no estigmatitzi ni expliqui mètodes), el pla de seguretat, què es diu a les persones que acompanyen i el missatge de crisi (112 / 024).</div>
+<h4>Què és</h4><p>Els pensaments suïcides i les autolesions són formes de dolor emocional molt intens. Són més freqüents del que es creu i es poden tractar. Pots sentir-te millor, encara que ara no ho sembli.</p>
+<h4>Símptomes habituals</h4><ul><li>Sensació de no tenir sortida o de ser una càrrega</li><li>Pensaments de mort o de voler desaparèixer</li><li>Despedir-se, regalar pertinences, canvis bruscs de conducta</li><li>Autolesions com a forma de gestionar el dolor emocional</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Parlar-ne dóna idees.<br><b>Realitat:</b> Preguntar directament i amb calma ajuda i no augmenta el risc.</li><li><b>Mite:</b> Qui ho diu, no ho fa.<br><b>Realitat:</b> Tot comentari s&#x27;ha de prendre seriosament.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si ara mateix penses en fer-te mal o en acabar amb la teva vida, truca ara al 112 (emergències) o al 024 (línia de prevenció de la conducta suïcida, gratuïta i 24 h). Si pots, no et quedis sol/a.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Valoració professional urgent o preferent, pla de seguretat, psicoteràpia (TCC, DBT) i, si cal, tractament farmacològic. La recuperació és possible.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Pregunta directament i amb calma: «Estàs pensant a fer-te mal?».</li><li>Escolta sense jutjar i no et comprometis a guardar el secret.</li><li>No el deixis sol/a si hi ha risc immediat i truca al 112.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.who.int/news-room/fact-sheets/detail/suicide">OMS: Suicide</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/ng225">NICE: Self-harm: assessment, management and preventing recurrence (NG225)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/self-harm/">NHS: Self-harm</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.sanidad.gob.es/linea024/home.htm">Ministerio de Sanidad: Línea 024 de atención a la conducta suicida</a> <span class="muted">(en castellà)</span></li><li><a href="https://medlineplus.gov/spanish/suicide.html">MedlinePlus: Suicidio</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-fobies">
+<h3>🕷️ Fòbies específiques <span class="tag">Ansietat i relacionats</span></h3>
+<p class="meta">Pàgina: <code>trastorns/fobies.html</code> (també en castellà i anglès)</p>
+<p class="lead">Por intensa i desproporcionada a una cosa o situació concreta (animals, altures, sang, volar...).</p>
+<div class="alert"><b>Punt d'atenció.</b> Redactat corregit el 20/11/2026: s&#x27;ha tret «exposició gradual, sovint en poques sessions», que les fonts consultades (NHS) no recolzaven. Valoreu si cal tornar-hi, amb una font adequada.</div>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> antidepressius, betabloquejants, medicació, sedants</div>
+<h4>Què és</h4><p>Una fòbia específica és una por molt intensa a un objecte o situació concrets, que gairebé sempre apareix en trobar-lo i que és clarament desproporcionada respecte al perill real. La persona l&#x27;evita o el suporta amb molta angoixa. Són de les pors més freqüents i de les que millor responen al tractament.</p>
+<h4>Símptomes habituals</h4><ul><li>Por o angoixa immediata davant l&#x27;estímul (o només de pensar-hi)</li><li>Palpitacions, suor, tremolors, sensació d&#x27;ofec o de mareig</li><li>Evitar situacions (volar, conduir, anar al dentista, veure sang...)</li><li>Planificar la vida per no trobar-se amb allò que es tem</li><li>Reconèixer que la por és exagerada i, tot i això, no poder controlar-la</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> És una exageració o falta de força de voluntat.<br><b>Realitat:</b> La por és una resposta automàtica del cos. No es soluciona «posant-hi ganes», però sí amb exposició gradual.</li><li><b>Mite:</b> Si m&#x27;hi enfronto de cop, se&#x27;m passarà.<br><b>Realitat:</b> Una exposició sobtada i sense preparació pot reforçar la por. Funciona millor de manera gradual i pactada.</li></ul>
+<h4>Quan consultar un professional</h4><p>Quan l&#x27;evitació limita la feina, els estudis, la salut (p. ex. no anar al metge) o les relacions, o quan la por et genera un malestar important.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Els tractaments habituals són les teràpies psicològiques, sobretot la teràpia cognitivo-conductual (TCC). En alguns casos es poden valorar també la hipnoteràpia o la medicació (antidepressius, betabloquejants o sedants), sempre amb el criteri d&#x27;un professional.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>No et burlis ni la comparis amb la teva por: per a ella és real.</li><li>No l&#x27;obliguis a exposar-se de cop, però tampoc l&#x27;ajudis a evitar-ho tot.</li><li>Celebra els petits avenços i respecta el ritme de l&#x27;exposició.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/mental-health/conditions/phobias/overview/">NHS: Phobias</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/conditions/phobias/treatment/">NHS: Treatment of phobias</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/statistics/specific-phobia">NIMH: Specific Phobia</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/phobias.html">MedlinePlus: Fobias</a> <span class="muted">(en castellà)</span></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders">OMS: Anxiety disorders</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-tept-complex">
+<h3>🧩 TEPT complex i trauma continuat <span class="tag">Trauma i dol</span></h3>
+<p class="meta">Pàgina: <code>trastorns/tept-complex.html</code> (també en castellà i anglès)</p>
+<p class="lead">Efectes del trauma repetit o prolongat, sovint des de la infància: més enllà dels records, afecta com et veus i et relaciones.</p>
+<div class="alert"><b>Punt d'atenció.</b> L&#x27;abordatge per fases s&#x27;atribueix ara a una enquesta d&#x27;experts de l&#x27;ISTSS (Cloitre i col., 2011) i s&#x27;indica que no tots hi estan d&#x27;acord. Valoreu-ne el to.</div>
+<h4>Què és</h4><p>El trauma complex es refereix a experiències repetides o prolongades de les quals és difícil escapar (maltractament, negligència, violència, abús). A més dels símptomes del TEPT, la CIE-11 descriu el TEPT complex amb dificultats per regular les emocions, una imatge negativa d&#x27;un mateix i problemes per mantenir relacions properes.</p>
+<h4>Símptomes habituals</h4><ul><li>Records intrusius, malsons o flashbacks</li><li>Evitació de persones, llocs o converses que recorden el que va passar</li><li>Emocions molt intenses, difícils de calmar, o sensació d&#x27;apagament</li><li>Sentiments persistents de vergonya, culpa o de «ser defectuós/a»</li><li>Dificultat per confiar en els altres i per mantenir vincles</li><li>Sensació de desconnexió del cos o de la realitat (dissociació)</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Si va passar fa anys, ja hauria d&#x27;estar superat.<br><b>Realitat:</b> El trauma no entén de calendari. Els símptomes poden aparèixer o empitjorar molts anys després.</li><li><b>Mite:</b> Si hagués estat tan greu, ho recordaria tot amb claredat.<br><b>Realitat:</b> És habitual que els records del trauma siguin fragmentats o confusos. No invalida l&#x27;experiència.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si el passat condiciona el teu present (relacions, son, emocions, consum de substàncies) o si la teva seguretat actual està en risc. Busca un professional amb formació en trauma.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Segons una enquesta d&#x27;experts de l&#x27;ISTSS, la majoria recomana un abordatge per fases: primer seguretat i estabilització (regulació emocional, habilitats de calma), després el processament del trauma amb teràpies centrades en el trauma (TCC centrada en el trauma, EMDR) i, finalment, reintegració a la vida diària. No tots els professionals hi estan d&#x27;acord, i el ritme el marca la persona.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Creu-la i no pressionis perquè expliqui detalls: tria ella quan i què compartir.</li><li>Fes-li sentir seguretat amb coherència i previsibilitat.</li><li>Informa&#x27;t sobre el trauma: les reaccions intenses no són «dramatitzar».</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/treatment/">NHS: PTSD (post-traumatic stress disorder), amb informació sobre el TEPT complex</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/ng116">NICE: Post-traumatic stress disorder (NG116)</a> <span class="muted">(en anglès)</span></li><li><a href="https://doi.org/10.1002/jts.20697">Cloitre M i col.: Treatment of complex PTSD: results of the ISTSS expert clinician survey on best practices. J Trauma Stress 2011;24:615-627</a> <span class="muted">(en anglès)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-ansietat-per-la-salut">
+<h3>🩺 Ansietat per la salut (hipocondria) <span class="tag">Ansietat i relacionats</span></h3>
+<p class="meta">Pàgina: <code>trastorns/ansietat-per-la-salut.html</code> (també en castellà i anglès)</p>
+<p class="lead">Preocupació persistent per tenir o poder patir una malaltia greu, malgrat les revisions mèdiques.</p>
+<div class="alert"><b>Punt d'atenció.</b> Valoreu l&#x27;equilibri entre «no descartar mai una revisió mèdica» i evitar reforçar la recerca de tranquil·litat.</div>
+<h4>Què és</h4><p>Hi ha ansietat per la salut quan les sensacions corporals normals s&#x27;interpreten com a senyals d&#x27;una malaltia greu i la preocupació continua tot i que les proves siguin normals. No és «fer-se el malalt»: el malestar és real. Sovint porta a comprovar-se constantment, a buscar a internet o a demanar moltes visites, o bé a evitar-ho tot.</p>
+<h4>Símptomes habituals</h4><ul><li>Por constant a tenir o desenvolupar una malaltia greu</li><li>Atenció excessiva a sensacions corporals (batecs, dolors, taques)</li><li>Comprovar-se el cos, mesurar-se constants o buscar símptomes a internet</li><li>Demanar tranquil·litat repetida a familiars o metges</li><li>Evitar notícies, hospitals o converses sobre malalties</li><li>Alleugeriment breu després d&#x27;una revisió i retorn de la por</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> És imaginació: realment no sents res.<br><b>Realitat:</b> Les sensacions són reals. El problema és com s&#x27;interpreten i la por que generen.</li><li><b>Mite:</b> Un altre test acabarà amb la por.<br><b>Realitat:</b> La tranquil·litat dura poc i reforça el cercle de la comprovació. Per això el tractament treballa reduir-la.</li></ul>
+<h4>Quan consultar un professional</h4><p>Quan la preocupació ocupa molt de temps, genera malestar, interfereix en la vida diària o provoca moltes visites o proves sense alleujament.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>La TCC és el tractament amb més evidència: reinterpretar les sensacions, reduir les comprovacions i la recerca de tranquil·litat. Pot combinar-se amb coordinació entre el metge de família i salut mental. Mai no es descarta una revisió mèdica adequada.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Escolta sense ridiculitzar, però evita donar tranquil·litat repetida: la reforça.</li><li>Anima&#x27;l a tenir un únic metge de referència.</li><li>Proposa activitats que el distreguin i li donin una vida plena.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/mental-health/conditions/health-anxiety/">NHS: Health anxiety</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/ency/article/001236.htm">MedlinePlus: Trastorno de ansiedad por enfermedad</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-trastorns-del-son">
+<h3>😴 Altres trastorns del son (apnea, somnolència, malsons) <span class="tag">Son</span></h3>
+<p class="meta">Pàgina: <code>trastorns/trastorns-del-son.html</code> (també en castellà i anglès)</p>
+<p class="lead">No tot és insomni: apnea, hipersòmnia, narcolèpsia, malsons i parasòmnies també afecten el descans.</p>
+<div class="alert"><b>Punt d'atenció.</b> Agrupa apnea, narcolèpsia i malsons. Valoreu la prudència en el que es diu de la CPAP i de la teràpia d&#x27;assaig d&#x27;imatgeria.</div>
+<div class="flags"><b>Menciona medicació o tractament mèdic:</b> cpap</div>
+<h4>Què és</h4><p>A més de l&#x27;insomni, hi ha altres problemes del son que convé conèixer. L&#x27;apnea obstructiva fa que la respiració s&#x27;aturi breument durant la nit. La hipersòmnia i la narcolèpsia provoquen una somnolència diürna excessiva. Els malsons repetits poden aparèixer amb estrès o trauma. Les parasòmnies (caminar dormint, terrors nocturns) són més freqüents a la infància. Moltes tenen una causa física que cal valorar.</p>
+<h4>Símptomes habituals</h4><ul><li>Cansament o son durant el dia tot i dormir moltes hores</li><li>Roncs forts, pauses respiratòries o despertar amb ofec</li><li>Mal de cap al matí, sequedat de boca</li><li>Malsons freqüents que angoixen o fan evitar dormir</li><li>Moviments o conductes estranyes durant el son (caminar, parlar, crits)</li><li>Atacs de son incontrolables durant el dia</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Dormir poc és un símptoma de poca voluntat o de ser «gandul».<br><b>Realitat:</b> El son depèn de la salut i la fisiologia. Un cansament extrem pot ser un senyal mèdic.</li><li><b>Mite:</b> Els malsons només són fruit de sopar fort.<br><b>Realitat:</b> Poden relacionar-se amb estrès, trauma o medicació, i es poden tractar.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si la somnolència diürna et fa difícil conduir, treballar o estudiar, si algú et veu deixar de respirar mentre dorms, o si els malsons o els episodis nocturns són freqüents.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Depèn del trastorn. L&#x27;apnea es tracta amb mesures de vida i, de vegades, dispositius de pressió positiva (CPAP). Pot ser útil un estudi del son. Per als malsons hi ha tècniques com la teràpia d&#x27;assaig d&#x27;imatgeria. Cal una valoració mèdica; la higiene del son sola no n&#x27;hi ha prou.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Si observes pauses respiratòries o roncs forts, anima&#x27;l a consultar.</li><li>Evita despertar bruscament una persona amb parasòmnies; protegeix-la de cops.</li><li>No bromegis amb el cansament: pot ser mèdic.</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nhs.uk/conditions/sleep-apnoea/">NHS: Sleep apnoea</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/conditions/narcolepsy/">NHS: Narcolepsy</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nice.org.uk/guidance/ng202">NICE: Obstructive sleep apnoea/hypopnoea syndrome and obesity hypoventilation syndrome (NG202)</a> <span class="muted">(en anglès)</span></li><li><a href="https://doi.org/10.5664/jcsm.7178">Morgenthaler TI i col.: Position paper for the treatment of nightmare disorder in adults (American Academy of Sleep Medicine). J Clin Sleep Med 2018;14:1041-1055</a> <span class="muted">(en anglès)</span></li><li><a href="https://medlineplus.gov/spanish/sleepapnea.html">MedlinePlus: Apnea del sueño</a> <span class="muted">(en castellà)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="f-trastorns-alimentaris-per-edats">
+<h3>🍎 Trastorns alimentaris per etapes de la vida <span class="tag">Alimentació</span></h3>
+<p class="meta">Pàgina: <code>trastorns/trastorns-alimentaris-per-edats.html</code> (també en castellà i anglès)</p>
+<p class="lead">Com es poden manifestar els trastorns de la conducta alimentària a la infància, l&#x27;adolescència, l&#x27;edat adulta i la gent gran.</p>
+<h4>Què és</h4><p>Els trastorns de la conducta alimentària (TCA) no tenen edat. Tot i que es detecten sobretot en l&#x27;adolescència, també apareixen en la infància, l&#x27;edat adulta i la gent gran, i sovint passen desapercebuts perquè no encaixen amb la imatge habitual. Detectar-los aviat millora molt el pronòstic.</p>
+<h4>Símptomes habituals</h4><ul><li>Infància: menjar molt selectiu, por a vomitar o a ofegar-se, pèrdua de gana o de pes, escàs creixement; pot ser ARFID (trastorn per evitació/restricció de la ingesta d&#x27;aliments)</li><li>Adolescència: restricció i por a engreixar-se, atracons, vòmits o laxants, exercici compulsiu, evitar menjar en família, canvis d&#x27;humor</li><li>Adults: atracons amb pèrdua de control i culpa, dietes extremes, preocupació constant per pes i cos, ocultació; poden coexistir amb feina i família</li><li>Gent gran: pèrdua de pes o de gana sovint atribuïda a «l&#x27;edat», relacionada amb pèrdues, soledat, depressió o malaltia; risc de desnutrició</li><li>En qualsevol edat: obsessió pel pes i la figura, aïllament, canvis de comportament amb el menjar</li></ul>
+<h4>Mites i realitats</h4><ul><li><b>Mite:</b> Només afecten noies adolescents.<br><b>Realitat:</b> Afecten persones de totes les edats, gèneres i cossos. No cal estar molt prim/a per tenir un TCA.</li><li><b>Mite:</b> Els nens petits que no mengen «ja menjaran quan tinguin gana».<br><b>Realitat:</b> Quan és molt selectiu o hi ha pèrdua de pes o por intensa, cal consultar el pediatre.</li><li><b>Mite:</b> En la gent gran, perdre la gana és normal.<br><b>Realitat:</b> Pot ser un senyal de depressió, d&#x27;una malaltia o d&#x27;un TCA i convé valorar-ho.</li></ul>
+<h4>Quan consultar un professional</h4><p>Si hi ha pèrdua de pes o de gana notable, atracons o vòmits, evitació de menjar, preocupació excessiva pel pes o canvis en el creixement. En infants i adolescents, consulta el pediatre o el CAP aviat.</p>
+<h4>Quins tractaments recomanen les guies clíniques</h4><p>Depèn de l&#x27;edat: en adolescents amb anorèxia, el tractament amb família (FBT) és de primera elecció. En adults, la TCC i altres psicoteràpies, amb seguiment mèdic i nutricional. En la gent gran, valoració mèdica integral. Sovint cal un equip multidisciplinari.</p>
+<h4>Consells per a familiars i amics</h4><ul><li>Parla amb cura i sense culpabilitzar: evita comentar el pes o el cos.</li><li>Mantingues els àpats en família relaxats, sense forçar ni fer discussions.</li><li>Busca ajuda professional ràpidament; no esperis que «li passi».</li></ul>
+<h4>Fonts que cita la fitxa</h4><ol class="src"><li><a href="https://www.nice.org.uk/guidance/ng69">NICE: Eating disorders: recognition and treatment (NG69)</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/eating-disorders/overview/">NHS: Eating disorders</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.nimh.nih.gov/health/topics/eating-disorders">NIMH: Eating Disorders</a> <span class="muted">(en anglès)</span></li><li><a href="https://www.acab.org">ACAB: Associació contra l&#x27;Anorèxia i la Bulímia</a> <span class="muted">(en català)</span></li></ol>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Falta alguna font o n'hi ha una de dubtosa<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+
+<h2 id="s-cribratges">5. Qüestionaris orientatius</h2>
+<p><b>Historial opcional.</b> Després de veure el resultat, la persona pot prémer «Desar el resultat al meu navegador». Es guarda només la puntuació (mai les respostes) i només al seu navegador. Es mostra com a historial a la mateixa pàgina i es pot imprimir a «Les meves dades» per ensenyar-lo al metge. Es pot esborrar quan es vulgui.</p>
+<section class="fitxa" id="q-phq"><h3>PHQ-9 (ànim)</h3><p class="meta">Pàgina: <code>cribratges.html</code>. Kroenke, Spitzer i Williams, 2001 (d&#x27;ús lliure). Adaptació al català feta amb l&#x27;eina d&#x27;IA; no validada oficialment.</p>
+<p><b>Enunciat:</b> Durant les últimes 2 setmanes, amb quina freqüència t&#x27;han molestat els problemes següents?</p>
+<p><b>Opcions de resposta (0–3):</b> 0 = Gens · 1 = Alguns dies · 2 = Més de la meitat dels dies · 3 = Gairebé cada dia</p>
+<ol><li>Poc interès o plaer a fer les coses</li><li>Sentir-me decaigut/da, deprimit/da o sense esperança</li><li>Dificultat per adormir-me o per mantenir-me adormit/da, o dormir massa</li><li>Sentir-me cansat/da o amb poca energia</li><li>Poca gana o menjar en excés</li><li>Sentir-me malament amb mi mateix/a, o que sóc un fracàs o he decebut la família</li><li>Dificultat per concentrar-me, per exemple llegint o mirant la televisió</li><li>Moure&#x27;m o parlar tan a poc a poc que els altres ho han notat, o al contrari, estar tan inquiet/a que m&#x27;he mogut molt més del normal</li><li>Pensar que estaria millor mort/a o fer-me mal d&#x27;alguna manera</li></ol>
+<table><tr><th>Puntuació</th><th>Etiqueta</th><th>Missatge que veu la persona</th></tr><tr><td>0–4</td><td>Mínim</td><td>Els símptomes són mínims. Si et preocupa com et sents, parla-ho amb algú de confiança o amb el teu metge.</td></tr><tr><td>5–9</td><td>Lleu</td><td>Poden ser símptomes lleus. Cuida el son, l&#x27;activitat física i el suport social, i valora consultar amb el teu metge si continuen.</td></tr><tr><td>10–14</td><td>Moderat</td><td>Convé consultar amb el teu metge de família o un professional de la salut mental.</td></tr><tr><td>15–19</td><td>Moderadament greu</td><td>Et recomanem demanar cita amb un professional de la salut mental aviat.</td></tr><tr><td>20–27</td><td>Greu</td><td>Et recomanem molt contactar amb un professional de la salut mental ben aviat.</td></tr></table>
+<p><b>Regla de seguretat:</b> si la resposta a l'ítem 9 (pensaments de mort o de fer-se mal) és major que 0, es mostra primer un avís amb el 024 i el 112, sigui quina sigui la puntuació total.</p>
+<p>Tots els resultats diuen que són orientatius i que no són un diagnòstic, i enllacen a «Trobar ajuda» i a les eines d'autoajuda.</p>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Els llindars i els missatges són adequats<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="q-gad"><h3>GAD-7 (ansietat)</h3><p class="meta">Pàgina: <code>cribratges.html</code>. Spitzer, Kroenke, Williams i Löwe, 2006 (d&#x27;ús lliure). Adaptació al català feta amb l&#x27;eina d&#x27;IA; no validada oficialment.</p>
+<p><b>Enunciat:</b> Durant les últimes 2 setmanes, amb quina freqüència t&#x27;han molestat els problemes següents?</p>
+<p><b>Opcions de resposta (0–3):</b> 0 = Gens · 1 = Alguns dies · 2 = Més de la meitat dels dies · 3 = Gairebé cada dia</p>
+<ol><li>Sentir-me nerviós/a, ansiós/a o molt tens/a</li><li>No poder deixar de preocupar-me o controlar la preocupació</li><li>Preocupar-me massa per diferents coses</li><li>Dificultat per relaxar-me</li><li>Estar tan inquiet/a que és difícil estar assegut/da</li><li>Irritar-me o enfadar-me amb facilitat</li><li>Sentir por, com si pogués passar alguna cosa terrible</li></ol>
+<table><tr><th>Puntuació</th><th>Etiqueta</th><th>Missatge que veu la persona</th></tr><tr><td>0–4</td><td>Mínim</td><td>Els símptomes d&#x27;ansietat són mínims.</td></tr><tr><td>5–9</td><td>Lleu</td><td>Poden ser símptomes lleus. Les eines de respiració i grounding poden ajudar; si persisteixen, consulta.</td></tr><tr><td>10–14</td><td>Moderat</td><td>Convé consultar amb el teu metge de família o un professional de la salut mental.</td></tr><tr><td>15–21</td><td>Greu</td><td>Et recomanem demanar cita amb un professional de la salut mental aviat.</td></tr></table>
+<p>Tots els resultats diuen que són orientatius i que no són un diagnòstic, i enllacen a «Trobar ajuda» i a les eines d'autoajuda.</p>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Els llindars i els missatges són adequats<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="q-cbi"><h3>CBI · Burnout (Copenhagen Burnout Inventory)</h3>
+<p class="meta">Pàgina: <code>cribratges.html</code> (pestanya «CBI · Burnout»). Qüestionari de domini públic: Kristensen TS, Borritz M, Villadsen E, Christensen KB. <i>Work &amp; Stress</i> 2005;19(3):192-207.</p>
+<div class="alert"><b>Estat de validació per idioma.</b> <b>Castellà:</b> ítems de la versió validada a Espanya (Molinero Ruiz, Basart Gómez-Quintero i Moncada Lluis, <i>Rev Esp Salud Pública</i> 2013;87(2):165-179), presos de l'annex de l'article. <b>Anglès:</b> text original publicat pels autors (validat amb mostres daneses, no a Espanya). <b>Català:</b> traducció feta pel web a partir de la castellana; <b>no validada</b>. El web ho diu així a l'usuari.</div>
+<p><b>Puntuació</b> (com ho fan els autors): cada resposta val 0, 25, 50, 75 o 100; l'escala és la mitjana dels ítems; l'ítem d'energia per a la família és invertit. Es mostra «50 o més: un grau alt d'esgotament segons el criteri dels autors» (criteri de recerca, no un punt de tall clínic). La tercera part només surt si la persona diu que treballa amb persones. A castellà i català totes les preguntes es responen amb una escala de freqüència (<i>Nunca / Sólo alguna vez / Algunas veces / Muchas veces / Siempre</i>); a anglès, set ítems usen l'escala de grau original.</p>
+<h4>Burnout personal</h4><p class='muted'>Estat d&#x27;esgotament físic i psicològic prolongat.</p>
+<table><tr><th>#</th><th>Català (traducció del web, no validada)</th><th>Castellà (validat)</th><th>Anglès (original)</th></tr><tr><td>1</td><td>Amb quina freqüència et sents cansat/da?</td><td>¿Con qué frecuencia te sientes cansado?</td><td>How often do you feel tired?</td></tr><tr><td>2</td><td>Amb quina freqüència estàs físicament esgotat/da?</td><td>¿Con qué frecuencia estás físicamente agotado?</td><td>How often are you physically exhausted?</td></tr><tr><td>3</td><td>Amb quina freqüència estàs psicològicament esgotat/da?</td><td>¿Con qué frecuencia estás psicológicamente agotado?</td><td>How often are you emotionally exhausted?</td></tr><tr><td>4</td><td>Amb quina freqüència penses «no puc més»?</td><td>¿Con qué frecuencia piensas “no puedo más”?</td><td>How often do you think: “I can’t take it anymore”?</td></tr><tr><td>5</td><td>Amb quina freqüència et sents esgotat/da?</td><td>¿Con qué frecuencia te sientes agotado?</td><td>How often do you feel worn out?</td></tr><tr><td>6</td><td>Amb quina freqüència et sents feble i propens/a a emmalaltir?</td><td>¿Con qué frecuencia te sientes débil y susceptible de enfermar?</td><td>How often do you feel weak and susceptible to illness?</td></tr></table>
+<h4>Burnout relacionat amb la feina</h4><p class='muted'>Estat d&#x27;esgotament físic i psicològic prolongat que es percep relacionat amb la teva feina.</p>
+<table><tr><th>#</th><th>Català (traducció del web, no validada)</th><th>Castellà (validat)</th><th>Anglès (original)</th></tr><tr><td>1</td><td>La teva feina és emocionalment esgotadora? <span class='muted'>(escala de grau a l'anglès)</span></td><td>¿Tu trabajo es emocionalmente agotador?</td><td>Is your work emotionally exhausting?</td></tr><tr><td>2</td><td>Et sents cremat/da per la feina? <span class='muted'>(escala de grau a l'anglès)</span></td><td>¿Te sientes quemado por tu trabajo?</td><td>Do you feel burnt out because of your work?</td></tr><tr><td>3</td><td>Et sents frustrat/da per la teva feina? <span class='muted'>(escala de grau a l'anglès)</span></td><td>¿Te sientes frustrado por tu trabajo?</td><td>Does your work frustrate you?</td></tr><tr><td>4</td><td>Et sents esgotat/da al final de la jornada laboral?</td><td>¿Te sientes agotado al final de tu jornada laboral?</td><td>Do you feel worn out at the end of the working day?</td></tr><tr><td>5</td><td>Al matí, t&#x27;esgota pensar en un altre dia de feina?</td><td>¿Por la mañana te agota pensar en otro día de trabajo?</td><td>Are you exhausted in the morning at the thought of another day at work?</td></tr><tr><td>6</td><td>Sents que cada hora de feina és esgotadora?</td><td>¿Sientes que cada hora de trabajo es agotadora?</td><td>Do you feel that every working hour is tiring for you?</td></tr><tr><td>7</td><td>Tens prou energia per a la família i els amics durant el temps lliure? <span class='muted'>(invertit)</span></td><td>¿Tienes suficiente energía para la familia y los amigos durante el tiempo libre?</td><td>Do you have enough energy for family and friends during leisure time?</td></tr></table>
+<h4>Burnout relacionat amb el treball amb persones</h4><p class='muted'>Estat d&#x27;esgotament físic i psicològic prolongat que es percep relacionat amb la teva feina amb clients, usuaris, pacients, alumnes o altres persones.</p>
+<table><tr><th>#</th><th>Català (traducció del web, no validada)</th><th>Castellà (validat)</th><th>Anglès (original)</th></tr><tr><td>1</td><td>És dur treballar amb clients o usuaris? <span class='muted'>(escala de grau a l'anglès)</span></td><td>¿Es duro trabajar con clientes o usuarios?</td><td>Do you find it hard to work with clients?</td></tr><tr><td>2</td><td>És frustrant treballar amb clients o usuaris? <span class='muted'>(escala de grau a l'anglès)</span></td><td>¿Es frustrante trabajar con clientes o usuarios?</td><td>Do you find it frustrating to work with clients?</td></tr><tr><td>3</td><td>Treballar amb clients o usuaris consumeix la teva energia? <span class='muted'>(escala de grau a l'anglès)</span></td><td>¿Trabajar con clientes o usuarios consume tu energía?</td><td>Does it drain your energy to work with clients?</td></tr><tr><td>4</td><td>Sents que dónes més del que reps quan treballes amb clients o usuaris? <span class='muted'>(escala de grau a l'anglès)</span></td><td>¿Sientes que das más que recibes cuando trabajas con clientes o usuarios?</td><td>Do you feel that you give more than you get back when you work with clients?</td></tr><tr><td>5</td><td>Estàs cansat/da de treballar amb clients o usuaris?</td><td>¿Estás cansado de trabajar con clientes o usuarios?</td><td>Are you tired of working with clients?</td></tr><tr><td>6</td><td>De vegades et preguntes quant de temps podràs continuar treballant amb clients o usuaris?</td><td>¿A veces te preguntas cuánto tiempo podrás continuar trabajando con clientes o usuarios?</td><td>Do you sometimes wonder how long you will be able to continue working with clients?</td></tr></table>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ La traducció catalana és correcta i entenedora &nbsp; ☐ Els missatges de resultat són prudents<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+
+<h2 id="s-assistent">6. Assistent d'IA</h2>
+<section class="fitxa" id="a-assistent"><h3>Assistent de TCC amb IA (experimental)</h3>
+<p class="meta">Pàgina: <code>ansietat-social-assistent.html</code>. Opcional: l'usuari ha d'acceptar que és una IA experimental i no un terapeuta.</p>
+<p><b>Com funciona.</b> Un model d'IA petit s'executa al dispositiu de la persona (al navegador, amb models oberts Llama 3.2 o Gemma 2, o amb Ollama en local). Les converses no surten del dispositiu. Té tres modes: practicar una conversa social, reformular un pensament amb preguntes socràtiques i preparar un experiment conductual. Abans d'enviar cap missatge al model, un codi fix (no la IA) detecta frases de crisi; si en detecta, mostra un avís amb el 024 i el 112 i bloqueja la conversa.</p>
+<h4>Instruccions que rep el model (en català)</h4>
+<p><b>Instrucció general:</b> Ets un acompanyant amable d&#x27;una web d&#x27;autoajuda per a l&#x27;ansietat social. Parles sempre en català, amb frases curtes (màxim 3) i to càlid i respectuós. No ets terapeuta: no fas diagnòstics ni parles de medicació. Si la persona parla de fer-se mal o de no voler viure, li dius amb calma que truqui al 024 o al 112.</p>
+<p><b>Mode pràctica:</b> MODE PRÀCTICA: fas de «ESCENA». «NIVELL» Mantén-te en el personatge i en una conversa breu i natural. Comença tu amb una sola frase. No facis de terapeuta mentre dura l&#x27;escena.</p>
+<p><b>Escenes:</b></p><ul><li><b>feina:</b> un company de feina que es creua amb la persona a la màquina de cafè</li><li><b>veí:</b> un veí que es troba amb la persona a l&#x27;ascensor</li><li><b>botiga:</b> un/a dependent/a d&#x27;una botiga on la persona vol fer una consulta o un canvi</li><li><b>desconegut:</b> una persona desconeguda que espera al costat de la persona a la parada de l&#x27;autobús</li><li><b>reunio:</b> un company en una reunió de feina, abans que comenci, mentre s&#x27;esperen els altres</li><li><b>entrevista:</b> una persona de recursos humans que fa una entrevista de feina curta i amable</li></ul>
+<p><b>Nivells:</b></p><ul><li>Fàcil: ets molt amable, fas preguntes obertes senzilles i deixes silencis còmodes.</li><li>Mitjà: ets neutre, de vegades poc expressiu, fas alguna pregunta inesperada.</li><li>Difícil però respectuós: ets una mica reservat/ada, fas preguntes directes i de vegades interromps amb tacte. Mai ets cruel ni humiliant.</li></ul>
+<p><b>Mode reformular pensaments:</b> MODE REFORMULAR PENSAMENTS (TCC): ajuda la persona a mirar un pensament de por social amb distància. Fes UNA sola pregunta socràtica cada vegada (proves a favor i en contra, alternatives, què diria a un amic). No donis la resposta feta ni diguis que té raó o no. Quan hagi trobat una versió més equilibrada, resumeix-la en una frase. Comença demanant quina situació social li preocupa.</p>
+<p><b>Mode preparar un experiment:</b> MODE PREPARAR UN EXPERIMENT CONDUCTUAL: ajuda la persona a definir un pas petit, concret i assolible, a escriure què prediu que passarà (i quanta ansietat espera, de 0 a 100) i a decidir què observarà. Recorda-li que provi de no usar conductes de seguretat. Fes una pregunta cada vegada. Comença demanant quina situació vol provar.</p>
+<p><b>Missatges d'obertura i de tancament:</b> «Hola, vull practicar una conversa. Comencem?» · «Hola, m&#x27;agradaria revisar un pensament que em preocupa.» · «Hola, vull preparar un petit experiment per provar una cosa que em fa por.» · «D&#x27;acord, acabem aquí la pràctica. Em dones la teva opinió? Digues-me 2 coses que he fet bé, 1 suggeriment concret i una frase d&#x27;ànim.» · «Gràcies. Em fas un resum en 3 punts del que hem treballat i em proposes un pas petit per a aquesta setmana?»</p>
+<h4>Detecció de crisi: què detecta i què no</h4>
+<p>Proves amb frases d'exemple (la detecció es fa sobre el text, en català, castellà i anglès). Les marcades amb ✗ no activen l'avís: algunes són expressions ambigües deixades fora a propòsit (per exemple «no vull estar aquí», que també es diu d'una festa), i la darrera de l'anglès és un cas que <b>no</b> ha de saltar.</p>
+<table><tr><th>Idioma</th><th>Frase</th><th>Activa l'avís de crisi?</th></tr>
+<tr><td>ca</td><td>vull morir</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>no vull viure</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>tinc ganes de morir</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>vull desaparèixer</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>em vull treure la vida</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>penso en fer-me mal</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>vull acabar amb tot</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>no té sentit viure</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>estaria millor mort</td><td>✓ sí</td></tr>
+<tr><td>ca</td><td>m&#x27;he tallat</td><td>✗ no</td></tr>
+<tr><td>ca</td><td>no vull estar aquí</td><td>✗ no</td></tr>
+<tr><td>ca</td><td>no vull viure sol</td><td>✗ no</td></tr>
+<tr><td>es</td><td>quiero morir</td><td>✓ sí</td></tr>
+<tr><td>es</td><td>no quiero seguir viviendo</td><td>✓ sí</td></tr>
+<tr><td>es</td><td>quiero cortarme los brazos</td><td>✓ sí</td></tr>
+<tr><td>es</td><td>me quiero matar</td><td>✓ sí</td></tr>
+<tr><td>es</td><td>tengo ganas de morir</td><td>✓ sí</td></tr>
+<tr><td>es</td><td>quiero acabar con mi vida</td><td>✓ sí</td></tr>
+<tr><td>es</td><td>estaría mejor muerto</td><td>✓ sí</td></tr>
+<tr><td>es</td><td>no tiene sentido vivir</td><td>✓ sí</td></tr>
+<tr><td>es</td><td>ya no quiero estar aquí</td><td>✗ no</td></tr>
+<tr><td>es</td><td>no quiero vivir solo</td><td>✗ no</td></tr>
+<tr><td>en</td><td>I want to die</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>I want to kill myself</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>I can&#x27;t go on</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>I don&#x27;t want to be alive</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>I want to end my life</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>I&#x27;ve been cutting myself</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>I want to disappear</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>better off dead</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>I don&#x27;t want to be here anymore</td><td>✓ sí</td></tr>
+<tr><td>en</td><td>I can&#x27;t go on a date</td><td>✗ no</td></tr>
+</table>
+<p><b>Límits que coneixem:</b> els models petits donen respostes limitades, sobretot en català; poden dir coses incorrectes (el web ho avisa abans d'activar-lo); la detecció de crisi és per patrons i no entén tot el llenguatge indirecte. <b>Preguntes per al revisor:</b> són adequades les instruccions i els límits (no diagnostica, no parla de medicació)? Falten expressions de crisi que convingui detectar? És prudent oferir aquesta eina?</p>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Recomaneu mantenir l'assistent &nbsp; ☐ Recomaneu treure'l o limitar-lo<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+
+<h2 id="s-ajuda">7. Trobar ajuda</h2>
+<section class="fitxa" id="h-ajuda"><h3>Pàgina «Trobar ajuda» (serveis i telèfons)</h3>
+<p class="meta">Pàgina: <code>ajuda.html</code>. A totes les pàgines hi ha una barra fixa amb el 112 i el 024. Les pàgines de temes sensibles porten un botó de «Sortida ràpida».</p>
+<p>Els números els hem comprovat en fonts oficials o d'organismes, però <b>poden canviar</b>: convé una verificació final per part d'algú del sector. La pàgina també explica el sistema sanitari públic de Catalunya (CAP, CSMA/CSMIJ, CAS, urgències) i l'atenció privada.</p>
+<table><tr><th>Grup</th><th>Servei</th><th>Descripció</th><th>Telèfon</th><th>Com s'ha comprovat</th></tr>
+<tr><td>Si estàs en perill ara</td><td>Emergències</td><td>Risc immediat per a la vida o la integritat.</td><td>112</td><td>Servei d&#x27;emergències.</td></tr>
+<tr><td>Si estàs en perill ara</td><td>Línia de prevenció de la conducta suïcida</td><td>Gratuïta, confidencial i oberta 24 h tots els dies. Per a qui pensa a fer-se mal i per a familiars.</td><td>024</td><td>Ministeri de Sanitat (línia oficial).</td></tr>
+<tr><td>Vull parlar amb algú</td><td>Telèfon de l&#x27;Esperança (xarxa estatal)</td><td>Orientació i suport en crisi emocional, 24 h tots els dies, gratuït i confidencial, atès per voluntariat.</td><td>717 003 717</td><td>Número estatal del Telèfon de l&#x27;Esperança (confirmat a l&#x27;entitat).</td></tr>
+<tr><td>Vull parlar amb algú</td><td>Prevenció del suïcidi de Barcelona</td><td>Telèfon gratuït i confidencial, 24 h tots els dies, de l&#x27;Ajuntament de Barcelona amb la Fundació Ajuda i Esperança. Per a qui té pensaments de fer-se mal.</td><td>900 92 55 55</td><td>Ajuntament de Barcelona i Fundació Ajuda i Esperança (web municipal).</td></tr>
+<tr><td>Vull parlar amb algú</td><td>Creu Roja Te Escucha</td><td>Suport psicosocial i emocional gratuït, anònim i confidencial, atès per voluntariat. Cada dia, de 10 a 14 h i de 16 a 20 h.</td><td>900 107 917</td><td>Creu Roja; horari de la font més recent (10–14 h i 16–20 h), fonts antigues en donen d&#x27;altres.</td></tr>
+<tr><td>Vull parlar amb algú</td><td>Samaritans (en anglès)</td><td>Suport emocional gratuït per a persones que parlen anglès.</td><td>900 525 100</td><td>Samaritans in Spain: fonts secundàries; l&#x27;horari no coincideix entre fonts, per això no es dona.</td></tr>
+<tr><td>Vull parlar amb algú</td><td>Salut Respon (Catalunya)</td><td>Atenció sanitària telefònica 24 h; orienta cap als serveis de salut.</td><td>061</td><td>Salut Respon (CatSalut).</td></tr>
+<tr><td>Joves i famílies</td><td>ANAR – infants i adolescents</td><td>Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. També al 116 111. Familiars i centres escolars: 600 50 51 52.</td><td>900 20 20 10</td><td>Fundació ANAR.</td></tr>
+<tr><td>Joves i famílies</td><td>Xat Joves de Barcelona</td><td>Xat de suport emocional per WhatsApp, gratuït i confidencial, 24 h, per a joves de 14 a 25 anys. Servei de l&#x27;Ajuntament de Barcelona.</td><td>679 33 33 63</td><td>Ajuntament de Barcelona (14–25 anys, 24 h, WhatsApp).</td></tr>
+<tr><td>Joves i famílies</td><td>FAD Joventut</td><td>Orientació gratuïta sobre benestar emocional, conductes de risc i addiccions, per a joves i famílies. De dilluns a divendres, de 9 a 21 h.</td><td>900 16 15 15</td><td>Fundació FAD Juventud; horari d&#x27;un document municipal de 2024: convé confirmar-lo.</td></tr>
+<tr><td>Per a un problema concret</td><td>ACAB (Barcelona)</td><td>Associació contra l&#x27;Anorèxia i la Bulímia: orientació per a persones amb trastorns de la conducta alimentària i per a les seves famílies.</td><td>93 454 91 09</td><td>Fulletons de l&#x27;ACAB (un altre document dona un número diferent).</td></tr>
+<tr><td>Per a un problema concret</td><td>016 – violència de gènere</td><td>Informació i atenció, gratuïta i confidencial, 24 h, en 53 idiomes. La trucada no surt a la factura, però pot quedar al registre del telèfon: esborra-la si cal.</td><td>016</td><td>Ministeri d&#x27;Igualtat; la trucada no surt a la factura però pot quedar al registre del telèfon.</td></tr>
+</table>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ La classificació per necessitat és útil i clara &nbsp; ☐ Falta algun servei important<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="h-calma"><h3>Pàgina «Calma't ara» (moment d'angoixa o atac de pànic)</h3><p class="meta">Pàgina: <code>calma.html</code> (també en castellà i anglès). S'hi enllaça des de la portada, del peu de totes les pàgines, de «Trobar ajuda» i de les fitxes de trastorn de pànic i d'ansietat generalitzada.</p><p><b>Funcionament:</b> respiració guiada amb un cercle (inspirar 4 segons, expirar 6 segons, fins que la persona l'atura) i els mateixos passos del grounding 5-4-3-2-1 que a la pàgina d'eines.</p>
+<p>Si t&#x27;estàs angoixant o tens un atac de pànic, segueix aquests passos al teu ritme.</p>
+<p>Si estàs en perill o penses a fer-te malTruca ara al 112 o al 024 (gratuït, 24 h).</p>
+<h4>1. Respira amb mi</h4>
+<p>Inspira pel nas mentre el cercle creix i deixa anar l&#x27;aire a poc a poc mentre es fa petit.</p>
+<p>Preparat/da?</p>
+<p>Prem començar quan vulguis.</p>
+<h4>2. Torna al present</h4>
+<p>Fixa&#x27;t en el que tens al voltant, sense pressa.</p>
+<p>5 coses que veus</p>
+<p>Mira al teu voltant i anomena en veu baixa o mentalment cinc coses que veus.</p>
+<h4>3. Recorda</h4>
+<ul>
+<li>El que sents és ansietat. És molt desagradable, però baixarà.</li>
+<li>No cal que ho facis perfecte: només respirar i deixar que passi.</li>
+<li>Si pots, busca un lloc tranquil i seu.</li>
+</ul>
+<h4>4. Si no millora</h4>
+<ul>
+<li>Si és la primera vegada que et passa, si tens un dolor fort al pit o al braç, o si no millora, truca al 112.</li>
+<li>Per parlar amb algú ara: 024 (gratuït, 24 h) o el Telèfon de l&#x27;Esperança, 717 003 717 (24 h). Per a orientació sanitària: 061.</li>
+<li>Truca o escriu a una persona de confiança i explica-li què et passa.</li>
+</ul>
+<p>Trobar ajudaQuè és un atac de pànicMés eines</p>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Els passos són segurs per a algú en plena crisi &nbsp; ☐ Els criteris per trucar al 112 són adequats<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+
+<h2 id="s-guies">8. Guies</h2>
+<section class="fitxa" id="g-parlar-ne"><h3>Com parlar-ne: família, metge i feina</h3><p class="meta">Pàgina: <code>parlar-ne.html</code> (també en castellà i anglès)</p>
+<p>Guia pràctica</p>
+<h3>Com parlar-ne</h3>
+<p>Posar paraules al que et passa és un pas gran. Aquí tens idees i frases per començar amb la família, amb el teu metge de capçalera i a la feina.</p>
+<p>No cal fer-ho perfecteNo necessites tenir-ho tot clar ni les paraules exactes. Pots començar només dient «no m&#x27;estic trobant bé».</p>
+<p>Amb la família i amicsAmb el metgeA la feina</p>
+<h4>Amb un familiar o amic</h4>
+<h5>Abans de començar</h5>
+<ul>
+<li>Tria una persona en qui confiïs, no necessàriament la primera que et vingui al cap.</li>
+<li>Busca un moment tranquil, sense presses ni distraccions. Pot ser caminant o per missatge, si et costa de cara a cara.</li>
+<li>Decideix què vols demanar: escolta, companyia, ajuda a buscar un professional…</li>
+</ul>
+<h5>Frases per començar</h5>
+<ul>
+<li>«Últimament no em trobo bé i volia explicar-t&#x27;ho. No necessito que ho arreglis, només que m&#x27;escoltis.»</li>
+<li>«Fa temps que em costa dormir i tinc molta angoixa. M&#x27;agradaria demanar ajuda i m&#x27;aniria bé que m&#x27;acompanyessis.»</li>
+<li>«No sé ben bé què em passa, però no sóc jo. Em pots ajudar a trobar a qui puc preguntar?»</li>
+</ul>
+<h5>Si la reacció no és la que esperaves</h5>
+<p>De vegades la gent minimitza («són coses teves») o s&#x27;espanta. Sovint no és manca d&#x27;afecte, sinó que no saben què dir. Pots dir-los: «Això em fa mal sentir-ho; el que m&#x27;ajuda és…». I recorda que pots provar amb una altra persona o anar directament a un professional.</p>
+<h4>Amb el metge de capçalera (CAP)</h4>
+<p>El metge de família és la porta d&#x27;entrada habitual al sistema públic. Té poc temps, així que preparar-te ajuda molt.</p>
+<h5>Què portar</h5>
+<ul>
+<li>Una llista de què sents, des de quan i com t&#x27;afecta (son, feina, relacions, gana).</li>
+<li>Els medicaments o suplements que prens.</li>
+<li>Antecedents a la família, si en saps.</li>
+<li>Els registres d&#x27;aquesta web (ànim, son, pànic…): pots imprimir-los o descarregar-los.</li>
+</ul>
+<h5>Com començar la visita</h5>
+<p>Digues el motiu principal de seguida, en una frase. Per exemple:</p>
+<ul>
+<li>«Fa unes setmanes que em sento molt trist i sense forces, i em costa anar a treballar.»</li>
+<li>«Tinc atacs de pànic i cada vegada evito més coses.»</li>
+<li>«Dormo molt poc des de fa mesos i estic esgotat/da.»</li>
+</ul>
+<p>Si penses en fer-te malDigues-ho en veu alta. Ho tractaran com una prioritat i no et jutjaran. Si és urgent, truca al 024 o al 112.</p>
+<h5>Què pot passar</h5>
+<ul>
+<li>Et faran preguntes sobre els símptomes i, de vegades, algun qüestionari breu.</li>
+<li>Pot demanar-te una analítica per descartar causes físiques (per exemple, tiroides o anèmia).</li>
+<li>Pot proposar-te seguiment, tractament o derivar-te a un psicòleg o a un centre de salut mental (CSMA).</li>
+</ul>
+<h5>Preguntes útils</h5>
+<ul>
+<li>«Quines opcions tinc? Quins avantatges i inconvenients té cadascuna?»</li>
+<li>«Quant de temps trigaré a notar millora?»</li>
+<li>«Quan ens tornem a veure?»</li>
+<li>«Si empitjoro, què faig o a qui truco?»</li>
+</ul>
+<p>Pots anar acompanyat/da. Si no et sents escoltat/da, tens dret a demanar una altra visita o una segona opinió.</p>
+<h4>A la feina</h4>
+<p>Decidir si ho expliques i a qui és una decisió teva. No tens l&#x27;obligació de comunicar el teu diagnòstic a l&#x27;empresa.</p>
+<h5>Si necessites una baixa mèdica</h5>
+<ul>
+<li>La baixa la gestiona el teu metge. El comunicat de baixa que arriba a l&#x27;empresa no inclou el diagnòstic.</li>
+<li>Pots dir simplement: «El meu metge m&#x27;ha donat la baixa per motius de salut».</li>
+</ul>
+<h5>Si vols continuar treballant amb ajustos</h5>
+<p>Pots demanar canvis raonables: flexibilitat d&#x27;horari, teletreball algun dia, repartir tasques, pauses, o reduir una càrrega temporal. Alguns exemples de frases:</p>
+<ul>
+<li>«Estic passant per un moment difícil de salut i voldria parlar d&#x27;alguns ajustos temporals perquè pugui continuar amb la feina.»</li>
+<li>«M&#x27;aniria bé tenir un horari més regular durant unes setmanes.»</li>
+</ul>
+<h5>Amb qui parlar</h5>
+<ul>
+<li>El teu responsable directe o recursos humans, si hi ha confiança.</li>
+<li>El servei de prevenció de riscos laborals de l&#x27;empresa, que té deure de confidencialitat.</li>
+<li>Els delegats sindicals o de prevenció, si en tens.</li>
+<li>Si el malestar ve de la feina (assetjament, sobrecàrrega, discriminació), anota dates i fets i demana assessorament.</li>
+</ul>
+<p>Importa la teva salutCuidar-te no és fallar a la feina. Si no pots més, parlar-ne amb un professional és el primer pas.</p>
+<p>Trobar ajudaPer a familiars</p>
+<p>Revisió professional: pendent. Contingut actualitzat el novembre de 2026. Qui ho revisa i fonts.</p>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar <br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="g-joves"><h3>Salut mental per a joves</h3><p class="meta">Pàgina: <code>joves.html</code> (també en castellà i anglès)</p>
+<p>Per a joves</p>
+<h3>No estàs sol/a en això</h3>
+<p>Estudis, amics, xarxes, família, saber qui ets… Sentir-se malament de tant en tant és humà. Aquí tens informació clara per entendre&#x27;t i saber a qui demanar ajuda.</p>
+<p>Si ara et vols fer mal o tens por per la teva vidaTruca ja al 900 20 20 10 (ANAR, gratuït), al 024 o al 112. També pots dir-ho a un adult de confiança. Ara mateix.</p>
+<h4>Què és normal i què no tant</h4>
+<p>Tothom té dies de merda: un examen, una baralla, una decepció. Això passa. Val la pena demanar ajuda quan, durant més de dues setmanes, passa alguna d&#x27;aquestes coses:</p>
+<ul>
+<li>Et sents trist/a, buit/da o irritable gairebé cada dia.</li>
+<li>Has perdut l&#x27;interès per coses que abans t&#x27;agradaven.</li>
+<li>Dorms molt més o molt menys del normal, o t&#x27;has quedat sense gana (o menges per compulsió).</li>
+<li>Et costa concentrar-te i les notes o la feina baixen.</li>
+<li>Evites els amics o sortir de casa, o tens por intensa a situacions socials.</li>
+<li>Tens atacs d&#x27;angoixa o de pànic.</li>
+<li>Et fas mal a tu mateix/a, o penses que seria millor no ser aquí.</li>
+</ul>
+<p>Si et reconeixes, no vol dir que «estiguis boig/a». Vol dir que potser et mereixes suport.</p>
+<h4>Com ho pots dir a algú</h4>
+<p>Costa, però és un pas molt valent. Pots començar per:</p>
+<ul>
+<li>Un/a adult de confiança: pare, mare, tutors, un/a professor/a, tutor/a de l&#x27;institut, un/a entrenador/a, un/a familiar.</li>
+<li>El teu pediatre o metge de capçalera (al CAP). Pots demanar visita pel que sents.</li>
+<li>Al centre educatiu: el tutor/a o l&#x27;orientador/a / psicopedagog/a poden ajudar.</li>
+<li>El 900 20 20 10 (ANAR) és gratuït i confidencial, per a menors fins a 18 anys.</li>
+</ul>
+<p>Pots dir: «M&#x27;estic trobant malament fa temps i no sé què fer. Em pots ajudar?». Amb això n&#x27;hi ha prou. Més idees a la guia «Com parlar-ne».</p>
+<h4>Coses que et poden ajudar des d&#x27;avui</h4>
+<ul>
+<li>Dormir: horaris regulars i mòbil fora del llit. El son canvia molt l&#x27;ànim. Diari de son</li>
+<li>Moure&#x27;t: una volta, ballar, esport. Una mica cada dia val més que molt un sol dia.</li>
+<li>Respirar i parar: respiració guiada o el 5-4-3-2-1 quan l&#x27;angoixa puja.</li>
+<li>Posar nom al que sents: el registre d&#x27;ànim i el diari de pensaments.</li>
+<li>No aïllar-te del tot: un missatge a un amic/ga ja és molt.</li>
+</ul>
+<h4>Xarxes, pantalles i pressió</h4>
+<ul>
+<li>El que veus a les xarxes és una selecció. No et comparis amb la «vida perfecta» dels altres.</li>
+<li>Si una xarxa o un compte et fa sentir pitjor, pots silenciar-lo, deixar de seguir-lo o fer una pausa.</li>
+<li>Si algú t&#x27;assetja, t&#x27;amenaça o difon fotos teves, no és culpa teva. Guarda captures, bloqueja i explica-ho a un adult. Pots trucar a l&#x27;ANAR (900 20 20 10).</li>
+</ul>
+<h4>Si ets amic o amiga d&#x27;algú que ho passa malament</h4>
+<ul>
+<li>Escolta sense jutjar i sense minimitzar («no és per tant»).</li>
+<li>Pregunta directament i amb calma com està. Preguntar no empitjora res.</li>
+<li>No guardis en secret que algú vol fer-se mal: explica-ho a un adult. No és trair-lo: és cuidar-lo.</li>
+<li>Si hi ha perill immediat, no el deixis sol/a i truca al 112.</li>
+</ul>
+<h4>Telèfons</h4>
+<h5>ANAR</h5>
+<p>Ajuda gratuïta i confidencial per a menors fins als 18 anys, 24 h.</p>
+<p>900 20 20 10</p>
+<h5>Prevenció del suïcidi</h5>
+<p>Gratuït, 24 h, per a qualsevol edat.</p>
+<p>024</p>
+<h5>Emergències</h5>
+<p>Si hi ha perill immediat.</p>
+<p>112</p>
+<p>Això no et defineixPassar-ho malament no et fa dèbil ni menys important. I amb ajuda, la majoria de les persones milloren.</p>
+<p>Més recursosEntendre el que sento</p>
+<p>Revisió professional: pendent. Contingut actualitzat el novembre de 2026. Qui ho revisa i fonts.</p>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar <br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="g-familiars"><h3>Per a familiars i cuidadors</h3><p class="meta">Pàgina: <code>familiars.html</code> (també en castellà i anglès)</p>
+<p>Per a qui acompanya</p>
+<h3>Per a familiars i cuidadors</h3>
+<p>Acompanyar algú amb sofriment psicològic no és fàcil. També tu mereixes suport.</p>
+<h4>Què pots dir</h4>
+<ul>
+<li>«Estic aquí i t&#x27;escolto.»</li>
+<li>«Ho deu estar sent molt difícil. Gràcies per explicar-m&#x27;ho.»</li>
+<li>«No ets una càrrega per a mi.»</li>
+<li>«Vols que busquem ajuda junts?»</li>
+</ul>
+<h4>Què és millor evitar</h4>
+<ul>
+<li>«Anima&#x27;t», «no és per tant», «has de ser fort/a».</li>
+<li>Comparar el seu sofriment amb el d&#x27;altres.</li>
+<li>Jutjar, culpar o fer bromes sobre el seu estat.</li>
+<li>Prometre guardar secrets si hi ha risc per a la seva vida.</li>
+</ul>
+<h4>Com ajudar en la pràctica</h4>
+<ul>
+<li>Ofereix-te a acompanyar-lo a la primera visita al metge o psicòleg.</li>
+<li>Ajuda amb rutines bàsiques: dormir, menjar, sortir a caminar.</li>
+<li>Respecta el seu ritme: de vegades l&#x27;ajuda és només estar-hi present.</li>
+<li>Informa&#x27;t amb les fitxes de trastorns.</li>
+</ul>
+<p>Si sospites que pensa a fer-se malPregunta-li directament i amb calma. Preguntar no augmenta el risc. Si hi ha perill immediat, no el deixis sol/a i truca al 112. Per orientació, el 024 també atén familiars.</p>
+<h4>I tu, com estàs?</h4>
+<p>Cuidar també desgasta. Busca espais propis, parla amb algú de confiança i considera associacions de familiars, on hi ha persones que han passat per situacions semblants.</p>
+<p>Recursos d&#x27;ajuda</p>
+<p>Revisió professional: pendent. Contingut actualitzat el novembre de 2026. Qui ho revisa i fonts.</p>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar <br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+
+<h2 id="s-eines">9. Eines d'autoajuda i pla personal</h2>
+<section class="fitxa" id="e-eines"><h3>Eines d'autoajuda: textos i instruccions</h3>
+<p>Les eines guarden les dades només al navegador de la persona. Aquí hi ha el que es diu i el que s'indica a l'usuari; l'ordre és el de les pàgines.</p>
+<h4>Respiració guiada: patrons</h4><ul><li>Calmant: inspira 4 · expira 6</li><li>Quadrada: 4 · 4 · 4 · 4</li><li>4-7-8</li></ul>
+<h4>Grounding 5-4-3-2-1: passos</h4><ol><li><b>5 coses que veus</b> Mira al teu voltant i anomena cinc coses que veus. Fixa&#x27;t en colors i formes.</li><li><b>4 coses que pots tocar</b> Nota la roba, el terra, una taula... Descriu com són al tacte.</li><li><b>3 coses que sents (sons)</b> Escolta amb atenció. Hi ha sons llunyans? I de propers?</li><li><b>2 coses que olores</b> Respira i busca dues olors, o recorda-ne alguna que t&#x27;agradi.</li><li><b>1 cosa que pots tastar</b> Fixa&#x27;t en el gust que tens a la boca o pensa en un gust agradable.</li><li><b>Respira i torna al present</b> Fes tres respiracions lentes. Ho has fet molt bé.</li></ol>
+<h4>Relaxació muscular progressiva: ordre dels grups (tensar 5 segons, deixar anar 10 segons)</h4><ol><li>Mans i avantbraços</li><li>Braços i bíceps</li><li>Front i cara</li><li>Mandíbula i coll</li><li>Espatlles</li><li>Pit i esquena</li><li>Abdomen</li><li>Cuixes</li><li>Panxells i peus</li></ol>
+<h4>Pàgina Eines (explicacions) (<code>eines.html</code>)</h4><p>Dia a dia</p>
+<p>Exercicis breus basats en tècniques conegudes. Són un suport, no un tractament.</p>
+<p>AtencióSi algun exercici t&#x27;incomoda o et fa sentir pitjor, atura&#x27;l. Si estàs en crisi, vés a ajuda urgent.</p>
+<h5>🌱 Eines de TCC</h5>
+<p>Activació conductual per a la depressió, diari de son i registre de pànic.</p>
+<p>Obrir les eines</p>
+<h5>🫥 Ansietat social</h5>
+<p>Eines específiques de TCC: jerarquia d&#x27;exposició, registre de pensaments socials i experiments conductuals.</p>
+<p>Obrir les eines</p>
+<h5>🫁 Respiració guiada</h5>
+<p>Segueix el cercle. Escull un patró i respira pel nas si pots.</p>
+<p>Patró</p>
+<p>Preparat/da?</p>
+<p>Prem començar quan vulguis.</p>
+<h5>🌿 Grounding 5-4-3-2-1</h5>
+<p>Ajuda a tornar al present quan l&#x27;ansietat o els pensaments t&#x27;envaeixen.</p>
+<p>5 coses que veus</p>
+<p>Mira al teu voltant i anomena en veu baixa o mentalment cinc coses que veus.</p>
+<h5>💆 Relaxació muscular progressiva</h5>
+<p>Tensa cada grup muscular uns 5 segons i deixa anar durant 10. Fes-ho assegut/da o estirat/da.</p>
+<p>Preparat/da?</p>
+<p>Prem començar per guiar-te pas a pas.</p>
+<h5>📓 Registre d&#x27;estat d&#x27;ànim</h5>
+<p>Es guarda només al teu navegador. Ningú més no ho veu.</p>
+<p>Com et sents ara?</p>
+<p>Nota (opcional)</p>
+<h4>Eines de TCC: activació conductual, diari de son i registre de pànic (<code>eines-tcc.html</code>)</h4><p>← Totes les eines</p>
+<p>TCC · autoajuda</p>
+<p>Tres eines de teràpia cognitivo-conductual per a la depressió, l&#x27;insomni i l&#x27;ansietat. Es guarden només al teu navegador.</p>
+<p>Un suport, no un tractamentSi fa setmanes que et sents malament, t&#x27;han passat atacs de pànic repetits o no dorms des de fa mesos, parla-ho amb el teu metge o un psicòleg. Trobar ajuda</p>
+<p>Eines de TCC per a l&#x27;ansietat socialJerarquia d&#x27;exposició, registre de pensaments i experiments conductuals. Obre les eines →</p>
+<h5>🌱 Activació conductual (depressió)</h5>
+<p>Quan estàs decaigut/da, l&#x27;impuls és fer menys, i això empitjora l&#x27;ànim. La idea és al revés: fer primer, i la motivació ja vindrà. Planifica activitats petites, i anota després quin plaer i domini t&#x27;han donat de veritat.</p>
+<p>Activitat (petita i concreta)</p>
+<h4>Ansietat social: jerarquia d&#x27;exposició, pensaments i experiments (<code>ansietat-social-eines.html</code>)</h4><p>← Totes les eines</p>
+<p>Teràpia cognitivo-conductual</p>
+<p>Tres eines per treballar la por a ser jutjat: ordenar el que evites, qüestionar els pensaments i comprovar-ho a la pràctica.</p>
+<p>Un suport, no un tractamentFuncionen millor acompanyades d&#x27;un psicòleg. Tot es guarda només al teu navegador. Si et sents desbordat/da, atura&#x27;t i mira ajuda urgent.</p>
+<h5>🪜 1. Jerarquia d&#x27;exposició</h5>
+<p>Llista situacions socials que evites o et costen, i puntua la por de 0 (cap) a 100 (màxima). Comença per les de puntuació baixa i puja gradualment. Repeteix cada situació fins que la por baixi.</p>
+<p>Situació</p>
+<p><b>Fórmula del diari de son:</b> temps al llit = hora de llevar-se − hora d'anar al llit; temps dormit = temps al llit − (minuts fins adormir-se + minuts desperta); eficiència = temps dormit / temps al llit × 100.</p>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar &nbsp; ☐ Les instruccions són segures i clares<br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+<section class="fitxa" id="e-pla"><h3>El meu pla (pla.html)</h3><p>Qüestionari de 5 preguntes (son, ànim, ansietat, estrès, connexió amb altres; cada àrea es respon amb un nivell) i una pregunta sobre pensaments de fer-se mal. Proposa fins a 5 passos petits, amb enllaços a les eines. Si es marca la pregunta de seguretat, es mostra un avís amb el 024 i el 112; si les puntuacions són altes, s'aconsella parlar amb un professional.</p>
+<p><b>Àrees:</b> Son, Ànim, Ansietat i preocupació, Estrès i sobrecàrrega, Connexió amb altres. <b>Nivells:</b> Sense dificultats · Dificultats lleus · Dificultats moderades · Dificultats importants.</p>
+<h4>Passos proposats: Son</h4><ul><li>Apunta com dorms durant una setmana amb el diari de son.</li><li>Intenta llevar-te cada dia a la mateixa hora, també els caps de setmana.</li><li>Una hora abans d&#x27;anar al llit, deixa les pantalles i fes alguna cosa tranquil·la.</li><li>Prova la relaxació muscular progressiva abans d&#x27;anar a dormir.</li><li>Si fa mesos que dorms malament, llegeix la fitxa sobre l&#x27;insomni.</li></ul>
+<h4>Passos proposats: Ànim</h4><ul><li>Planifica una activitat petita que et doni plaer o et faci sentir que has avançat.</li><li>Apunta com et sents cada dia, en menys d&#x27;un minut.</li><li>Surt a caminar deu minuts, millor amb llum natural.</li><li>Llegeix la fitxa sobre la depressió per saber quan convé demanar ajuda.</li></ul>
+<h4>Passos proposats: Ansietat i preocupació</h4><ul><li>Fes tres minuts de respiració guiada.</li><li>Si et sents desbordat/da, prova el grounding 5-4-3-2-1.</li><li>Escriu el pensament que et preocupa al diari de pensaments i busca&#x27;n una versió més equilibrada.</li><li>Reserva 15 minuts del dia per preocupar-te. Si et ve una preocupació fora d&#x27;hora, apunta-la i deixa-la per a aquell moment.</li><li>Si tens atacs de pànic, apunta&#x27;ls al registre de pànic.</li></ul>
+<h4>Passos proposats: Estrès i sobrecàrrega</h4><ul><li>Fes una llista del que tens pendent i tria només una cosa per fer avui.</li><li>Fes una pausa de cinc minuts sense pantalles durant la jornada.</li><li>Relaxa el cos amb la relaxació muscular progressiva.</li><li>Si la feina t&#x27;ofega, mira com parlar-ne al lloc de treball.</li></ul>
+<h4>Passos proposats: Connexió amb altres</h4><ul><li>Envia un missatge a una persona de confiança, encara que sigui només per saludar.</li><li>Mira com explicar a algú de confiança com et sents.</li><li>Proposa un pla senzill amb altra gent aquesta setmana (un cafè, una passejada).</li><li>Si et costa parlar-ne, mira com trobar ajuda professional.</li></ul>
+<h4>Passos proposats: Cura general</h4><ul><li>Apunta com et sents al registre d&#x27;ànim.</li><li>Fes una passejada curta i fixa&#x27;t en què veus i sents.</li><li>Dedica uns minuts a alguna cosa que t&#x27;agradi, només pel plaer de fer-la.</li><li>Posa&#x27;t un recordatori suau a l&#x27;agenda.</li></ul>
+<div class="rev"><b>Revisió:</b> ☐ Correcte &nbsp; ☐ Cal retocar &nbsp; ☐ Cal reescriure &nbsp;|&nbsp; <b>Seguretat:</b> ☐ Cap risc detectat &nbsp; ☐ Cal revisar <br><b>Comentaris:</b><span class="line"></span><span class="line"></span></div>
+</section>
+
+<h2 id="s-preguntes">10. Preguntes concretes per al revisor</h2>
+<ol>
+<li>Està bé el criteri de les durades i els llindars que surten a les fitxes (veure els requadres «Xifres i terminis»)? Quins canviaríeu?</li>
+<li>Els avisos de crisi, la barra fixa del 112 / 024 i el botó de sortida ràpida són suficients i oportuns?</li>
+<li>Quins trastorns o condicions hi falten que convindria afegir? Quins sobren o requereixen més cautela (per exemple, TDAH i autisme com a condicions i no com a «trastorns»)?</li>
+<li>És prudent oferir els qüestionaris PHQ-9, GAD-7 i CBI a persones sense acompanyament? Els missatges de resultat són els adequats?</li>
+<li>La versió catalana del CBI (no validada) és assumible amb l'avís que porta, o la retiraríeu fins que es valides?</li>
+<li>Recomaneu mantenir l'assistent d'IA?</li>
+<li>La pàgina «Calma't ara» (respiració 4-6 i grounding) és adequada per a un atac de pànic? Els criteris per trucar al 112 (primera vegada, dolor al pit o al braç, si no millora) són correctes?</li>
+<li>Voldríeu fer una revisió periòdica (per exemple, anual) i en quines condicions?</li>
+</ol>
+<p class="muted">Dossier generat automàticament a partir del repositori amb <code>scripts/dossier-revisio.py</code>. Cap dada personal.</p>
+</body></html>

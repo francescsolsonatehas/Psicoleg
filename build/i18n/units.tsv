@@ -20,6 +20,7 @@ b54fb4	Canviar entre mode clar i fosc
 9494bd	<a#0>← Tots els trastorns</a>
 f048d5	<span#0>Ansietat i relacionats</span>
 74ea04	🌊 Trastorn d'ansietat generalitzada
+935c0f	<strong>Si ara tens un atac de pànic o t'estàs angoixant</strong><a#0>Segueix els passos de «Calma't ara» →</a>
 f92070	<strong>Informació, no diagnòstic</strong>Aquesta fitxa és informativa. Només un professional pot valorar la teva situació.
 ed0e53	En aquesta pàgina
 8b9e4b	<strong>En aquesta pàgina</strong>
@@ -51,7 +52,9 @@ fbe56a	Consells per a familiars i amics
 c767dd	Escolta sense minimitzar («no és per tant»).
 5ea504	Evita donar-li la raó en cada por, però també forçar-lo a enfrontar-s'hi de cop.
 904705	Anima'l a demanar ajuda i ofereix-te a acompanyar-lo a la primera visita.
+8b1f3e	<strong>Si ara estàs en perill</strong>Truca al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h). <a#2>Més opcions d'ajuda urgent</a>
 eb39b9	<a#0>Trobar ajuda</a><a#1>Eines d'autoajuda</a>
+34b94a	Imprimir la fitxa
 09f4ce	<strong>Fonts d'aquesta fitxa</strong>
 4752c6	Aquesta fitxa és una síntesi divulgativa feta amb ajuda d'IA a partir d'aquestes fonts. No les substitueix: consulta-les per ampliar o contrastar la informació.
 1b9bc4	<a#0>Canal Salut: Ansietat</a> <span#1>(en català)</span>
@@ -62,6 +65,7 @@ f13117	<a#0>NICE: Generalised anxiety disorder and panic disorder in adults (CG1
 7af0bd	<strong>Revisió professional:</strong> pendent. Contingut actualitzat el novembre de 2026. <a#0>Qui ho revisa i fonts</a>.
 dee875	Informació i eines per cuidar la salut mental. Contingut informatiu: no substitueix l'atenció d'un professional sanitari.
 2aebd8	Seccions
+088e69	<a#0>Calma't ara</a>
 5caf2a	<a#0>El meu pla</a>
 6dab32	<a#0>Cerca i índex</a>
 902c91	Legal
@@ -592,8 +596,8 @@ d84ad2	Ansietat per la salut (hipocondria)
 e5dbdb	<a#0>Necessito ajuda ara</a> <a#1>Vull entendre el que sento</a> <a#2>Eines d'autoajuda</a>
 852667	<strong>Aquesta web no substitueix un professional</strong>No diagnostica ni prescriu tractaments. Si estàs en crisi, truca al 112 o al 024. Pots tenir una vida millor, i demanar ajuda és un acte de valentia.
 48806f	Per on vols començar?
-adda31	Respira
-6b22a4	Exercicis guiats de respiració per calmar-te en pocs minuts.
+08e885	Calma't ara
+e5bdf0	Passos senzills per a un moment d'angoixa o un atac de pànic.
 641d00	Registre d'ànim
 a7cd0d	Apunta com et sents. Es guarda només al teu dispositiu.
 407857	Diari de pensaments
@@ -680,6 +684,23 @@ f8356a	Entrades anteriors
 63e071	📦 Les meves dades
 060055	Imprimeix o descarrega els teus registres per portar-los a la consulta, fes còpies i crea recordatoris.
 c003ed	<a#0>Obrir</a>
+69e0ee	Calma't ara: respiració i passos per a un moment d'angoixa | Psicòleg
+b720f0	Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.
+a1d28d	Si t'estàs angoixant o tens un atac de pànic, segueix aquests passos al teu ritme.
+cefb7b	<strong>Si estàs en perill o penses a fer-te mal</strong>Truca ara al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h).
+51a8c2	1. Respira amb mi
+7e1841	Inspira pel nas mentre el cercle creix i deixa anar l'aire a poc a poc mentre es fa petit.
+b8e0ce	2. Torna al present
+df7751	Fixa't en el que tens al voltant, sense pressa.
+9b89dc	3. Recorda
+3da25b	El que sents és ansietat. És molt desagradable, però baixarà.
+1144d2	No cal que ho facis perfecte: només respirar i deixar que passi.
+7e2c06	Si pots, busca un lloc tranquil i seu.
+58f042	4. Si no millora
+3a2325	Si és la primera vegada que et passa, si tens un dolor fort al pit o al braç, o si no millora, truca al <a#0>112</a>.
+ebb4df	Per parlar amb algú ara: <a#0>024</a> (gratuït, 24 h) o el Telèfon de l'Esperança, <a#1>717 003 717</a> (24 h). Per a orientació sanitària: <a#2>061</a>.
+040275	Truca o escriu a una persona de confiança i explica-li què et passa.
+735c19	<a#0>Trobar ajuda</a><a#1>Què és un atac de pànic</a><a#2>Més eines</a>
 666672	Ansietat social: eines de TCC | Psicòleg
 eca898	Jerarquia d'exposició, registre de pensaments i experiments conductuals per treballar l'ansietat social amb TCC.
 52acd9	<a#0>← Totes les eines</a>
@@ -1020,6 +1041,7 @@ dccc68	<span#0>Recursos</span>
 8fb740	Trobar ajuda
 44bb74	Telèfons i serveis per a diferents moments. Si dubtes, truca: ningú no et jutjarà.
 316285	<strong>Urgent: perill per a tu o per a algú altre</strong>No esperis. Truca ara.
+aa4d3f	Si no hi ha perill però t'estàs angoixant, segueix els passos de <a#0>Calma't ara</a>.
 f28e21	Si estàs en perill ara
 bd8472	Si hi ha risc per a la vida o la integritat de qualsevol persona, no esperis.
 5c1d09	Risc immediat per a la vida o la integritat.
@@ -1029,8 +1051,6 @@ de44b0	Gratuïta, confidencial i oberta 24 h tots els dies. Per a qui pensa a fe
 6d20f4	Per a un moment difícil, encara que no sigui una emergència.
 368bb2	Telèfon de l'Esperança (xarxa estatal)
 232f76	Orientació i suport en crisi emocional, 24 h tots els dies, gratuït i confidencial, atès per voluntariat.
-5da90f	Telèfon de l'Esperança
-fc1461	Suport emocional per escoltar i acompanyar (Barcelona).
 fab684	Prevenció del suïcidi de Barcelona
 71c692	Telèfon gratuït i confidencial, 24 h tots els dies, de l'Ajuntament de Barcelona amb la Fundació Ajuda i Esperança. Per a qui té pensaments de fer-se mal.
 673061	Creu Roja Te Escucha
@@ -1108,7 +1128,7 @@ c84bb1	Privacitat i cookies | Psicòleg
 5c045e	<strong>En resum</strong>Aquest web no recull dades personals, no té comptes d'usuari, no fa servir cookies ni analítica de tercers.
 eaebcb	Dades que es guarden
 80f64a	Les eines (registre d'ànim, diari de pensaments, activació conductual, diari de son, registre de pànic, eines d'ansietat social i el pla personal) i les preferències (mode fosc, mida del text) es guarden <strong>únicament al teu navegador</strong> mitjançant el seu emmagatzematge local (localStorage). No s'envien a cap servidor. Pots esborrar-les en qualsevol moment des de les mateixes eines o esborrant les dades del lloc al navegador.
-47a656	Els resultats dels cribratges es calculen al teu dispositiu i no es desen.
+fff99c	Els resultats dels cribratges es calculen al teu dispositiu i no es desen, tret que premis «Desar el resultat al meu navegador». En aquest cas es guarda només la puntuació (mai les respostes), també únicament al teu navegador, i la pots esborrar des de la mateixa pàgina o des de «Les meves dades».
 45fdf3	Les còpies de seguretat, els resums per imprimir i els recordatoris (.ics) es generen al teu navegador i es descarreguen al teu dispositiu; mai passen per cap servidor. Si comparteixes aquests fitxers, ets tu qui en decideix el destí.
 f5db6a	Cookies i tercers
 9478c2	No s'utilitzen cookies. Les tipografies es serveixen des d'aquest mateix lloc, de manera que no es fan peticions a Google Fonts ni a altres tercers. L'allotjament es fa a GitHub Pages, que pot registrar dades tècniques de connexió (com l'adreça IP) segons la seva pròpia política de privacitat.

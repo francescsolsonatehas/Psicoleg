@@ -1,3 +1,21 @@
+Inspira
+Expira
+Aturar
+Començar
+Molt bé
+Has acabat. Com et sents?
+5 coses que veus
+Mira al teu voltant i anomena cinc coses que veus. Fixa't en colors i formes.
+4 coses que pots tocar
+Nota la roba, el terra, una taula... Descriu com són al tacte.
+3 coses que sents (sons)
+Escolta amb atenció. Hi ha sons llunyans? I de propers?
+2 coses que olores
+Respira i busca dues olors, o recorda-ne alguna que t'agradi.
+1 cosa que pots tastar
+Fixa't en el gust que tens a la boca o pensa en un gust agradable.
+Respira i torna al present
+Fes tres respiracions lentes. Ho has fet molt bé.
 Fitxa
 Eina
 Pàgina
@@ -87,14 +105,22 @@ Com més alta és la puntuació (de 0 a 100), més esgotament. Als estudis dels 
 Aquest resultat és orientatiu i no és un diagnòstic.
 <div class="notice soft"><strong>Si t'ho estàs passant molt malament</strong>Pots parlar-ne amb el teu metge o amb un psicòleg. Si penses a fer-te mal, truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a>.</div>
 <div class="btn-row"><a class="btn btn-primary" href="trastorns/burnout.html">Llegir la fitxa de burnout</a><a class="btn btn-outline" href="ajuda.html">Trobar ajuda</a></div>
+Desar el resultat al meu navegador
+Opcional. Es guarda només la puntuació, no les respostes, i només en aquest navegador. Ho pots esborrar quan vulguis.
 Puntuació: {0}
+El teu historial: {0}
+Guardat només en aquest navegador. Et pot servir per veure com evoluciona i per ensenyar-ho al teu metge o psicòleg.
+Eliminar
+Esborrar l'historial de {0}
+Imprimir o descarregar per al metge
+Desat
+Vols esborrar l'historial de {0}?
 <div class="notice warn" role="alert"><strong>Gràcies per ser sincer/a</strong>Has indicat que has tingut pensaments de fer-te mal o de no voler viure. No estàs sol/a, i això es pot tractar. Truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a> si hi ha perill immediat, i parla-ho amb una persona de confiança o amb el teu metge.</div>
 <div class="btn-row"><a class="btn btn-primary" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="eines.html">Eines d'autoajuda</a></div>
 Molt malament
 Malament
 Regular
 Bé
-Molt bé
 Cura personal
 Social
 Moviment
@@ -170,6 +196,8 @@ Experiment
 Resultat
  · ansietat real 
 Après
+Qüestionaris (PHQ-9, GAD-7 i CBI)
+Qüestionari
 <p class="muted">No hi ha dades per mostrar.</p>
 <h2>Resum de registres</h2><p class="muted">Generat el 
  des del web Psicòleg. Dades escrites per la mateixa persona: no constitueixen un diagnòstic.</p>
@@ -196,24 +224,7 @@ Un pas petit per a avui: fes l'activitat que has planificat.
 Si avui t'ha vingut un pensament que pesa, mira'l amb distància.
 Un pas d'exposició
 Un pas petit amb la situació que et costa.
-Inspira
 Aguanta
-Expira
-Aturar
-Començar
-Has acabat. Com et sents?
-5 coses que veus
-Mira al teu voltant i anomena cinc coses que veus. Fixa't en colors i formes.
-4 coses que pots tocar
-Nota la roba, el terra, una taula... Descriu com són al tacte.
-3 coses que sents (sons)
-Escolta amb atenció. Hi ha sons llunyans? I de propers?
-2 coses que olores
-Respira i busca dues olors, o recorda-ne alguna que t'agradi.
-1 cosa que pots tastar
-Fixa't en el gust que tens a la boca o pensa en un gust agradable.
-Respira i torna al present
-Fes tres respiracions lentes. Ho has fet molt bé.
 Mans i avantbraços
 Braços i bíceps
 Front i cara
@@ -292,7 +303,6 @@ Vols esborrar totes les entrades?
 <div class="field"><label>Ansietat real (0-100)</label><input type="text" class="r-a2" inputmode="numeric" maxlength="3"></div>
 <div class="field"><label>Què n'he après?</label><input type="text" class="r-learn" maxlength="200"></div>
 ">Anotar resultat</button> <button class="mini" data-act="del" data-id="
-Eliminar
 <li class="muted">Encara no has planificat cap experiment.</li>
 Escriu què faràs i què creus que passarà.
 Explica què ha passat.

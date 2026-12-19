@@ -14,7 +14,7 @@ e = html.escape
 NAV = [("index.html", "Inici"), ("trastorns.html", "Trastorns"), ("eines.html", "Eines"),
        ("cribratges.html", "Cribratges"), ("parlar-ne.html", "Com parlar-ne"), ("joves.html", "Joves"), ("familiars.html", "Familiars"), ("ajuda.html", "Trobar ajuda")]
 
-FOOT_EXTRA = [("pla.html", "El meu pla"), ("cerca.html", "Cerca i índex")]
+FOOT_EXTRA = [("calma.html", "Calma't ara"), ("pla.html", "El meu pla"), ("cerca.html", "Cerca i índex")]
 
 # Pàgines amb temes sensibles (violència, autolesions, trauma): hi surt el botó «Sortida ràpida».
 QUICK_EXIT = {"ajuda.html", "joves.html", "trastorns/autolesions-suicidi.html", "trastorns/estres-posttraumatic.html", "trastorns/tept-complex.html"}
@@ -153,6 +153,8 @@ def add_review(body, root=""):
 for c in CONDITIONS:
     mites = "".join(f'<div class="myth"><b>Mite:</b> {e(m)}<br><b style="color:var(--ok)">Realitat:</b> {e(r)}</div>' for m, r in c["myths"])
     crisi = ''
+    if c["slug"] in ("trastorn-de-panic", "ansietat-generalitzada"):
+        crisi = '<div class="notice soft"><strong>Si ara tens un atac de pànic o t\'estàs angoixant</strong><a href="../calma.html">Segueix els passos de «Calma\'t ara» →</a></div>'
     if c["slug"] == "ansietat-social":
         crisi = '<div class="notice soft"><strong>Eines de TCC per a l\'ansietat social</strong>Jerarquia d\'exposició, registre de pensaments i experiments conductuals. <a href="../ansietat-social-eines.html">Obre les eines →</a></div>'
     if c["slug"] in ("depressio", "autolesions-suicidi", "trastorn-limit-personalitat"):
@@ -212,7 +214,8 @@ for c in CONDITIONS:
   <h2 id="quan-consultar">Quan consultar un professional</h2><p>{e(c["when"])}</p>
   <h2 id="tractaments">{e(c.get("treatment_title", "Quins tractaments recomanen les guies clíniques"))}</h2><p>{e(c["treatment"])}</p>
   <h2 id="familiars">Consells per a familiars i amics</h2>{li(c["family"])}{extra}
-  <div class="btn-row"><a class="btn btn-primary" href="../ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="../eines.html">Eines d'autoajuda</a></div>
+  <div class="notice warn" style="margin-top:28px"><strong>Si ara estàs en perill</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h). <a href="../ajuda.html#perill">Més opcions d'ajuda urgent</a></div>
+  <div class="btn-row"><a class="btn btn-primary" href="../ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="../eines.html">Eines d'autoajuda</a><button class="btn btn-outline" type="button" data-print>Imprimir la fitxa</button></div>
   {src_block}
   {review_note('../')}
 </div></section>'''
@@ -246,7 +249,7 @@ write("trastorns.html", with_scripts(
     ["js/hub.js"]))
 
 # ---------- Inici ----------
-tiles = [("🫁", "Respira", "Exercicis guiats de respiració per calmar-te en pocs minuts.", "eines.html#respiracio"),
+tiles = [("🌬️", "Calma't ara", "Passos senzills per a un moment d'angoixa o un atac de pànic.", "calma.html"),
          ("📓", "Registre d'ànim", "Apunta com et sents. Es guarda només al teu dispositiu.", "eines.html#anim"),
          ("🧠", "Diari de pensaments", "Una eina de teràpia cognitiva per mirar els pensaments amb distància.", "eines.html#pensaments"),
          ("📋", "Cribratges PHQ-9, GAD-7 i burnout", "Qüestionaris orientatius sobre ànim, ansietat i burnout.", "cribratges.html"),
@@ -370,6 +373,54 @@ body = '''
 
 </div></section>'''
 write("eines.html", with_scripts(page("eines.html", f"Eines d'autoajuda: respiració, grounding i registre d'ànim | {NAME}", "Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.", body, "eines.html"), ["js/eines.js"]))
+
+# ---------- Calma't ara (moment d'angoixa o atac de pànic) ----------
+body = '''
+<section class="page-hero" style="padding:20px 0 4px"><div class="container narrow">
+  <h1>Calma't ara</h1>
+  <p class="lead muted">Si t'estàs angoixant o tens un atac de pànic, segueix aquests passos al teu ritme.</p>
+</div></section>
+<section style="padding-top:6px"><div class="container narrow">
+  <div class="notice warn" role="alert"><strong>Si estàs en perill o penses a fer-te mal</strong>Truca ara al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h).</div>
+
+<div class="tool" id="respira">
+  <h2>1. Respira amb mi</h2>
+  <p class="muted">Inspira pel nas mentre el cercle creix i deixa anar l'aire a poc a poc mentre es fa petit.</p>
+  <div class="breath-wrap">
+    <button class="btn btn-primary" id="c-btn">Començar</button>
+    <div class="breath-circle" id="c-circle" role="img" aria-label="Cercle de respiració"><span id="c-text">Preparat/da?</span></div>
+    <p id="c-live" class="muted" aria-live="polite">Prem començar quan vulguis.</p>
+  </div>
+</div>
+
+<div class="tool" id="present">
+  <h2>2. Torna al present</h2>
+  <p class="muted">Fixa't en el que tens al voltant, sense pressa.</p>
+  <div class="progress"><i id="c-g-bar"></i></div>
+  <div class="step-box" aria-live="polite"><div class="big" id="c-g-title">5 coses que veus</div><p id="c-g-text" class="muted">Mira al teu voltant i anomena en veu baixa o mentalment cinc coses que veus.</p></div>
+  <div class="btn-row"><button class="btn btn-outline btn-sm" id="c-g-prev">Anterior</button><button class="btn btn-primary btn-sm" id="c-g-next">Següent</button></div>
+</div>
+
+<div class="tool" id="recorda">
+  <h2>3. Recorda</h2>
+  <ul>
+    <li>El que sents és ansietat. És molt desagradable, però baixarà.</li>
+    <li>No cal que ho facis perfecte: només respirar i deixar que passi.</li>
+    <li>Si pots, busca un lloc tranquil i seu.</li>
+  </ul>
+</div>
+
+<div class="tool" id="si-no-millora">
+  <h2>4. Si no millora</h2>
+  <ul>
+    <li>Si és la primera vegada que et passa, si tens un dolor fort al pit o al braç, o si no millora, truca al <a href="tel:112">112</a>.</li>
+    <li>Per parlar amb algú ara: <a href="tel:024">024</a> (gratuït, 24 h) o el Telèfon de l'Esperança, <a href="tel:717003717">717 003 717</a> (24 h). Per a orientació sanitària: <a href="tel:061">061</a>.</li>
+    <li>Truca o escriu a una persona de confiança i explica-li què et passa.</li>
+  </ul>
+  <div class="btn-row"><a class="btn btn-outline" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="trastorns/trastorn-de-panic.html">Què és un atac de pànic</a><a class="btn btn-outline" href="eines.html">Més eines</a></div>
+</div>
+</div></section>'''
+write("calma.html", with_scripts(page("calma.html", f"Calma't ara: respiració i passos per a un moment d'angoixa | {NAME}", "Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.", body, "calma.html"), ["js/calma.js"]))
 
 # ---------- Ansietat social: eines TCC ----------
 DIST = ["Lectura de ment (crec saber què pensen)", "Catastrofisme (ho veig pitjor del que és)", "Personalització (tot gira al meu voltant)", "Etiquetatge («sóc un fracàs»)", "Filtre mental (només veig el negatiu)", "Hauria de... (exigències rígides)"]
@@ -703,7 +754,7 @@ body = """
 </div>
 
 </div></section>"""
-write("meves-dades.html", with_scripts(page("meves-dades.html", f"Les meves dades: imprimir, còpia i recordatoris | {NAME}", "Imprimeix o descarrega els registres de les eines, fes-ne una còpia de seguretat i crea recordatoris per a l'agenda. Tot al teu dispositiu.", body, "eines.html"), ["js/plan-cat.js", "js/dades.js"]))
+write("meves-dades.html", with_scripts(page("meves-dades.html", f"Les meves dades: imprimir, còpia i recordatoris | {NAME}", "Imprimeix o descarrega els registres de les eines, fes-ne una còpia de seguretat i crea recordatoris per a l'agenda. Tot al teu dispositiu.", body, "eines.html"), ["js/plan-cat.js", "js/cribratges-logica.js", "js/dades.js"]))
 
 # ---------- Assistent IA (experimental) ----------
 body = """
@@ -809,10 +860,11 @@ body = '''
   <form id="s-form" novalidate></form>
   <div class="btn-row"><button class="btn btn-primary" id="s-calc">Veure resultat</button><button class="btn btn-outline" id="s-reset" type="button">Esborrar respostes</button></div>
   <div class="result" id="s-result" aria-live="polite"></div>
+  <div id="s-hist" class="tool" hidden style="margin-top:28px"></div>
   <p class="muted" style="margin-top:28px;font-size:.88rem">Els ítems són una adaptació al català de les escales PHQ-9 i GAD-7 (Pfizer Inc., d'ús lliure). Han de ser interpretats per un professional.</p>
   <p class="muted" style="font-size:.88rem">El CBI (Copenhagen Burnout Inventory) és un qüestionari de domini públic: Kristensen TS, Borritz M, Villadsen E, Christensen KB. <em>Work &amp; Stress</em>. 2005;19(3):192-207 (<a href="https://nfa.dk/media/hl5nbers/cbi-first-edition.pdf" rel="noopener">document dels autors</a>, en anglès). La versió en castellà és la validada per Molinero Ruiz E, Basart Gómez-Quintero H, Moncada Lluis S. <em>Rev Esp Salud Pública</em>. 2013;87(2):165-179 (<a href="https://doi.org/10.4321/S1135-57272013000200006" rel="noopener">article</a>, en castellà). Les puntuacions es calculen com ho fan els autors: de 0 a 100, amb la mitjana dels ítems de cada part.</p>
 </div></section>'''
-write("cribratges.html", with_scripts(page("cribratges.html", f"Cribratges PHQ-9, GAD-7 i CBI (burnout) en català | {NAME}", "Qüestionaris orientatius sobre símptomes de depressió, ansietat i burnout, amb recomanacions i derivació a professionals.", body, "cribratges.html"), ["js/cribratges.js"]))
+write("cribratges.html", with_scripts(page("cribratges.html", f"Cribratges PHQ-9, GAD-7 i CBI (burnout) en català | {NAME}", "Qüestionaris orientatius sobre símptomes de depressió, ansietat i burnout, amb recomanacions i derivació a professionals.", body, "cribratges.html"), ["js/cribratges-logica.js", "js/cribratges.js"]))
 
 # ---------- Ajuda ----------
 def res(t, d, num, href, blue=False):
@@ -826,6 +878,7 @@ body = f'''
 </div></section>
 <section style="padding-top:10px"><div class="container narrow">
   <div class="notice warn" id="urgent" role="alert"><strong>Urgent: perill per a tu o per a algú altre</strong>No esperis. Truca ara.</div>
+  <p>Si no hi ha perill però t'estàs angoixant, segueix els passos de <a href="calma.html">Calma't ara</a>.</p>
   <h2 id="perill" style="margin-top:1.2em">Si estàs en perill ara</h2>
   <p class="muted">Si hi ha risc per a la vida o la integritat de qualsevol persona, no esperis.</p>
   {res("Emergències", "Risc immediat per a la vida o la integritat.", "112", "tel:112")}
@@ -834,7 +887,6 @@ body = f'''
   <h2 id="parlar" style="margin-top:2em">Vull parlar amb algú</h2>
   <p class="muted">Per a un moment difícil, encara que no sigui una emergència.</p>
   {res("Telèfon de l'Esperança (xarxa estatal)", "Orientació i suport en crisi emocional, 24 h tots els dies, gratuït i confidencial, atès per voluntariat.", "717 003 717", "tel:717003717", True)}
-  {res("Telèfon de l'Esperança", "Suport emocional per escoltar i acompanyar (Barcelona).", "93 414 48 48", "tel:934144848", True)}
   {res("Prevenció del suïcidi de Barcelona", "Telèfon gratuït i confidencial, 24 h tots els dies, de l'Ajuntament de Barcelona amb la Fundació Ajuda i Esperança. Per a qui té pensaments de fer-se mal.", "900 92 55 55", "tel:900925555", True)}
   {res("Creu Roja Te Escucha", "Suport psicosocial i emocional gratuït, anònim i confidencial, atès per voluntariat. Cada dia, de 10 a 14 h i de 16 a 20 h.", "900 107 917", "tel:900107917", True)}
   {res("Samaritans (en anglès)", "Suport emocional gratuït per a persones que parlen anglès.", "900 525 100", "tel:900525100", True)}
@@ -914,7 +966,7 @@ body = '''
   <div class="notice soft"><strong>En resum</strong>Aquest web no recull dades personals, no té comptes d'usuari, no fa servir cookies ni analítica de tercers.</div>
   <h2>Dades que es guarden</h2>
   <p>Les eines (registre d'ànim, diari de pensaments, activació conductual, diari de son, registre de pànic, eines d'ansietat social i el pla personal) i les preferències (mode fosc, mida del text) es guarden <strong>únicament al teu navegador</strong> mitjançant el seu emmagatzematge local (localStorage). No s'envien a cap servidor. Pots esborrar-les en qualsevol moment des de les mateixes eines o esborrant les dades del lloc al navegador.</p>
-  <p>Els resultats dels cribratges es calculen al teu dispositiu i no es desen.</p>
+  <p>Els resultats dels cribratges es calculen al teu dispositiu i no es desen, tret que premis «Desar el resultat al meu navegador». En aquest cas es guarda només la puntuació (mai les respostes), també únicament al teu navegador, i la pots esborrar des de la mateixa pàgina o des de «Les meves dades».</p>
   <p>Les còpies de seguretat, els resums per imprimir i els recordatoris (.ics) es generen al teu navegador i es descarreguen al teu dispositiu; mai passen per cap servidor. Si comparteixes aquests fitxers, ets tu qui en decideix el destí.</p>
   <h2>Cookies i tercers</h2>
   <p>No s'utilitzen cookies. Les tipografies es serveixen des d'aquest mateix lloc, de manera que no es fan peticions a Google Fonts ni a altres tercers. L'allotjament es fa a GitHub Pages, que pot registrar dades tècniques de connexió (com l'adreça IP) segons la seva pròpia política de privacitat.</p>
@@ -1064,7 +1116,7 @@ write("404.html", with_scripts(page("404.html", f"Pàgina no trobada | {NAME}", 
 # El web no s'ha d'indexar: cada pàgina duu <meta name="robots" content="noindex…"> (vegeu page()).
 # NO hi ha sitemap.xml (convida a indexar) ni robots.txt amb «Disallow» (si Google no pot
 # rastrejar la pàgina, no veu el noindex i pot acabar llistant-la igualment per l'URL).
-urls = ["index.html", "trastorns.html", "eines.html", "eines-tcc.html", "ansietat-social-eines.html", "ansietat-social-assistent.html", "cribratges.html", "ajuda.html", "familiars.html", "parlar-ne.html", "joves.html", "pla.html", "cerca.html", "meves-dades.html", "fonts-i-revisio.html", "avis-legal.html", "privacitat.html"] + [f"trastorns/{c['slug']}.html" for c in CONDITIONS]
+urls = ["index.html", "trastorns.html", "eines.html", "calma.html", "eines-tcc.html", "ansietat-social-eines.html", "ansietat-social-assistent.html", "cribratges.html", "ajuda.html", "familiars.html", "parlar-ne.html", "joves.html", "pla.html", "cerca.html", "meves-dades.html", "fonts-i-revisio.html", "avis-legal.html", "privacitat.html"] + [f"trastorns/{c['slug']}.html" for c in CONDITIONS]
 
 
 write("img/favicon.svg", LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
