@@ -52,6 +52,9 @@ fbe56a	Consells per a familiars i amics
 c767dd	Escolta sense minimitzar («no és per tant»).
 5ea504	Evita donar-li la raó en cada por, però també forçar-lo a enfrontar-s'hi de cop.
 904705	Anima'l a demanar ajuda i ofereix-te a acompanyar-lo a la primera visita.
+915e99	<strong>Vols parlar-ho amb un professional?</strong>
+a3d367	Et pot ajudar a entendre què et passa i a trobar el tractament adequat.
+73eb20	<a#0>Com trobar-ne un</a>
 8b1f3e	<strong>Si ara estàs en perill</strong>Truca al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h). <a#2>Més opcions d'ajuda urgent</a>
 eb39b9	<a#0>Trobar ajuda</a><a#1>Eines d'autoajuda</a>
 34b94a	Imprimir la fitxa
@@ -62,16 +65,18 @@ eb39b9	<a#0>Trobar ajuda</a><a#1>Eines d'autoajuda</a>
 f13117	<a#0>NICE: Generalised anxiety disorder and panic disorder in adults (CG113)</a> <span#1>(en anglès)</span>
 5ac58d	<a#0>OMS: Anxiety disorders</a> <span#1>(en anglès)</span>
 23aa58	Classificacions de referència: CIE-11 i DSM-5-TR.
-7af0bd	<strong>Revisió professional:</strong> pendent. Contingut actualitzat el novembre de 2026. <a#0>Qui ho revisa i fonts</a>.
+6581f1	<strong>Revisió professional:</strong> pendent. Contingut actualitzat el desembre de 2026. <a#0>Qui ho revisa i fonts</a>.
 dee875	Informació i eines per cuidar la salut mental. Contingut informatiu: no substitueix l'atenció d'un professional sanitari.
 2aebd8	Seccions
 088e69	<a#0>Calma't ara</a>
+8f784a	<a#0>Parlar amb un professional</a>
 5caf2a	<a#0>El meu pla</a>
 6dab32	<a#0>Cerca i índex</a>
 902c91	Legal
 1abbdb	<a#0>Qui ho revisa i fonts</a>
 0c6077	<a#0>Avís legal i mèdic</a>
 be457e	<a#0>Privacitat i cookies</a>
+26af5e	<a#0>Accessibilitat</a>
 29a1bb	© 2026 Psicòleg. Les tipografies Inter i Poppins es distribueixen sota la llicència SIL OFL 1.1.
 208e7c	Ajuda urgent
 65d794	<span>🆘 Necessites ajuda ara?</span> <a#0>112 Emergències</a> <a#1>024 Conducta suïcida (24 h, gratuït)</a> <a#2>Més recursos</a>
@@ -592,35 +597,44 @@ d84ad2	Ansietat per la salut (hipocondria)
 08f769	Informació clara sobre salut mental, eines d'autoajuda i recursos per trobar ajuda professional a Catalunya.
 3c3301	<span#0>Salut mental · en català</span>
 72ec41	Un espai tranquil per entendre't i cuidar-te
-9c2fae	Informació clara, eines pràctiques d'autoajuda i camins per trobar un professional. Sense judicis, sense registre, sense recollir dades.
-e5dbdb	<a#0>Necessito ajuda ara</a> <a#1>Vull entendre el que sento</a> <a#2>Eines d'autoajuda</a>
+eca931	Informació clara, eines pràctiques d'autoajuda i camins per trobar un professional. Sense judicis i sense registre.
+7b58a4	<a#0>Necessito ajuda ara</a> <a#1>Vull entendre el que sento</a> <a#2>Parlar amb un professional</a>
+278cd5	Com és aquest web
+97d84f	<span><strong>Privat</strong> Sense comptes ni cookies. El que apuntes no surt del teu dispositiu. <a#0>Privacitat</a></span>
+4f36f2	<span><strong>Amb fonts</strong> Cada fitxa cita d'on surt la informació, amb enllaç. <a#0>Fonts i revisió</a></span>
+ea1e82	<span><strong>Gratuït</strong> Totes les eines i els qüestionaris, sense registre.</span>
+f42c09	<span><strong>En tres llengües</strong> Català, castellà i anglès.</span>
 852667	<strong>Aquesta web no substitueix un professional</strong>No diagnostica ni prescriu tractaments. Si estàs en crisi, truca al 112 o al 024. Pots tenir una vida millor, i demanar ajuda és un acte de valentia.
 48806f	Per on vols començar?
+2e4d23	Ara mateix
 08e885	Calma't ara
 e5bdf0	Passos senzills per a un moment d'angoixa o un atac de pànic.
+8fb740	Trobar ajuda
+100b59	Telèfons i serveis de Catalunya, també urgents, agrupats per necessitat.
+468073	Parlar amb un professional
+49548f	Com trobar un psicòleg de confiança i què passa a la primera visita.
+725ff7	Entendre què em passa
+b89871	Fitxes de trastorns
+aa9c4f	22 trastorns i condicions explicats amb llenguatge senzill i fonts citades.
+aa659a	Qüestionaris PHQ-9, GAD-7 i burnout
+d339ce	Orientatius, en cinc minuts. Pots desar-ne el resultat per veure com evoluciona.
+ceae0e	El meu pla
+b96301	Respon cinc preguntes i rep un pla de petits passos pensat per a tu.
+6a8a64	Cuidar-me cada dia
 641d00	Registre d'ànim
 a7cd0d	Apunta com et sents. Es guarda només al teu dispositiu.
 407857	Diari de pensaments
 48c6cb	Una eina de teràpia cognitiva per mirar els pensaments amb distància.
-10d5cf	Cribratges PHQ-9, GAD-7 i burnout
-fb077d	Qüestionaris orientatius sobre ànim, ansietat i burnout.
-ceae0e	El meu pla
-b96301	Respon cinc preguntes i rep un pla de petits passos pensat per a tu.
-626433	Entendre el que sento
-fd9844	Fitxes sobre 22 trastorns i condicions.
 7ef4fc	Eines de TCC
 18ad75	Activació conductual, diari de son i registre de pànic.
+1f33f4	Parlar-ne i acompanyar
 910a5e	Com parlar-ne
 3c5240	Frases i consells per dir-ho a la família, al metge i a la feina.
 703ff7	Per a joves
 e0597e	Informació clara i propera per a adolescents i joves.
-904e31	Trobar ajuda professional
-5b0b49	On acudir a Catalunya: CAP, CSMA, línies d'ajuda.
-ca9484	Cerca i índex
-e739f9	Cerca per paraules a tot el web o busca un tema a l'índex alfabètic.
-06ae8f	Qui ho revisa i fonts
-459bc0	D'on surt la informació, com es revisa i què encara està pendent.
-7695b0	<strong>La teva privacitat</strong>No hi ha comptes ni servidors. Els registres es guarden únicament al teu navegador i els pots esborrar quan vulguis.
+2525cc	Per a familiars
+e932c9	Com acompanyar algú que ho passa malament, i cuidar-te tu també.
+d6c88d	També pots <a#0>cercar a tot el web</a> o consultar l'<a#1>índex alfabètic</a>.
 cfa67e	Eines d'autoajuda: respiració, grounding i registre d'ànim | Psicòleg
 74fb96	Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.
 a040a6	<span#0>Dia a dia</span>
@@ -688,6 +702,7 @@ c003ed	<a#0>Obrir</a>
 b720f0	Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.
 a1d28d	Si t'estàs angoixant o tens un atac de pànic, segueix aquests passos al teu ritme.
 cefb7b	<strong>Si estàs en perill o penses a fer-te mal</strong>Truca ara al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h).
+db5f5c	<strong>Ara no tens connexió</strong>Aquesta pàgina, la portada i «Trobar ajuda» funcionen igualment, i els telèfons també.
 51a8c2	1. Respira amb mi
 7e1841	Inspira pel nas mentre el cercle creix i deixa anar l'aire a poc a poc mentre es fa petit.
 b8e0ce	2. Torna al present
@@ -1038,7 +1053,6 @@ bc4d53	<span>Treballo amb persones (clients, usuaris, pacients, alumnes…) la m
 4166e4	Trobar ajuda: telèfons i serveis de salut mental | Psicòleg
 a3c947	Telèfons d'emergència i recursos de salut mental a Catalunya: 112, 024, CAP, CSMA i associacions.
 dccc68	<span#0>Recursos</span>
-8fb740	Trobar ajuda
 44bb74	Telèfons i serveis per a diferents moments. Si dubtes, truca: ningú no et jutjarà.
 316285	<strong>Urgent: perill per a tu o per a algú altre</strong>No esperis. Truca ara.
 aa4d3f	Si no hi ha perill però t'estàs angoixant, segueix els passos de <a#0>Calma't ara</a>.
@@ -1079,11 +1093,84 @@ a866d2	Associació contra l'Anorèxia i la Bulímia: orientació per a persones 
 d4d268	<strong>CAS:</strong> Centres d'Atenció i Seguiment a les drogodependències.
 ce06f4	<strong>Urgències hospitalàries:</strong> si hi ha risc greu i immediat.
 c6c27d	Atenció privada i associacions
+770c65	<a#0>Com triar un psicòleg i què passa a la primera visita →</a>
 2247dc	<a#0>Col·legi Oficial de Psicologia de Catalunya</a>: pots comprovar que un psicòleg està col·legiat.
 a84fa2	<a#0>Salut Mental Catalunya</a>: federació d'associacions de persones amb problemes de salut mental i famílies.
 50b699	<a#0>Canal Salut</a>: portal oficial de la Generalitat.
 a49e0e	<strong>Fora de Catalunya</strong>A la resta d'Espanya, el 024 és gratuït i funciona a tot l'Estat. Fora d'Espanya, consulta el servei d'emergències local.
 8082d2	Els telèfons i serveis poden canviar. Comprova'ls en les webs oficials abans de dependre d'un número.
+cde9aa	Parlar amb un professional: com triar un psicòleg i què passa a la primera visita | Psicòleg
+b5c694	Com trobar un psicòleg a la sanitat pública o privada, com comprovar que és de confiança, què preguntar i què passa a la primera visita.
+4bb346	<a#0>← Trobar ajuda</a>
+50e85f	<span#0>Ajuda professional</span>
+34d05c	Com trobar un psicòleg, com saber si és de confiança i què passa a la primera visita.
+a0c9eb	<strong>Si ara estàs en perill, no esperis una visita</strong>Truca al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h).
+d59205	<a#0>Per on començar</a>
+f58c82	<a#0>Com saber si és de confiança</a>
+bee855	<a#0>Senyals d'alerta</a>
+485ab6	<a#0>Què preguntar</a>
+ac8918	<a#0>La primera visita</a>
+4c624e	<a#0>Preparar-la</a>
+8de75c	Per on començar
+7fe3ec	Sanitat pública
+78c3fb	Demana hora al teu CAP. El metge de família et pot valorar i, si cal, derivar-te al centre de salut mental (CSMA per a adults, CSMIJ per a infants i joves). És gratuït.
+01029e	L'espera pot ser llarga. Si empitjores mentre esperes, torna al CAP o truca al <a#0>061</a>.
+d2d9ea	Consulta privada
+022f5f	Tries tu el professional i sovint s'hi accedeix abans. Té un cost per sessió. Algunes mútues i algunes empreses en cobreixen una part: pregunta-ho.
+fea78a	Pots combinar-la amb el seguiment del teu metge de família.
+f27f7d	Moltes associacions ofereixen orientació i grups de suport gratuïts. En trobaràs a <a#0>Trobar ajuda</a>.
+049523	Com saber si és un professional de confiança
+201f84	<strong>Està col·legiat/da.</strong> Demana-li el número de col·legiat i comprova'l al <a#0>Col·legi Oficial de Psicologia de Catalunya</a>.
+f7e962	<strong>Té la titulació sanitària.</strong> Per fer psicoteràpia en l'àmbit sanitari cal ser psicòleg/òloga general sanitari/ària o especialista en psicologia clínica.
+9402ad	<strong>Fa servir tractaments amb evidència.</strong> Per a cada problema hi ha teràpies que han demostrat que funcionen. A cada <a#0>fitxa</a> hi ha l'apartat «Tractaments».
+ce0a37	<strong>T'informa amb claredat</strong> del preu, la durada i la freqüència de les sessions, de com anul·lar-les i de la confidencialitat.
+b57a9d	Senyals d'alerta
+edc498	Et promet curar-te en poques sessions o et garanteix resultats.
+4dafc1	No et vol donar el número de col·legiat.
+f8b0da	Et diu que deixis la medicació sense parlar-ho amb el teu metge.
+23c403	Et proposa teràpies sense base científica com a substitut d'un tractament.
+91b930	Et fa sentir jutjat/da, o et pressiona perquè facis coses que no vols.
+5d8c3c	Vol una relació fora de la teràpia: amistat, negocis o una relació sentimental.
+1ea7fa	Què pots preguntar al primer contacte
+a755ae	Tens experiència amb el que em passa?
+e9152e	Quin tractament fas servir i per què?
+96560f	Quant dura cada sessió, cada quant ens veuríem i quant costa?
+3bbcd9	Fas sessions en línia? En quins idiomes?
+f636c5	Què passa si he d'anul·lar una sessió?
+140310	Què passa a la primera visita
+19c4a8	Et preguntarà què et passa, des de quan i com afecta la teva vida. No cal que ho expliquis tot el primer dia.
+5733b0	Parlareu del que voldries que canviés: els teus objectius.
+6a49a2	T'explicarà com treballa i què et proposa. Pots fer preguntes i dir què et sembla.
+c5dc71	El que hi expliquis és confidencial. Els límits de la confidencialitat (per exemple, si hi ha un risc greu per a la teva vida o la d'altres) t'ho ha d'explicar el professional.
+d23405	<strong>És normal estar nerviós/osa</strong>La relació amb el professional és important perquè la teràpia funcioni. Si després d'unes quantes sessions no t'hi sents còmode/a, en pots parlar amb ell o ella, o canviar de professional.
+5b08af	Preparar la visita
+be383f	Apunta què et passa, des de quan i què t'ha ajudat o no fins ara.
+fa778b	Si has fet els <a#0>qüestionaris</a> o has fet servir els registres de les eines, els pots imprimir des de <a#1>Les meves dades</a>.
+01b4ed	Porta la llista dels medicaments que prens, si en prens.
+968b36	A <a#0>Com parlar-ne</a> trobaràs frases per començar la conversa.
+94f210	Declaració d'accessibilitat | Psicòleg
+bad27e	Com fem que aquest web sigui accessible, quines limitacions té i com informar d'un problema.
+eeae0c	<span#0>Per a tothom</span>
+31dbb6	Declaració d'accessibilitat
+ae95ee	Volem que tothom pugui fer servir aquest web, també amb un lector de pantalla, només amb el teclat o amb el text més gran.
+c55126	Objectiu
+92e243	L'objectiu és complir les Pautes d'accessibilitat per al contingut web (WCAG) 2.2, nivell AA. No s'ha fet cap auditoria externa: el que hi ha a continuació és el resultat d'una revisió interna.
+7087a0	Què hem fet
+6a1c92	Es pot navegar només amb el teclat, i a l'inici de cada pàgina hi ha un enllaç per saltar directament al contingut.
+b30e5e	Els textos tenen prou contrast amb el fons, en mode clar i en mode fosc.
+bd6f12	Pots augmentar o reduir la mida del text amb els botons A+ i A−, i el disseny s'adapta a pantalles petites.
+d8cae2	Les fitxes i les guies es poden escoltar en veu alta.
+c87618	Si el teu dispositiu demana menys moviment, les animacions s'aturen.
+dd97f2	Els camps dels formularis tenen etiqueta, i les icones decoratives s'amaguen als lectors de pantalla.
+2cfde7	Cada pàgina indica en quina llengua està escrita.
+1a458e	Cap exercici té límit de temps: la respiració guiada continua fins que l'atures.
+81ba1b	Limitacions conegudes
+52efa8	No s'ha provat amb persones usuàries de lectors de pantalla.
+a26254	L'assistent d'IA per a l'ansietat social necessita un navegador compatible amb WebGPU o un model instal·lat a l'ordinador, i pot no funcionar en tots els dispositius.
+15e779	Alguns enllaços porten a webs externes, que poden no ser accessibles.
+aafa3e	Com informar d'un problema
+cc7aba	Si trobes una barrera, escriu a l'adreça de contacte que hi ha a l'<a#0>avís legal</a> i explica'ns a quina pàgina és i què passa. Ens ajudarà a millorar-ho.
+a139ad	Declaració revisada el desembre de 2026.
 068c3c	Per a familiars i cuidadors | Psicòleg
 be7357	Com acompanyar una persona amb sofriment psicològic: què dir, què evitar i com cuidar-se.
 4206a2	<span#0>Per a qui acompanya</span>
@@ -1170,6 +1257,7 @@ b554e3	Si tens menys de 18 anys, mira també la pàgina <a#0>per a joves</a>. Si
 c95c4a	Cerca i índex alfabètic | Psicòleg
 257698	Cerca per paraules a tot el web i índex alfabètic de fitxes, eines i guies.
 ae914d	<span#0>Cercador</span>
+ca9484	Cerca i índex
 28f3aa	Cerca per paraules a tot el web o busca el tema a l'índex alfabètic.
 b5b804	Què busques?
 c5f2e0	Ex.: dormir, pànic, parlar amb el metge...
@@ -1202,7 +1290,7 @@ f188ee	Spitzer RL, Kroenke K, Williams JBW, Löwe B. A brief measure for assessi
 4dc64a	Kristensen TS, Borritz M, Villadsen E, Christensen KB. The Copenhagen Burnout Inventory: a new tool for the assessment of burnout. <em>Work &amp; Stress</em>. 2005;19(3):192-207.
 1c2a2a	Molinero Ruiz E, Basart Gómez-Quintero H, Moncada Lluis S. Fiabilidad y validez del Copenhagen Burnout Inventory para su uso en España. <em>Rev Esp Salud Pública</em>. 2013;87(2):165-179.
 e0a6da	Actualitzacions i errades
-af8cc4	Última actualització del contingut: novembre de 2026. Els telèfons i els serveis poden canviar: comprova'ls sempre en les webs oficials. Si detectes una errada o una informació que cal actualitzar, consulta les dades de contacte de l'<a#0>avís legal</a>.
+14da07	Última actualització del contingut: desembre de 2026. Els telèfons i els serveis poden canviar: comprova'ls sempre en les webs oficials. Si detectes una errada o una informació que cal actualitzar, consulta les dades de contacte de l'<a#0>avís legal</a>.
 9e4d16	Què no fa aquest web
 f6da28	No diagnostica ni recomana medicació o tractaments.
 035c09	No substitueix la consulta amb un professional sanitari.

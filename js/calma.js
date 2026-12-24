@@ -2,6 +2,7 @@
 (function(){
   var __=PSI.t;
   function $(id){return document.getElementById(id)}
+  if(!navigator.onLine||/[?&]offline=1/.test(location.search))$('c-offline').hidden=false; /* hi arribes des del mode sense connexió */
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var circle=$('c-circle'),txt=$('c-text'),live=$('c-live'),btn=$('c-btn'),run=false,timer=null;
   var PH=[['inhale',__('Inspira'),4],['exhale',__('Expira'),6]];

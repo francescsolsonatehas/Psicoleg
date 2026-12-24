@@ -23,6 +23,15 @@ PHONES = {
     # afegits el 2026-11-17 (verificats a l'Ajuntament de Barcelona, ACAB, La Moncloa i fonts de les entitats)
     "900925555", "717003717", "900161515", "900525100", "900107917", "934549109", "016",
 }
+
+# El telèfon de la consulta (si n'hi ha una a build/data.py, PRACTICE) també és vàlid.
+sys.path.insert(0, os.path.join(ROOT, "build"))
+try:
+    from data import PRACTICE
+    if PRACTICE.get("phone"):
+        PHONES.add(re.sub(r"[^0-9]", "", PRACTICE["phone"]))
+except ImportError:
+    pass
 SKIP_DIRS = {".git", "node_modules", ".github", "scripts", "build"}
 
 

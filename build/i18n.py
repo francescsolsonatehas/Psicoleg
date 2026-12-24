@@ -112,11 +112,11 @@ class Ctx:
 def fix_url(ctx, name, v):
     if ctx.lang == "ca" or name not in ("href", "src"):
         return v
-    if re.match(r"^(\.\./)*(css|js|img|fonts)/", v):
+    if re.match(r"^(\.\./)*((css|js|img|fonts)/|manifest\.webmanifest$)", v):
         return "../" + v
     if v.startswith("/Psicoleg/"):
         rest = v[len("/Psicoleg/"):]
-        if re.match(r"(css|js|img|fonts)/", rest):
+        if re.match(r"((css|js|img|fonts)/|manifest\.webmanifest$)", rest):
             return v
         return "/Psicoleg/" + ctx.lang + "/" + rest
     return v

@@ -192,7 +192,33 @@ GROUPS = ["Ansietat i relacionats","Estat d'ànim","Estrès i feina","Trauma i d
 REVIEWERS = []
 
 # Data de l'última revisió del contingut pels editors del web (no és una revisió professional).
-CONTENT_UPDATED = "novembre de 2026"
+CONTENT_UPDATED = "desembre de 2026"
+
+# ---------- Consulta professional (captació de visites) ----------
+# Buit: el web no ofereix visites pròpies. La pàgina «Parlar amb un professional» explica com trobar-ne
+# i triar-ne un (sanitat pública i consulta privada), i les crides del web hi porten.
+# Quan hi hagi un psicòleg o psicòloga general sanitari/ària (o especialista en psicologia clínica)
+# col·legiat/da que atengui visites, omple-ho i torna a compilar: la pàgina passa a oferir «Demana una
+# primera visita» amb els contactes, i les fitxes, els qüestionaris i la portada hi porten.
+# Abans de publicar-ho, la consulta ha d'estar autoritzada com a centre sanitari i convé comprovar amb el
+# COPC quines dades cal mostrar a la publicitat. Camps (tots opcionals menys name, role i college):
+#   PRACTICE = dict(
+#       name="Nom i cognoms", role="Psicòloga general sanitària", college="Col·legiada núm. 00000 (COPC)",
+#       registry="Centre sanitari inscrit al registre de la Generalitat amb el núm. E00000000",
+#       modes="En línia i presencial a Barcelona", languages="català, castellà i anglès",
+#       first_visit="50 minuts", price="60 € per sessió",
+#       phone="+34 600 000 000", email="consulta@exemple.cat", whatsapp="34600000000",
+#       booking_url="https://cal.com/exemple/primera-visita",
+#   )
+# (les cadenes noves s'han de traduir: `python3 build/build.py --strict` les llista).
+PRACTICE = {}
+
+# ---------- Cercadors ----------
+# False: totes les pàgines porten «noindex» i no es generen sitemap.xml ni robots.txt.
+# True: les pàgines es poden indexar (menys la 404) i es genera sitemap.xml (amb les tres llengües), que s'envia
+# des de Google Search Console.
+# Activa-ho només quan el web estigui publicat i revisat, i les dades del titular siguin a l'avís legal.
+INDEXABLE = False
 
 
 # ---------- Fonts de cada fitxa ----------

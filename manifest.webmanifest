@@ -1,0 +1,30 @@
+{
+ "name": "Psicòleg",
+ "short_name": "Psicòleg",
+ "lang": "ca",
+ "dir": "ltr",
+ "description": "Informació, eines d'autoajuda i recursos de salut mental en català, castellà i anglès.",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f5f0",
+ "theme_color": "#3f7d6e",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

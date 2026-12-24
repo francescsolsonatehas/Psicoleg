@@ -6,12 +6,11 @@ const { read, pages } = require('./helpers');
 const ALL = pages();
 const SHEETS = ALL.filter((p) => /(^|\/)trastorns\/[^/]+\.html$/.test(p));
 
-test('totes les pàgines tenen la barra d\'ajuda urgent (112 i 024) i noindex', () => {
+test('totes les pàgines tenen la barra d\'ajuda urgent (112 i 024)', () => {
   assert.ok(ALL.length > 100, `només ${ALL.length} pàgines`);
   for (const p of ALL) {
     const h = read(p);
     assert.ok(h.includes('class="sos"') && h.includes('href="tel:112"') && h.includes('href="tel:024"'), `${p}: falta la barra d'ajuda`);
-    assert.ok(/<meta name="robots" content="[^"]*noindex/.test(h), `${p}: falta noindex`);
   }
 });
 

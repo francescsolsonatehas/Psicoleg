@@ -46,7 +46,7 @@
       return '<div class="cbi-res" style="margin:18px 0"><div><strong>'+o.sec.name+'</strong>: '+_f('{0} de 100',[r])+'</div><div class="progress" role="img" aria-label="'+_f('{0} de 100',[r])+'"><i style="width:'+o.score+'%"></i></div><p class="muted" style="margin:0">'+(o.score>=50?__('50 o més: un grau alt d\'esgotament segons el criteri dels autors.'):__('Per sota de 50.'))+'</p></div>';
     }).join('')+'<p>'+__('Com més alta és la puntuació (de 0 a 100), més esgotament. Als estudis dels autors, un grau alt d\'esgotament es va definir com 50 punts o més. És un criteri de recerca, no un punt de tall clínic ni un diagnòstic.')+'</p><p class="muted">'+__('Aquest resultat és orientatiu i no és un diagnòstic.')+'</p></div>';
     h+=__('<div class="notice soft"><strong>Si t\'ho estàs passant molt malament</strong>Pots parlar-ne amb el teu metge o amb un psicòleg. Si penses a fer-te mal, truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a>.</div>');
-    h+=__('<div class="btn-row"><a class="btn btn-primary" href="trastorns/burnout.html">Llegir la fitxa de burnout</a><a class="btn btn-outline" href="ajuda.html">Trobar ajuda</a></div>');
+    h+=__('<div class="btn-row"><a class="btn btn-primary" href="trastorns/burnout.html">Llegir la fitxa de burnout</a><a class="btn btn-outline" href="professional.html">Parlar amb un professional</a><a class="btn btn-outline" href="ajuda.html">Trobar ajuda</a></div>');
     h+=saveBtn();
     res.className='result show';res.innerHTML=h;
     pending={k:'cbi',s:out.reduce(function(o,x){o[x.id]=Math.round(x.score);return o},{})};
@@ -99,7 +99,7 @@
     var band=r.band;
     var h='<div class="card"><h2>'+_f('Puntuació: {0}',[sum])+' · '+band[1]+'</h2><p>'+band[2]+'</p><p class="muted">'+__('Aquest resultat és orientatiu i no és un diagnòstic.')+'</p></div>';
     if(risk)h=__('<div class="notice warn" role="alert"><strong>Gràcies per ser sincer/a</strong>Has indicat que has tingut pensaments de fer-te mal o de no voler viure. No estàs sol/a, i això es pot tractar. Truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a> si hi ha perill immediat, i parla-ho amb una persona de confiança o amb el teu metge.</div>')+h;
-    h+=__('<div class="btn-row"><a class="btn btn-primary" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="eines.html">Eines d\'autoajuda</a></div>');
+    h+=__('<div class="btn-row"><a class="btn btn-primary" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="professional.html">Parlar amb un professional</a><a class="btn btn-outline" href="eines.html">Eines d\'autoajuda</a></div>');
     h+=saveBtn();
     res.className='result show';res.innerHTML=h;
     pending={k:cur,s:sum,b:r.bandIndex};

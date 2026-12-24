@@ -243,7 +243,7 @@ mark{background:var(--accent-soft);color:var(--text);padding:0 2px;border-radius
 .plan .grow{flex:1 1 220px}
 .plan .done{opacity:.75}
 .site-header .container{max-width:1320px}
-@media(max-width:360px){.site-header .container{padding:0 12px}}
+@media(max-width:360px){.site-header .container{padding:0 12px}.icon-btn{padding:6px 5px}.tools{gap:2px}}
 /* Sortida ràpida */
 .qe{position:fixed;top:76px;right:14px;z-index:160;display:inline-flex;align-items:center;gap:6px;background:var(--text);color:var(--bg);border:2px solid var(--bg);border-radius:99px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28)}
 .qe:hover{opacity:.9}
@@ -255,3 +255,24 @@ mark{background:var(--accent-soft);color:var(--text);padding:0 2px;border-radius
 .toc ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
 .toc a{font-weight:500}
 .article h2[id],.article div[id],h2[id]{scroll-margin-top:84px}
+
+/* Portada: camins per necessitat i franja de confiança */
+.path-title{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--primary-strong);margin:28px 0 12px}
+.path-title:first-of-type{margin-top:8px}
+.card h4{font-size:1.1rem;margin:0 0 .4em}
+.trust-strip{padding:0 0 8px}
+.trust{list-style:none;margin:0;padding:18px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+.trust li>span:first-child{font-size:1.3rem;line-height:1.2}
+.trust strong{display:block;color:var(--text)}
+@media(max-width:900px){.trust{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.trust{grid-template-columns:1fr 1fr;gap:12px;padding:12px 0}.trust li>span:last-child{font-size:0}.trust strong{font-size:.92rem}.trust li>span:first-child{font-size:1.1rem}}
+/* Crida a parlar amb un professional i fitxa de la consulta */
+.cta-pro{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px;border-left:4px solid var(--primary)}
+.cta-pro>div{flex:1 1 300px}
+.cta-pro strong{display:block;font-size:1.05rem}
+.cta-pro p{margin:.3em 0 0}
+.pro-card{border:2px solid var(--primary);margin:22px 0}
+.pro-card h2{margin-top:.2em}
+.pro-facts{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:6px 18px}
+@media print{.cta-pro{display:none!important}}

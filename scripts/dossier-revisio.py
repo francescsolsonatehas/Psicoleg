@@ -300,6 +300,12 @@ def help_html():
     h.append(blocks_html([b for b in page_blocks("calma.html") if b[0] != "h1"], h_shift=2))
     h.append(rev_box("&nbsp; ☐ Els passos són segurs per a algú en plena crisi &nbsp; ☐ Els criteris per trucar al 112 són adequats"))
     h.append("</section>")
+    h.append('<section class="fitxa" id="h-professional"><h3>Pàgina «Parlar amb un professional» (com triar un psicòleg)</h3>'
+             '<p class="meta">Pàgina: <code>professional.html</code> (també en castellà i anglès). Hi porten la portada, el final de cada fitxa, els resultats dels qüestionaris i «Trobar ajuda».</p>'
+             '<p>Ara no ofereix visites: explica la sanitat pública i la consulta privada, com comprovar la col·legiació, senyals d\'alerta, què preguntar i què passa a la primera visita. Si en el futur hi ha una consulta (un psicòleg col·legiat que atengui), la mateixa pàgina mostrarà «Demana una primera visita» amb els contactes.</p>')
+    h.append(blocks_html([b for b in page_blocks("professional.html") if b[0] != "h1"], h_shift=2))
+    h.append(rev_box("&nbsp; ☐ Els requisits professionals (col·legiació, titulació sanitària) són correctes &nbsp; ☐ Els senyals d'alerta són adequats"))
+    h.append("</section>")
     return "\n".join(h)
 
 
@@ -398,7 +404,7 @@ def build():
 
 <h2 id="s-prioritats">2. Prioritats</h2>
 <p>Podeu començar pel que té més risc o més mencions de medicació.</p>
-<table><tr><th>Prioritat 1</th><td>{' · '.join(link(c) for c in p1)} · <a href="#q-phq">PHQ-9</a> · <a href="#q-gad">GAD-7</a> · <a href="#q-cbi">CBI</a> · <a href="#a-assistent">Assistent d'IA</a> · <a href="#h-ajuda">Trobar ajuda</a> · <a href="#h-calma">Calma't ara</a></td></tr>
+<table><tr><th>Prioritat 1</th><td>{' · '.join(link(c) for c in p1)} · <a href="#q-phq">PHQ-9</a> · <a href="#q-gad">GAD-7</a> · <a href="#q-cbi">CBI</a> · <a href="#a-assistent">Assistent d'IA</a> · <a href="#h-ajuda">Trobar ajuda</a> · <a href="#h-calma">Calma't ara</a> · <a href="#h-professional">Parlar amb un professional</a></td></tr>
 <tr><th>Prioritat 2</th><td>{' · '.join(link(c) for c in p2)} · <a href="#s-guies">Guies</a> · <a href="#s-eines">Eines i pla</a></td></tr></table>
 
 <h2 id="s-criteris">3. Criteris de revisió</h2>
@@ -436,6 +442,7 @@ def build():
 <li>És prudent oferir els qüestionaris PHQ-9, GAD-7 i CBI a persones sense acompanyament? Els missatges de resultat són els adequats?</li>
 <li>La versió catalana del CBI (no validada) és assumible amb l'avís que porta, o la retiraríeu fins que es valides?</li>
 <li>Recomaneu mantenir l'assistent d'IA?</li>
+<li>Les crides «Vols parlar-ho amb un professional?» al final de cada fitxa i als resultats dels qüestionaris són adequades i prou prudents? Si un dia el web ofereix visites d'un professional, quines condicions hauria de complir (per exemple, mantenir sempre visible l'opció de la sanitat pública)?</li>
 <li>La pàgina «Calma't ara» (respiració 4-6 i grounding) és adequada per a un atac de pànic? Els criteris per trucar al 112 (primera vegada, dolor al pit o al braç, si no millora) són correctes?</li>
 <li>Voldríeu fer una revisió periòdica (per exemple, anual) i en quines condicions?</li>
 </ol>

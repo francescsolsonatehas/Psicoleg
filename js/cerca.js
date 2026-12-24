@@ -90,7 +90,7 @@
     if(h){try{$('c-q').value=decodeURIComponent(h[1])}catch(e){}run()}
   }
   var s=document.createElement('script');
-  s.src=(PSI.lang==='ca'?'':'../')+'js/search/'+PSI.lang+'.js';
+  var v=(document.getElementById('c-form')||{}).getAttribute?document.getElementById('c-form').getAttribute('data-index-v'):'';s.src=(PSI.lang==='ca'?'':'../')+'js/search/'+PSI.lang+'.js'+(v?'?v='+v:'');
   s.onload=init;
   s.onerror=function(){$('c-count').textContent=__('No s\'ha pogut carregar el cercador.')};
   document.head.appendChild(s);
