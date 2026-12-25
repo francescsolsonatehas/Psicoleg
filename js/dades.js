@@ -21,6 +21,10 @@
   }
   var SRC=[
     {k:'psi-plan',t:__('El meu pla'),ts:function(x){return x.t},f:planRows},
+    {k:'psi-safety',t:__('Pla de seguretat'),ts:function(x){return x.t},f:function(x){
+      function ln(v){return String(v||'').split('\n').map(function(y){return y.trim()}).filter(Boolean).join('; ')}
+      function pl(a){return (a||[]).map(function(y){return [y.n,y.p].filter(Boolean).join(' ')}).join('; ')}
+      return [[__('Senyals d\'alerta'),ln(x.warn)],[__('Què em calma'),ln(x.cope)],[__('Persones i llocs que em distreuen'),ln(x.places)],[__('Persones a qui demanar ajuda'),pl(x.people)],[__('Professionals'),pl(x.pros)],[__('Entorn més segur'),ln(x.safe)],[__('El que és important per a mi'),ln(x.why)]]}},
     {k:'psi-mood',t:__('Registre d\'estat d\'ànim'),ts:function(x){return x.t},f:function(x){return [[__('Ànim'),(MOOD[x.v]||x.v)+' ('+x.v+'/5)'],[__('Nota'),x.n]]}},
     {k:'psi-thoughts',t:__('Diari de pensaments'),ts:function(x){return x.t},f:function(x){return [[__('Situació'),x.sit],[__('Pensament'),x.th],[__('Emoció'),x.em],[__('A favor'),x.for],[__('En contra'),x.ag],[__('Alternatiu'),x.alt]]}},
     {k:'psi-ba',t:__('Activació conductual'),ts:function(x){return x.id},f:function(x){return [[__('Activitat'),x.t+' ('+(CATS[x.c]||'')+')'],[__('Previst'),__('plaer ')+x.pl+__('/10, domini ')+x.ma+'/10'],[__('Real'),x.done?(__('plaer ')+x.apl+__('/10, domini ')+x.ama+'/10'):__('pendent')]]}},

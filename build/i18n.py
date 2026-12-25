@@ -274,6 +274,15 @@ def switcher(lang, path):
     return '<nav class="langsw" aria-label="Idioma / Idioma / Language">' + "".join(items) + "</nav>"
 
 
+def og_image(lang, path):
+    """Imatge per compartir (scripts/imatges-compartir.py): la de la pàgina si n'hi ha, si no la general de la llengua."""
+    site = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    own = "img/og/%s/%s.png" % (lang, os.path.basename(path)[:-5])
+    if os.path.exists(os.path.join(site, own)):
+        return own
+    return "img/og/%s.png" % lang
+
+
 def finalize(html, lang, path):
     page_url = BASE + prefix(lang) + path
     alts = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (m, BASE + prefix(m) + path) for m in LANGS)
@@ -282,6 +291,7 @@ def finalize(html, lang, path):
     html = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % page_url, html, 1)
     html = re.sub(r'(<meta property="og:url" content=")[^"]*(">)', r"\g<1>" + page_url + r"\g<2>", html, 1)
     html = html.replace('content="ca_ES"', 'content="%s"' % LOCALE[lang], 1)
+    html = html.replace('content="%simg/og/ca.png"' % BASE, 'content="%s"' % (BASE + og_image(lang, path)), 1)
     html = html.replace('"inLanguage":"ca"', '"inLanguage":"%s"' % lang)
     if "<!--LANGSW-->" in html:
         html = html.replace("<!--LANGSW-->", switcher(lang, path), 1)

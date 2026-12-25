@@ -6,18 +6,22 @@
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var circle=$('c-circle'),txt=$('c-text'),live=$('c-live'),btn=$('c-btn'),run=false,timer=null;
   var PH=[['inhale',__('Inspira'),4],['exhale',__('Expira'),6]];
+  /* Guia per veu i vibració: js/veu.js */
+  var V=window.PSI_VEU||{say:function(){},buzz:function(){},stop:function(){}};
+  function cue(p){V.say(p[1]);V.buzz(p[0]==='inhale'?[220]:[70,110,70])}
+  function quiet(){V.stop()}
   function step(i){
     if(!run)return;
     var p=PH[i%2];
     circle.style.transitionDuration=(reduce?0:p[2])+'s';
     circle.className='breath-circle '+p[0];
-    txt.textContent=p[1];live.textContent=p[1]+' ('+p[2]+' s)';
+    txt.textContent=p[1];live.textContent=p[1]+' ('+p[2]+' s)';cue(p);
     timer=setTimeout(function(){step(i+1)},p[2]*1000);
   }
   function toggle(){
     run=!run;
     if(run){btn.textContent=__('Aturar');step(0);var b=circle.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight-90)circle.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
-    else{clearTimeout(timer);btn.textContent=__('Començar');circle.className='breath-circle';txt.textContent=__('Molt bé');live.textContent=__('Has acabat. Com et sents?')}
+    else{clearTimeout(timer);quiet();btn.textContent=__('Començar');circle.className='breath-circle';txt.textContent=__('Molt bé');live.textContent=__('Has acabat. Com et sents?')}
   }
   btn.addEventListener('click',toggle);
   circle.style.cursor='pointer';circle.addEventListener('click',toggle); /* tocar el cercle també comença o atura */
@@ -29,11 +33,12 @@
     [__('2 coses que olores'),__('Respira i busca dues olors, o recorda-ne alguna que t\'agradi.')],
     [__('1 cosa que pots tastar'),__('Fixa\'t en el gust que tens a la boca o pensa en un gust agradable.')],
     [__('Respira i torna al present'),__('Fes tres respiracions lentes. Ho has fet molt bé.')]
-  ],gi=0;
+  ],gi=0,said=false;
   function show(){
     $('c-g-title').textContent=G[gi][0];$('c-g-text').textContent=G[gi][1];
     $('c-g-bar').style.width=((gi+1)/G.length*100)+'%';
     $('c-g-prev').disabled=gi===0;$('c-g-next').disabled=gi===G.length-1;
+    if(said)V.say(G[gi][0]+'. '+G[gi][1]);said=true;
   }
   $('c-g-next').addEventListener('click',function(){if(gi<G.length-1){gi++;show()}});
   $('c-g-prev').addEventListener('click',function(){if(gi>0){gi--;show()}});

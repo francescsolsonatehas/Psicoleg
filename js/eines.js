@@ -6,6 +6,7 @@
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
   function fmt(t){return new Date(t).toLocaleString(PSI.locale,{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var V=window.PSI_VEU||{say:function(){},buzz:function(){},stop:function(){}}; /* guia per veu: js/veu.js */
 
   /* Respiració */
   var bTimer=null,running=false;
@@ -20,6 +21,7 @@
       circle.style.transitionDuration=(reduce?0:ph[2])+'s';
       circle.className='breath-circle '+ph[0];
       bText.textContent=ph[1];bLive.textContent=ph[1]+' ('+ph[2]+' s)';
+      V.say(ph[1]);V.buzz(ph[0]==='inhale'?[220]:ph[0]==='exhale'?[70,110,70]:[40]);
       bTimer=setTimeout(next,ph[2]*1000);
     }
     next();
@@ -27,14 +29,15 @@
   bBtn.addEventListener('click',function(){
     running=!running;
     if(running){bBtn.textContent=__('Aturar');breathe()}
-    else{clearTimeout(bTimer);bBtn.textContent=__('Començar');circle.className='breath-circle';bText.textContent=__('Molt bé');bLive.textContent=__('Has acabat. Com et sents?')}
+    else{clearTimeout(bTimer);V.stop();bBtn.textContent=__('Començar');circle.className='breath-circle';bText.textContent=__('Molt bé');bLive.textContent=__('Has acabat. Com et sents?')}
   });
 
   /* Pas a pas genèric */
   function stepper(steps,o){
-    var i=0;
+    var i=0,said=false;
     function show(){
       var s=steps[i];$(o.t).textContent=s[0];$(o.x).textContent=s[1];
+      if(said)V.say(s[0]+'. '+s[1]);said=true;
       $(o.b).style.width=((i+1)/steps.length*100)+'%';
     }
     return {show:show,next:function(){if(i<steps.length-1){i++;show()}},prev:function(){if(i>0){i--;show()}},
@@ -54,22 +57,22 @@
   var rs=[__('Mans i avantbraços'),__('Braços i bíceps'),__('Front i cara'),__('Mandíbula i coll'),__('Espatlles'),__('Pit i esquena'),__('Abdomen'),__('Cuixes'),__('Panxells i peus')];
   var rTimer=null,ri=0,rRun=false;
   var rb=$('r-btn');
-  function setR(t,x,pct){$('r-title').textContent=t;$('r-text').textContent=x;$('r-bar').style.width=pct+'%'}
+  function setR(t,x,pct,speak){$('r-title').textContent=t;$('r-text').textContent=x;$('r-bar').style.width=pct+'%';if(speak)V.say(t+'. '+x)}
   function rStep(){
     if(!rRun)return;
-    if(ri>=rs.length){setR(__('Fet'),__('Nota la calma al cos. Respira tranquil·lament.'),100);rRun=false;rb.textContent=__('Tornar a començar');ri=0;return}
+    if(ri>=rs.length){setR(__('Fet'),__('Nota la calma al cos. Respira tranquil·lament.'),100,true);rRun=false;rb.textContent=__('Tornar a començar');ri=0;return}
     var pct=(ri+1)/rs.length*100;
-    setR(rs[ri],__('Tensa durant 5 segons...'),pct);
+    setR(rs[ri],__('Tensa durant 5 segons...'),pct,true);
     rTimer=setTimeout(function(){
       if(!rRun)return;
-      setR(rs[ri],__('Deixa anar durant 10 segons. Nota la diferència.'),pct);
+      setR(rs[ri],__('Deixa anar durant 10 segons. Nota la diferència.'),pct,true);
       rTimer=setTimeout(function(){ri++;rStep()},10000);
     },5000);
   }
   rb.addEventListener('click',function(){
     rRun=!rRun;
     if(rRun){rb.textContent=__('Aturar');rStep()}
-    else{clearTimeout(rTimer);rb.textContent=__('Continuar');setR(__('En pausa'),__('Prem continuar quan vulguis.'),(ri/rs.length)*100)}
+    else{clearTimeout(rTimer);V.stop();rb.textContent=__('Continuar');setR(__('En pausa'),__('Prem continuar quan vulguis.'),(ri/rs.length)*100)}
   });
 
   /* Registre d'ànim */

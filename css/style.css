@@ -276,3 +276,48 @@ mark{background:var(--accent-soft);color:var(--text);padding:0 2px;border-radius
 .pro-card h2{margin-top:.2em}
 .pro-facts{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:6px 18px}
 @media print{.cta-pro{display:none!important}}
+
+/* Guies: taula comparativa i cercle de la TCC */
+.table-wrap{overflow-x:auto;margin:12px 0 18px}
+table.cmp{width:100%;border-collapse:collapse;font-size:.95rem}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--primary-soft);color:var(--primary-strong)}
+table.cmp tbody th{font-weight:600;width:28%}
+.card.cycle ol{margin:8px 0 0;padding-left:1.3em}
+.card.cycle li{margin:4px 0}
+/* Calma't ara: opcions de veu i vibració */
+.c-opts{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:10px}
+.tool .c-opts{justify-content:flex-start;margin-top:14px}
+.tool .breath-wrap+.c-opts{justify-content:center}
+/* Pla de seguretat */
+.ps-step{border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:0 0 14px;background:var(--surface)}
+.ps-q{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;padding:0}
+.ps-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--primary-soft);color:var(--primary-strong);font-size:.9rem;flex:0 0 28px}
+.ps-step p.muted{margin:6px 0 8px;font-size:.92rem}
+.ps-step textarea,.ps-row input{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
+.ps-row{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:480px){.ps-row{grid-template-columns:1fr;padding-bottom:6px;border-bottom:1px dashed var(--border)}}
+.ps-fixed{margin:4px 0 10px;padding-left:1.1em}
+.ps-fixed a,.ps-view a[href^="tel:"]{font-weight:700}
+.ps-tip{margin:-6px 0 14px;font-size:.9rem}
+.ps-view h3{font-size:1.02rem;margin:16px 0 4px}
+.ps-view ul{margin:0 0 6px}
+@media print{#ps-editor,.ps-view .btn-row{display:none!important}.ps-view{border:0;box-shadow:none;padding:0}}
+/* Títols amb paraules molt llargues («cognitivoconductual») en pantalles estretes */
+@media(max-width:480px){h1,h2{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}}
+/* Situacions de la vida */
+.card h2.h3{font-size:1.12rem;margin:.35em 0 .4em}
+.sit-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.sit-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);text-decoration:none;font-size:.95rem;min-height:40px}
+.sit-chip:hover{background:var(--primary-soft)}
+.sit-chip.more{color:var(--primary-strong);font-weight:600}
+/* Centres a prop teu */
+.steps-list{padding-left:1.3em}.steps-list li{margin:6px 0}
+.tc-form label{font-weight:700;display:block;margin-bottom:6px}
+.tc-row{display:flex;gap:8px;flex-wrap:wrap}.tc-row .search{flex:1 1 220px;margin:0}
+.tc-list{list-style:none;padding:0;margin:0 0 8px}
+.tc-item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.tc-item>div:first-child{flex:1 1 240px}
+.tc-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tc-note{font-size:.9rem;margin-top:-4px}
+#tc-res:focus{outline:none}

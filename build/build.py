@@ -5,6 +5,8 @@ import i18n
 import jsi18n
 import searchindex
 from data import CONDITIONS, GROUPS, REVIEWERS, CONTENT_UPDATED, PRACTICE, INDEXABLE
+from guies import GUIDES, SAFETY_SOURCES
+from situacions import SITUATIONS
 
 # Per provar com queda el web amb una consulta configurada, sense tocar data.py:
 #   PSI_DEMO_PRACTICE=1 python3 build/build.py   (després torna a compilar sense la variable)
@@ -23,7 +25,7 @@ e = html.escape
 NAV = [("index.html", "Inici"), ("trastorns.html", "Trastorns"), ("eines.html", "Eines"),
        ("cribratges.html", "Cribratges"), ("parlar-ne.html", "Com parlar-ne"), ("joves.html", "Joves"), ("familiars.html", "Familiars"), ("ajuda.html", "Trobar ajuda")]
 
-FOOT_EXTRA = [("calma.html", "Calma't ara"), ("professional.html", "Parlar amb un professional"), ("pla.html", "El meu pla"), ("cerca.html", "Cerca i índex")]
+FOOT_EXTRA = [("calma.html", "Calma't ara"), ("professional.html", "Parlar amb un professional"), ("situacions.html", "Situacions de la vida"), ("trobar-centres.html", "Centres a prop teu"), ("pla.html", "El meu pla"), ("cerca.html", "Cerca i índex")]
 
 # Cercadors: vegeu INDEXABLE a data.py.
 ROBOTS_OFF = "noindex, nofollow, noarchive, noimageindex"
@@ -33,7 +35,7 @@ ROBOTS_ON = "index, follow, max-image-preview:large"
 MAIL_SUBJECT = {"ca": "Primera%20visita", "es": "Primera%20visita", "en": "First%20appointment"}
 
 # Pàgines amb temes sensibles (violència, autolesions, trauma): hi surt el botó «Sortida ràpida».
-QUICK_EXIT = {"ajuda.html", "joves.html", "trastorns/autolesions-suicidi.html", "trastorns/estres-posttraumatic.html", "trastorns/tept-complex.html"}
+QUICK_EXIT = {"ajuda.html", "joves.html", "pla-seguretat.html", "trastorns/autolesions-suicidi.html", "trastorns/estres-posttraumatic.html", "trastorns/tept-complex.html"}
 
 LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7d6e"/><stop offset="1" stop-color="#6c8ebf"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="url(#g)"/><path d="M20 28c-6-4-9-7.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3.500-3 7-9 11z" fill="#fff" opacity=".95"/></svg>'
 
@@ -64,7 +66,7 @@ def page(path, title, desc, body, current="", root="", extra_head="", ld=""):
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:locale" content="ca_ES">
-<meta property="og:image" content="{BASE}img/og-image.png">
+<meta property="og:image" content="{BASE}img/og/ca.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -136,6 +138,12 @@ def _txt(m):
     return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
 
 
+GUIDE_PATHS = {g["slug"] + ".html" for g in GUIDES}
+CRUMB_PRO = {"ca": "Parlar amb un professional", "es": "Hablar con un profesional", "en": "Talk to a professional"}
+SIT_PATHS = {x["slug"] + ".html" for x in SITUATIONS}
+CRUMB_SIT = {"ca": "Situacions de la vida", "es": "Situaciones de la vida", "en": "Life situations"}
+
+
 def add_jsonld(h, lang, path):
     """Dades estructurades (schema.org) a partir de la pàgina ja traduïda."""
     title = _txt(re.search(r"<title>(.*?)</title>", h, re.S))
@@ -156,6 +164,12 @@ def add_jsonld(h, lang, path):
         if REVIEWERS:
             pg["reviewedBy"] = [{"@type": "Person", "name": r["name"]} for r in REVIEWERS]
         crumbs.append((CRUMB[lang][1], home + "trastorns.html"))
+    if path in GUIDE_PATHS:
+        pg["@type"] = "MedicalWebPage"
+        crumbs.append((CRUMB_PRO[lang], home + "professional.html"))
+    if path in SIT_PATHS:
+        pg["@type"] = "MedicalWebPage"
+        crumbs.append((CRUMB_SIT[lang], home + "situacions.html"))
     if path != "index.html":
         crumbs.append((h1 or title, url))
         pg["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
@@ -180,17 +194,41 @@ def _write(path, content):
         f.write(content)
 
 
+_EMO = "[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B06\u2190-\u21FF\u2300-\u23FF]"
+_EMO_RUN = re.compile(f"{_EMO}(?:\uFE0F)?(?:\u200D{_EMO}(?:\uFE0F)?)*")
+_DECOR_EL = re.compile(r"<(h[1-6]|a|button|summary)\b[^>]*>[\s\S]*?</\1>")
+
+
+def hide_decor(html):
+    """Emojis i fletxes decoratives de títols, enllaços i botons: els lectors de pantalla no els llegeixen
+    («fletxa esquerra Tots els trastorns»). Es fa després de traduir, perquè no canviï cap unitat de traducció."""
+    def fix(m):
+        out, hidden = [], 0
+        for tok in re.split(r"(<[^>]+>)", m.group(0)):
+            if tok.startswith("<"):
+                if re.match(r"<\w[^>]*aria-hidden=\"true\"", tok) and not tok.endswith("/>"):
+                    hidden += 1
+                elif hidden and re.match(r"</", tok):
+                    hidden -= 1
+                out.append(tok)
+            else:
+                out.append(tok if hidden else _EMO_RUN.sub(lambda x: f'<span aria-hidden="true">{x.group(0)}</span>', tok))
+        return "".join(out)
+    head, sep, body = html.partition("<body")
+    return head + sep + _DECOR_EL.sub(fix, body)
+
+
 def write(path, content):
     if path.endswith(".html") and path != "404.html":
         res, miss = i18n.localized(path, content, UNITS)
         for lang, (p, h) in res.items():
-            h = add_jsonld(h.replace("MAILSUBJ", MAIL_SUBJECT[lang]), lang, path)
+            h = hide_decor(add_jsonld(h.replace("MAILSUBJ", MAIL_SUBJECT[lang]), lang, path))
             _write(p, h)
             PAGES[(lang, path)] = h
         for lang in ("es", "en"):
             MISSING[lang] |= miss[lang]
     else:
-        _write(path, content.replace("<!--LANGSW-->", ""))
+        _write(path, hide_decor(content.replace("<!--LANGSW-->", "")) if path.endswith(".html") else content.replace("<!--LANGSW-->", ""))
 
 
 def li(items):
@@ -224,6 +262,14 @@ def pro_cta(root=""):
             f'<a class="btn btn-outline" href="{root}professional.html">Com trobar-ne un</a></div>')
 
 
+SRC_LANG = {"ca": "(en català)", "es": "(en castellà)", "en": "(en anglès)"}
+
+
+def sources_block(srcs, intro):
+    items = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(t)}</a> <span class="muted">{SRC_LANG[l]}</span></li>' for t, u, l in srcs)
+    return f'<div class="sources" id="fonts"><strong>Fonts</strong><p>{intro}</p><ul>{items}</ul></div>'
+
+
 # ---------- Fitxes de trastorns ----------
 for c in CONDITIONS:
     mites = "".join(f'<div class="myth"><b>Mite:</b> {e(m)}<br><b style="color:var(--ok)">Realitat:</b> {e(r)}</div>' for m, r in c["myths"])
@@ -234,6 +280,10 @@ for c in CONDITIONS:
         crisi = '<div class="notice soft"><strong>Eines de TCC per a l\'ansietat social</strong>Jerarquia d\'exposició, registre de pensaments i experiments conductuals. <a href="../ansietat-social-eines.html">Obre les eines →</a></div>'
     if c["slug"] in ("depressio", "autolesions-suicidi", "trastorn-limit-personalitat"):
         crisi = '<div class="notice warn" role="alert"><strong>Si estàs en perill ara</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h). No cal que estiguis sol/a amb això.</div>'
+    if c["slug"] == "autolesions-suicidi":
+        crisi += '<div class="notice soft"><strong>Prepara un pla de seguretat</strong>Escriu, en un moment de calma, què et pot ajudar si arriba una crisi i a qui pots trucar. <a href="../pla-seguretat.html">Fes el teu pla de seguretat →</a></div>'
+    tcc_link = ('<p><a href="../que-es-la-tcc.html">Què és la TCC i com funciona →</a></p>'
+                if re.search(r"TCC|cognitivoconductual", c["treatment"]) else "")
     extra = ''
     if c["slug"] == "burnout":
         extra = """
@@ -287,7 +337,7 @@ for c in CONDITIONS:
   <h2 id="simptomes">Símptomes habituals</h2>{li(c["symptoms"])}
   <h2 id="mites">Mites i realitats</h2>{mites}
   <h2 id="quan-consultar">Quan consultar un professional</h2><p>{e(c["when"])}</p>
-  <h2 id="tractaments">{e(c.get("treatment_title", "Quins tractaments recomanen les guies clíniques"))}</h2><p>{e(c["treatment"])}</p>
+  <h2 id="tractaments">{e(c.get("treatment_title", "Quins tractaments recomanen les guies clíniques"))}</h2><p>{e(c["treatment"])}</p>{tcc_link}
   <h2 id="familiars">Consells per a familiars i amics</h2>{li(c["family"])}{extra}
   {pro_cta(root="../")}
   <div class="notice warn" style="margin-top:28px"><strong>Si ara estàs en perill</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h). <a href="../ajuda.html#perill">Més opcions d'ajuda urgent</a></div>
@@ -323,6 +373,13 @@ write("trastorns.html", with_scripts(
     page("trastorns.html", f"Trastorns i condicions de salut mental | {NAME}", "Fitxes psicoeducatives sobre ansietat, depressió, TOC, TDAH, trastorns alimentaris i més.", body, "trastorns.html"),
     ["js/hub.js"]))
 
+def voice_opts(prefix, vib=False, label="Opcions de la guia"):
+    """Caselles de guia per veu (i vibració); js/veu.js les mostra si el navegador ho permet."""
+    v = (f'<label class="chk" hidden><input type="checkbox" class="veu-b" id="{prefix}-vib"> <span>Vibració del mòbil</span></label>' if vib else "")
+    return (f'<div class="c-opts" role="group" aria-label="{label}">'
+            f'<label class="chk" hidden><input type="checkbox" class="veu-v" id="{prefix}-voice"> <span>Guia per veu (per fer-ho amb els ulls tancats)</span></label>{v}</div>')
+
+
 # ---------- Inici ----------
 # Camins per necessitat: el que la persona vol fer ara, no com està organitzat el web.
 paths = [
@@ -347,6 +404,11 @@ tcards = "".join(
     f'<h3 class="path-title">{g}</h3><div class="grid grid-3 path">' +
     "".join(f'<a class="card" href="{h}"><span class="ico" aria-hidden="true">{i}</span><h4>{t}</h4><p class="muted">{d}</p></a>' for i, t, d, h in items) +
     '</div>' for g, items in paths)
+SIT_SHORT = {"situacio-ruptura": "Una ruptura", "situacio-feina": "Perdre la feina", "situacio-examens": "Els exàmens",
+             "situacio-maternitat": "Tenir un fill", "situacio-solitud": "La solitud", "situacio-cuidar": "Cuidar algú"}
+tcards += ('<h3 class="path-title">Si estàs passant per...</h3><div class="sit-row">'
+           + "".join(f'<a class="sit-chip" href="{x["slug"]}.html"><span aria-hidden="true">{x["icon"]}</span> {SIT_SHORT[x["slug"]]}</a>' for x in SITUATIONS)
+           + '<a class="sit-chip more" href="situacions.html">Totes les situacions →</a></div>')
 hero_pro = ('<a class="btn btn-outline" href="professional.html#visita">Demana una primera visita</a>' if PRACTICE
             else '<a class="btn btn-outline" href="professional.html">Parlar amb un professional</a>')
 body = f'''
@@ -382,7 +444,7 @@ body = f'''
 write("index.html", with_scripts(page("index.html", f"{NAME} – Salut mental: informació, eines i recursos", "Informació clara sobre salut mental, eines d'autoajuda i recursos per trobar ajuda professional a Catalunya.", body, "index.html")))
 
 # ---------- Eines ----------
-body = '''
+body = f'''
 <section class="page-hero"><div class="container narrow">
   <span class="eyebrow">Dia a dia</span><h1>Eines d'autoajuda</h1>
   <p class="lead muted">Exercicis breus basats en tècniques conegudes. Són un suport, no un tractament.</p>
@@ -391,8 +453,8 @@ body = '''
 <section style="padding-top:10px"><div class="container narrow">
 
 <div class="grid grid-2 tcc-cards" style="margin-bottom:28px">
-  <div class="card"><h2>🌱 Eines de TCC</h2><p class="muted">Activació conductual per a la depressió, diari de son i registre de pànic.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="eines-tcc.html">Obrir les eines</a></div></div>
-  <div class="card"><h2>🫥 Ansietat social</h2><p class="muted">Eines específiques de TCC: jerarquia d'exposició, registre de pensaments socials i experiments conductuals.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="ansietat-social-eines.html">Obrir les eines</a></div></div>
+  <div class="card"><h2>🌱 Eines de TCC</h2><p class="muted">Activació conductual per a la depressió, diari de son i registre de pànic.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="eines-tcc.html">Obrir les eines de TCC</a></div></div>
+  <div class="card"><h2>🫥 Ansietat social</h2><p class="muted">Eines específiques de TCC: jerarquia d'exposició, registre de pensaments socials i experiments conductuals.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="ansietat-social-eines.html">Obrir les eines d'ansietat social</a></div></div>
 </div>
 
 <div class="tool" id="respiracio">
@@ -409,6 +471,7 @@ body = '''
     <p id="b-live" class="muted" aria-live="polite">Prem començar quan vulguis.</p>
     <button class="btn btn-primary" id="b-btn">Començar</button>
   </div>
+  {voice_opts("b", True, "Opcions de la respiració")}
 </div>
 
 <div class="tool" id="grounding">
@@ -417,6 +480,7 @@ body = '''
   <div class="progress"><i id="g-bar"></i></div>
   <div class="step-box" aria-live="polite"><div class="big" id="g-title">5 coses que veus</div><p id="g-text" class="muted">Mira al teu voltant i anomena en veu baixa o mentalment cinc coses que veus.</p></div>
   <div class="btn-row"><button class="btn btn-outline btn-sm" id="g-prev">Anterior</button><button class="btn btn-primary btn-sm" id="g-next">Següent</button></div>
+  {voice_opts("g")}
 </div>
 
 <div class="tool" id="relaxacio">
@@ -425,6 +489,7 @@ body = '''
   <div class="progress"><i id="r-bar"></i></div>
   <div class="step-box" aria-live="polite"><div class="big" id="r-title">Preparat/da?</div><p id="r-text" class="muted">Prem començar per guiar-te pas a pas.</p></div>
   <div class="btn-row"><button class="btn btn-primary btn-sm" id="r-btn">Començar</button></div>
+  {voice_opts("r")}
 </div>
 
 <div class="tool" id="anim">
@@ -464,10 +529,10 @@ body = '''
 <div class="card" style="margin-bottom:28px"><h2>📦 Les meves dades</h2><p class="muted">Imprimeix o descarrega els teus registres per portar-los a la consulta, fes còpies i crea recordatoris.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="meves-dades.html">Obrir</a></div></div>
 
 </div></section>'''
-write("eines.html", with_scripts(page("eines.html", f"Eines d'autoajuda: respiració, grounding i registre d'ànim | {NAME}", "Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.", body, "eines.html"), ["js/eines.js"]))
+write("eines.html", with_scripts(page("eines.html", f"Eines d'autoajuda: respiració, grounding i registre d'ànim | {NAME}", "Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.", body, "eines.html"), ["js/veu.js", "js/eines.js"]))
 
 # ---------- Calma't ara (moment d'angoixa o atac de pànic) ----------
-body = '''
+body = f'''
 <section class="page-hero" style="padding:20px 0 4px"><div class="container narrow">
   <h1>Calma't ara</h1>
   <p class="lead muted">Si t'estàs angoixant o tens un atac de pànic, segueix aquests passos al teu ritme.</p>
@@ -484,6 +549,7 @@ body = '''
     <div class="breath-circle" id="c-circle" role="img" aria-label="Cercle de respiració"><span id="c-text">Preparat/da?</span></div>
     <p id="c-live" class="muted" aria-live="polite">Prem començar quan vulguis.</p>
   </div>
+  {voice_opts("c", True, "Opcions de la respiració")}
 </div>
 
 <div class="tool" id="present">
@@ -509,11 +575,12 @@ body = '''
     <li>Si és la primera vegada que et passa, si tens un dolor fort al pit o al braç, o si no millora, truca al <a href="tel:112">112</a>.</li>
     <li>Per parlar amb algú ara: <a href="tel:024">024</a> (gratuït, 24 h) o el Telèfon de l'Esperança, <a href="tel:717003717">717 003 717</a> (24 h). Per a orientació sanitària: <a href="tel:061">061</a>.</li>
     <li>Truca o escriu a una persona de confiança i explica-li què et passa.</li>
+    <li>Si tens un <a href="pla-seguretat.html">pla de seguretat</a>, obre'l i segueix-ne els passos.</li>
   </ul>
   <div class="btn-row"><a class="btn btn-outline" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="trastorns/trastorn-de-panic.html">Què és un atac de pànic</a><a class="btn btn-outline" href="eines.html">Més eines</a></div>
 </div>
 </div></section>'''
-write("calma.html", with_scripts(page("calma.html", f"Calma't ara: respiració i passos per a un moment d'angoixa | {NAME}", "Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.", body, "calma.html"), ["js/calma.js"]))
+write("calma.html", with_scripts(page("calma.html", f"Calma't ara: respiració i passos per a un moment d'angoixa | {NAME}", "Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.", body, "calma.html"), ["js/veu.js", "js/calma.js"]))
 
 # ---------- Ansietat social: eines TCC ----------
 DIST = ["Lectura de ment (crec saber què pensen)", "Catastrofisme (ho veig pitjor del que és)", "Personalització (tot gira al meu voltant)", "Etiquetatge («sóc un fracàs»)", "Filtre mental (només veig el negatiu)", "Hauria de... (exigències rígides)"]
@@ -976,6 +1043,7 @@ body = f'''
   <p class="muted">Si hi ha risc per a la vida o la integritat de qualsevol persona, no esperis.</p>
   {res("Emergències", "Risc immediat per a la vida o la integritat.", "112", "tel:112")}
   {res("Línia de prevenció de la conducta suïcida", "Gratuïta, confidencial i oberta 24 h tots els dies. Per a qui pensa a fer-se mal i per a familiars.", "024", "tel:024")}
+  <p>Quan estiguis més tranquil/l·la, prepara el teu <a href="pla-seguretat.html">pla de seguretat</a>: què fer i a qui trucar si torna a passar.</p>
 
   <h2 id="parlar" style="margin-top:2em">Vull parlar amb algú</h2>
   <p class="muted">Per a un moment difícil, encara que no sigui una emergència.</p>
@@ -997,6 +1065,7 @@ body = f'''
   {res("016 – violència de gènere", "Informació i atenció, gratuïta i confidencial, 24 h, en 53 idiomes. La trucada no surt a la factura, però pot quedar al registre del telèfon: esborra-la si cal.", "016", "tel:016")}
 
   <h2 style="margin-top:2em">Atenció sanitària pública a Catalunya</h2>
+  <p><a class="btn btn-outline" href="trobar-centres.html">📍 Troba el teu CAP i els centres de salut mental a prop teu</a></p>
   <ul>
     <li><strong>CAP (Centre d'Atenció Primària):</strong> el metge de família és el primer pas. Pot valorar, orientar i derivar a salut mental.</li>
     <li><strong>CSMA / CSMIJ:</strong> Centres de Salut Mental d'Adults i d'Infants i Juvenil. S'hi accedeix normalment per derivació.</li>
@@ -1032,6 +1101,11 @@ def practice_contacts(P, root=""):
     return '<div class="btn-row">' + "".join(b) + "</div>"
 
 
+guide_cards = "".join(
+    f'<a class="card" href="{g["slug"]}.html"><span class="ico" aria-hidden="true">{g["icon"]}</span><h3>{e(g["h1"])}</h3><p class="muted">{e(g["desc"])}</p></a>'
+    for g in GUIDES)
+
+
 def practice_card(P):
     facts = [(k, v) for k, v in (("Modalitat", P.get("modes")), ("Idiomes", P.get("languages")),
                                  ("Primera visita", P.get("first_visit")), ("Preu", P.get("price"))) if v]
@@ -1059,14 +1133,17 @@ body = f'''
 <section style="padding-top:10px"><div class="container narrow article" data-read>
   <div class="notice warn"><strong>Si ara estàs en perill, no esperis una visita</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h).</div>
   {pro_card}
-  <nav class="toc" aria-label="En aquesta pàgina"><strong>En aquesta pàgina</strong><ul>{pro_toc}<li><a href="#on-comencar">Per on començar</a></li><li><a href="#confianca">Com saber si és de confiança</a></li><li><a href="#alerta">Senyals d'alerta</a></li><li><a href="#preguntes">Què preguntar</a></li><li><a href="#primera-visita">La primera visita</a></li><li><a href="#preparar">Preparar-la</a></li></ul></nav>
+  <nav class="toc" aria-label="En aquesta pàgina"><strong>En aquesta pàgina</strong><ul>{pro_toc}<li><a href="#on-comencar">Per on començar</a></li><li><a href="#dubtes">Dubtes freqüents</a></li><li><a href="#confianca">Com saber si és de confiança</a></li><li><a href="#alerta">Senyals d'alerta</a></li><li><a href="#preguntes">Què preguntar</a></li><li><a href="#primera-visita">La primera visita</a></li><li><a href="#preparar">Preparar-la</a></li></ul></nav>
 
   <h2 id="on-comencar">Per on començar</h2>
   <div class="grid grid-2">
-    <div class="card"><h3>Sanitat pública</h3><p>Demana hora al teu CAP. El metge de família et pot valorar i, si cal, derivar-te al centre de salut mental (CSMA per a adults, CSMIJ per a infants i joves). És gratuït.</p><p class="muted">L'espera pot ser llarga. Si empitjores mentre esperes, torna al CAP o truca al <a href="tel:061">061</a>.</p></div>
+    <div class="card"><h3>Sanitat pública</h3><p>Demana hora al teu CAP. El metge de família et pot valorar i, si cal, derivar-te al centre de salut mental (CSMA per a adults, CSMIJ per a infants i joves). És gratuït.</p><p class="muted">L'espera pot ser llarga. Si empitjores mentre esperes, torna al CAP o truca al <a href="tel:061">061</a>.</p><p><a href="trobar-centres.html">Troba el teu CAP →</a></p></div>
     <div class="card"><h3>Consulta privada</h3><p>Tries tu el professional i sovint s'hi accedeix abans. Té un cost per sessió. Algunes mútues i algunes empreses en cobreixen una part: pregunta-ho.</p><p class="muted">Pots combinar-la amb el seguiment del teu metge de família.</p></div>
   </div>
   <p>Moltes associacions ofereixen orientació i grups de suport gratuïts. En trobaràs a <a href="ajuda.html">Trobar ajuda</a>.</p>
+
+  <h2 id="dubtes">Dubtes freqüents</h2>
+  <div class="grid grid-2">{guide_cards}</div>
 
   <h2 id="confianca">Com saber si és un professional de confiança</h2>
   <ul>
@@ -1113,6 +1190,188 @@ body = f'''
   </ul>
 </div></section>'''
 write("professional.html", with_scripts(page("professional.html", f"Parlar amb un professional: com triar un psicòleg i què passa a la primera visita | {NAME}", "Com trobar un psicòleg a la sanitat pública o privada, com comprovar que és de confiança, què preguntar i què passa a la primera visita.", body, "ajuda.html")))
+
+# ---------- Guies: preguntes freqüents abans de demanar una visita (build/guies.py) ----------
+for g in GUIDES:
+    toc = ('<nav class="toc" aria-label="En aquesta pàgina"><strong>En aquesta pàgina</strong><ul>'
+           + "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in g["toc"] + [("mes-preguntes", "Més preguntes"), ("fonts", "Fonts")]) + '</ul></nav>')
+    others = "".join(f'<li><a href="{o["slug"]}.html">{e(o["h1"])}</a></li>' for o in GUIDES if o is not g)
+    body = f'''
+<section class="page-hero"><div class="container narrow">
+  <p class="crumbs"><a href="professional.html">← Parlar amb un professional</a></p>
+  <span class="tag">Preguntes freqüents</span>
+  <h1>{g["icon"]} {e(g["h1"])}</h1>
+  <p class="lead muted">{e(g["lead"])}</p>
+</div></section>
+<section style="padding-top:20px"><div class="container narrow article" data-read>
+  <div class="notice"><strong>Informació, no diagnòstic</strong>Aquesta guia és informativa. Només un professional pot valorar la teva situació.</div>
+  {toc}
+  {g["body"]}
+  <h2 id="mes-preguntes">Més preguntes</h2>
+  <ul>{others}<li><a href="professional.html">Com triar un psicòleg i què passa a la primera visita</a></li></ul>
+  {pro_cta()}
+  <div class="notice warn" style="margin-top:28px"><strong>Si ara estàs en perill</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h). <a href="ajuda.html#perill">Més opcions d'ajuda urgent</a></div>
+  {sources_block(g["sources"], "Aquesta guia és una síntesi divulgativa feta amb ajuda d'IA a partir d'aquestes fonts. No les substitueix: consulta-les per ampliar o contrastar la informació.")}
+  {review_note()}
+</div></section>'''
+    write(f'{g["slug"]}.html', with_scripts(page(f'{g["slug"]}.html', f'{g["title"]} | {NAME}', g["desc"], body, "ajuda.html")))
+
+# ---------- Situacions de la vida (build/situacions.py) ----------
+for x in SITUATIONS:
+    toc = ('<nav class="toc" aria-label="En aquesta pàgina"><strong>En aquesta pàgina</strong><ul>'
+           + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in [("normal", "Què és normal sentir"), ("ajuda", "Què t'ajuda"), ("quan", "Quan demanar ajuda"),
+                                                                     ("suport", "On trobar suport"), ("relacionat", "També et pot interessar"), ("fonts", "Fonts")])
+           + '</ul></nav>')
+    related = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in x["related"])
+    others = "".join(f'<li><a href="{o["slug"]}.html">{e(o["h1"])}</a></li>' for o in SITUATIONS if o is not x)
+    body = f'''
+<section class="page-hero"><div class="container narrow">
+  <p class="crumbs"><a href="situacions.html">← Situacions de la vida</a></p>
+  <span class="tag">Situacions de la vida</span>
+  <h1>{x["icon"]} {e(x["h1"])}</h1>
+  <p class="lead muted">{e(x["lead"])}</p>
+</div></section>
+<section style="padding-top:20px"><div class="container narrow article" data-read>
+  <div class="notice"><strong>Informació, no diagnòstic</strong>Aquesta guia és informativa. Només un professional pot valorar la teva situació.</div>
+  {toc}
+  <h2 id="normal">Què és normal sentir</h2>{li(x["normal"])}
+  <p>Són reaccions habituals davant d'un moment difícil. Solen anar perdent força amb el temps i amb el suport de la gent propera.</p>
+  <h2 id="ajuda">Què t'ajuda</h2>{x["helps"]}
+  <h2 id="quan">Quan demanar ajuda</h2>{li(x["when"])}
+  <p>Si et passa alguna d'aquestes coses, parla-ho amb un professional. A <a href="quan-anar-al-psicoleg.html">Quan cal anar al psicòleg?</a> en tens més senyals.</p>
+  {x["urgent"]}
+  <h2 id="suport">On trobar suport</h2>{x["resources"]}
+  <h2 id="relacionat">També et pot interessar</h2>
+  <ul>{related}</ul>
+  <p class="muted">Altres situacions:</p><ul>{others}</ul>
+  {pro_cta()}
+  <div class="notice warn" style="margin-top:28px"><strong>Si ara estàs en perill</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h). <a href="ajuda.html#perill">Més opcions d'ajuda urgent</a></div>
+  {sources_block(x["sources"], "Aquesta guia és una síntesi divulgativa feta amb ajuda d'IA a partir d'aquestes fonts. No les substitueix: consulta-les per ampliar o contrastar la informació.")}
+  {review_note()}
+</div></section>'''
+    write(f'{x["slug"]}.html', with_scripts(page(f'{x["slug"]}.html', f'{x["title"]} | {NAME}', x["desc"], body, "situacions.html")))
+
+sit_cards = "".join(
+    f'<a class="card" href="{x["slug"]}.html"><span class="ico" aria-hidden="true">{x["icon"]}</span><h2 class="h3">{e(x["h1"])}</h2><p class="muted">{e(x["desc"])}</p></a>'
+    for x in SITUATIONS)
+body = f'''
+<section class="page-hero"><div class="container">
+  <span class="eyebrow">Situacions de la vida</span><h1>Quan la vida et posa a prova</h1>
+  <p class="lead muted" style="max-width:680px">Moments difícils que pot viure qualsevol persona. Per a cada un: què és normal sentir, què t'ajuda i quan demanar ajuda.</p>
+</div></section>
+<section style="padding-top:10px"><div class="container">
+  <div class="grid grid-3">{sit_cards}</div>
+  <div class="grid grid-2" style="margin-top:22px">
+    <div class="card"><h2 class="h3">Has perdut algú?</h2><p>El dol té el seu propi temps. <a href="trastorns/dol.html">Llegeix la fitxa sobre el dol</a>.</p></div>
+    <div class="card"><h2 class="h3">Has viscut una situació molt dura?</h2><p>Una agressió, un accident o una catàstrofe poden deixar empremta. <a href="trastorns/estres-posttraumatic.html">Llegeix la fitxa sobre l'estrès posttraumàtic</a>.</p></div>
+  </div>
+  <div class="notice warn" style="margin-top:24px"><strong>Si ara estàs en perill</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h).</div>
+</div></section>'''
+write("situacions.html", with_scripts(page("situacions.html", f"Situacions de la vida: ruptura, feina, exàmens, maternitat, solitud i cures | {NAME}", "Què és normal sentir, què ajuda i quan demanar ajuda en moments difícils: una ruptura, perdre la feina, els exàmens, tenir un fill, la solitud o cuidar algú.", body, "situacions.html")))
+
+# ---------- Centres a prop teu (js/data/centres.js, generat per scripts/centres-salut.py) ----------
+_cd = open(os.path.join(OUT, "js", "data", "centres.js"), encoding="utf-8").read()
+CENTRES_DATE = json.loads(_cd[_cd.index("=") + 1:_cd.rindex(";")])["u"]
+_y, _m, _d = CENTRES_DATE.split("-")
+body = f'''
+<section class="page-hero"><div class="container narrow">
+  <p class="crumbs"><a href="ajuda.html">← Trobar ajuda</a></p>
+  <span class="eyebrow">Sanitat pública a Catalunya</span><h1>Centres a prop teu</h1>
+  <p class="lead muted">Troba el teu CAP, on atenen urgències que no són greus i els centres de salut mental de la zona.</p>
+</div></section>
+<section style="padding-top:10px"><div class="container narrow">
+  <div class="notice warn"><strong>Si és una emergència, no busquis un centre</strong>Truca al <a href="tel:112">112</a>. Si penses en fer-te mal, truca al <a href="tel:024">024</a> (gratuït, 24 h).</div>
+  <h2 id="com-funciona">Com funciona la sanitat pública</h2>
+  <ol class="steps-list">
+    <li><strong>El CAP és la porta d'entrada.</strong> Demana hora amb el teu metge de família, per telèfon, a La Meva Salut o al mateix CAP.</li>
+    <li><strong>Si cal, et deriva al centre de salut mental:</strong> el CSMA (adults) o el CSMIJ (infants i joves) que et correspon per on vius.</li>
+    <li><strong>Per a un problema urgent però no greu</strong> fora de l'horari del CAP, hi ha centres d'atenció continuada. Si dubtes, truca abans al <a href="tel:061">061</a> (Salut Respon, 24 h).</li>
+  </ol>
+
+  <h2 id="cercador">Cerca per municipi</h2>
+  <form id="tc-form" class="tc-form" role="search" novalidate>
+    <label for="tc-q">El teu municipi</label>
+    <div class="tc-row"><input id="tc-q" class="search" type="search" list="tc-list" autocomplete="off" placeholder="Ex.: Girona, Reus, Vic..."><button class="btn btn-primary" type="submit">Cercar</button></div>
+    <datalist id="tc-list"></datalist>
+    <p><button class="btn btn-outline btn-sm" type="button" id="tc-geo" hidden>📍 Fes servir la meva ubicació</button></p>
+    <p class="muted" style="font-size:.9rem">La ubicació només es fa servir en aquest dispositiu per calcular distàncies: no s'envia enlloc.</p>
+  </form>
+  <p id="tc-msg" class="muted" aria-live="polite"></p>
+  <div id="tc-out"></div>
+  <noscript><p>El cercador necessita JavaScript. Pots fer servir el <a href="https://catsalut.gencat.cat/ca/centres-sanitaris/" rel="noopener">cercador de centres del CatSalut</a>.</p></noscript>
+
+  <div class="notice soft" style="margin-top:24px"><strong>Sobre aquestes dades</strong>Venen del conjunt «Equipaments de Catalunya» de les <a href="https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i" rel="noopener">dades obertes de la Generalitat</a>. La llista de centres de salut mental no hi és completa i els telèfons poden haver canviat. Per a la informació oficial, fes servir el <a href="https://catsalut.gencat.cat/ca/centres-sanitaris/" rel="noopener">cercador de centres del CatSalut</a>. Dades descarregades el <time datetime="{CENTRES_DATE}">{_d}/{_m}/{_y}</time>.</div>
+  <p><a href="ajuda.html">Telèfons d'ajuda i associacions →</a></p>
+</div></section>'''
+write("trobar-centres.html", with_scripts(page("trobar-centres.html", f"Centres a prop teu: CAP, urgències i salut mental a Catalunya | {NAME}", "Troba el teu CAP, els centres d'atenció continuada i els centres de salut mental (CSMA i CSMIJ) a prop teu, amb telèfons i adreces.", body, "ajuda.html"), ["js/data/centres.js", "js/centres.js"]))
+
+# ---------- Pla de seguretat (js/seguretat.js; dades a localStorage «psi-safety») ----------
+def ps_text(id_, n, q, hint, ph):
+    return (f'<div class="ps-step"><label class="ps-q" for="ps-{id_}"><span class="ps-n" aria-hidden="true">{n}</span> {q}</label>'
+            f'<p class="muted" id="ps-{id_}-d">{hint}</p>'
+            f'<textarea id="ps-{id_}" rows="3" aria-describedby="ps-{id_}-d" placeholder="{ph}"></textarea></div>')
+
+
+def ps_rows(id_, rows, who):
+    return "".join(f'<div class="ps-row"><input type="text" autocomplete="off" aria-label="{who} {k + 1}: nom" placeholder="Nom">'
+                   f'<input type="tel" autocomplete="off" aria-label="{who} {k + 1}: telèfon" placeholder="Telèfon"></div>' for k in range(rows))
+
+
+body = f'''
+<section class="page-hero"><div class="container narrow">
+  <p class="crumbs"><a href="ajuda.html">← Trobar ajuda</a></p>
+  <span class="eyebrow">Per a moments de crisi</span><h1>El meu pla de seguretat</h1>
+  <p class="lead muted">Escriu ara, amb calma, què et pot ajudar si arriba un moment molt difícil. Quan costa pensar, tenir-ho escrit ajuda.</p>
+</div></section>
+<section style="padding-top:10px"><div class="container narrow">
+  <div class="notice warn" role="alert"><strong>Si estàs en perill ara, no omplis el pla</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h).</div>
+  <div class="notice soft"><strong>Com funciona</strong>Fes-lo en un moment de calma i, si pots, amb un professional o una persona de confiança. Es desa automàticament i només en aquest dispositiu: no s'envia enlloc.</div>
+
+  <div class="card ps-view" id="ps-view" hidden>
+    <h2 id="ps-view-h">El meu pla</h2>
+    <p class="muted" id="ps-date"></p>
+    <div id="ps-out"></div>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="ps-print">Imprimir</button><button class="btn btn-outline" type="button" id="ps-txt">Descarregar (.txt)</button><button class="btn btn-outline" type="button" id="ps-edit">Editar</button></div>
+  </div>
+
+  <div id="ps-editor">
+  <h2 id="ps-form-h">Escriu el teu pla</h2>
+  <p class="muted">Una idea per línia. No cal omplir-ho tot: comença pel que tinguis clar.</p>
+  <form id="ps-form" class="ps-form" novalidate>
+    {ps_text("warn", 1, "Els meus senyals d'alerta", "Pensaments, emocions, situacions o coses que faig que em diuen que pot venir una crisi.", "Ex.: no dormo, deixo de contestar missatges, em sento atrapat/da...")}
+    {ps_text("cope", 2, "Coses que puc fer jo sol/a per calmar-me", "Activitats que m'ajuden a passar el moment sense haver de parlar amb ningú.", "Ex.: respirar a poc a poc, sortir a caminar, dutxar-me, escoltar música...")}
+    <p class="muted ps-tip">Idees: la respiració i el grounding de <a href="calma.html">Calma't ara</a>.</p>
+    {ps_text("places", 3, "Persones i llocs que em distreuen", "No cal parlar-los de com estàs: només estar acompanyat/da.", "Ex.: trucar a un amic, anar a la biblioteca, fer un cafè amb la veïna...")}
+    <fieldset class="ps-step"><legend class="ps-q"><span class="ps-n" aria-hidden="true">4</span> Persones a qui puc demanar ajuda</legend>
+      <p class="muted">Persones de confiança a qui puc dir que no estic bé.</p>
+      <div id="ps-people">{ps_rows("people", 3, "Persona")}</div>
+    </fieldset>
+    <fieldset class="ps-step"><legend class="ps-q"><span class="ps-n" aria-hidden="true">5</span> Professionals i serveis</legend>
+      <p class="muted">Sempre hi són:</p>
+      <ul class="ps-fixed"><li><a href="tel:112">112</a> Emergències</li><li><a href="tel:024">024</a> Línia de prevenció del suïcidi (gratuïta, 24 h)</li><li><a href="tel:061">061</a> Salut Respon (orientació sanitària, 24 h)</li></ul>
+      <p class="muted">I els meus professionals (psicòleg, metge de família, centre de salut mental):</p>
+      <div id="ps-pros">{ps_rows("pros", 2, "Professional")}</div>
+    </fieldset>
+    {ps_text("safe", 6, "Fer més segur el meu entorn", "Què puc fer perquè sigui més difícil tenir a l'abast el que podria fer servir per fer-me mal.", "Ex.: demanar a algú que em guardi els medicaments, no quedar-me sol/a a casa quan estic malament...")}
+    {ps_text("why", 7, "El que és important per a mi", "Les raons per seguir endavant: persones, projectes, coses que estimo.", "Ex.: la meva filla, el meu gos, el viatge que vull fer...")}
+    <p class="muted" id="ps-status" aria-live="polite"></p>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="ps-done">Fet: veure el meu pla</button><button class="btn btn-outline" type="button" id="ps-wipe">Esborrar el pla</button></div>
+  </form>
+  </div>
+
+  <h2 id="ps-us">Com fer-lo servir</h2>
+  <ul>
+    <li>Quan notis els senyals d'alerta, segueix els passos per ordre. Si un pas no n'hi ha prou, passa al següent.</li>
+    <li>Si en algun moment estàs en perill, truca al <a href="tel:112">112</a>.</li>
+    <li>Guarda'n una còpia on la trobis fàcilment: imprimeix-la, fes-hi una foto o dona-la a una persona de confiança.</li>
+    <li>Revisa'l de tant en tant, i sobretot després d'un moment difícil.</li>
+    <li>Si vas a un professional, porta-l'hi i reviseu-lo junts. A <a href="professional.html">Parlar amb un professional</a> t'expliquem com trobar-ne un.</li>
+  </ul>
+  <p class="muted">El pla també surt a <a href="meves-dades.html">Les meves dades</a>, on en pots fer una còpia de seguretat o esborrar-lo.</p>
+  {sources_block(SAFETY_SOURCES, "Aquesta pàgina segueix els passos de la intervenció de pla de seguretat de Stanley i Brown, que les guies clíniques recomanen fer amb la persona. Els textos són nostres.")}
+  {review_note()}
+</div></section>'''
+write("pla-seguretat.html", with_scripts(page("pla-seguretat.html", f"El meu pla de seguretat per a moments de crisi | {NAME}", "Prepara, en un moment de calma, què fer si arriba una crisi: senyals d'alerta, coses que t'ajuden, persones i telèfons. Es guarda només al teu dispositiu.", body, "ajuda.html"), ["js/seguretat.js"]))
 
 # ---------- Declaració d'accessibilitat ----------
 body = f'''
@@ -1341,7 +1600,7 @@ write("404.html", with_scripts(page("404.html", f"Pàgina no trobada | {NAME}", 
 # El web no s'ha d'indexar: cada pàgina duu <meta name="robots" content="noindex…"> (vegeu page()).
 # NO hi ha sitemap.xml (convida a indexar) ni robots.txt amb «Disallow» (si Google no pot
 # rastrejar la pàgina, no veu el noindex i pot acabar llistant-la igualment per l'URL).
-urls = ["index.html", "trastorns.html", "eines.html", "calma.html", "professional.html", "eines-tcc.html", "ansietat-social-eines.html", "ansietat-social-assistent.html", "cribratges.html", "ajuda.html", "familiars.html", "parlar-ne.html", "joves.html", "pla.html", "cerca.html", "meves-dades.html", "fonts-i-revisio.html", "avis-legal.html", "privacitat.html", "accessibilitat.html"] + [f"trastorns/{c['slug']}.html" for c in CONDITIONS]
+urls = ["index.html", "trastorns.html", "eines.html", "calma.html", "professional.html", "eines-tcc.html", "ansietat-social-eines.html", "ansietat-social-assistent.html", "cribratges.html", "ajuda.html", "familiars.html", "parlar-ne.html", "joves.html", "pla.html", "cerca.html", "meves-dades.html", "fonts-i-revisio.html", "avis-legal.html", "privacitat.html", "accessibilitat.html", "pla-seguretat.html", "situacions.html", "trobar-centres.html"] + [f"{g['slug']}.html" for g in GUIDES] + [f"{x['slug']}.html" for x in SITUATIONS] + [f"trastorns/{c['slug']}.html" for c in CONDITIONS]
 
 
 write("img/favicon.svg", LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))
@@ -1403,7 +1662,7 @@ manifest = {"name": NAME, "short_name": NAME, "lang": "ca", "dir": "ltr",
 _write("manifest.webmanifest", json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
 
 OFFLINE_PAGES = ["index.html", "calma.html", "ajuda.html", "professional.html"]
-CORE_ASSETS = ["css/style.css", "js/i18n.js", "js/main.js", "js/lectura.js", "js/sortida.js", "js/calma.js", "js/lang/es.js", "js/lang/en.js"]
+CORE_ASSETS = ["css/style.css", "js/i18n.js", "js/main.js", "js/lectura.js", "js/sortida.js", "js/veu.js", "js/calma.js", "js/lang/es.js", "js/lang/en.js"]
 precache = [i18n.prefix(l) + p for l in i18n.LANGS for p in OFFLINE_PAGES]
 precache += [f"{a}?v={file_hash(a)}" for a in CORE_ASSETS]
 precache += ["img/favicon.svg", "fonts/inter-latin.woff2", "fonts/poppins-700-latin.woff2", "fonts/poppins-600-latin.woff2", "manifest.webmanifest"]

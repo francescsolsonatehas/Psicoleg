@@ -48,6 +48,7 @@ e29ff5	<b>Mite:</b> Només cal «deixar de pensar-hi».<br><b#0>Realitat:</b> L'
 9fb723	Si la preocupació t'ocupa gran part del dia, et costa funcionar amb normalitat o fa més de sis mesos que dura, consulta amb el teu metge de família o un psicòleg.
 d91a3b	Quins tractaments recomanen les guies clíniques
 29fc99	Les guies clíniques recomanen com a primera opció la teràpia cognitivo-conductual (TCC), que ensenya a gestionar les preocupacions. En alguns casos el professional pot valorar també tractament farmacològic. La decisió sempre és d'un professional sanitari.
+7389fd	<a#0>Què és la TCC i com funciona →</a>
 fbe56a	Consells per a familiars i amics
 c767dd	Escolta sense minimitzar («no és per tant»).
 5ea504	Evita donar-li la raó en cada por, però també forçar-lo a enfrontar-s'hi de cop.
@@ -70,6 +71,8 @@ dee875	Informació i eines per cuidar la salut mental. Contingut informatiu: no 
 2aebd8	Seccions
 088e69	<a#0>Calma't ara</a>
 8f784a	<a#0>Parlar amb un professional</a>
+6dab59	<a#0>Situacions de la vida</a>
+beaa31	<a#0>Centres a prop teu</a>
 5caf2a	<a#0>El meu pla</a>
 6dab32	<a#0>Cerca i índex</a>
 902c91	Legal
@@ -428,6 +431,7 @@ c09de5	Acompanya amb la presència, no amb frases fetes.
 7d3530	Si ara estàs pensant a fer-te mal, no estàs sol/a: demana ajuda ara.
 f80df7	<span#0>Risc i crisi</span>
 a83480	🤝 Autolesions i pensaments suïcides
+ff880e	<strong>Prepara un pla de seguretat</strong>Escriu, en un moment de calma, què et pot ajudar si arriba una crisi i a qui pots trucar. <a#0>Fes el teu pla de seguretat →</a>
 4cf829	Els pensaments suïcides i les autolesions són formes de dolor emocional molt intens. Són més freqüents del que es creu i es poden tractar. Pots sentir-te millor, encara que ara no ho sembli.
 2a0e44	<strong>Font principal:</strong> <a#0>OMS: Suicide</a> (en anglès)
 3e5264	Sensació de no tenir sortida o de ser una càrrega
@@ -634,6 +638,8 @@ a7cd0d	Apunta com et sents. Es guarda només al teu dispositiu.
 e0597e	Informació clara i propera per a adolescents i joves.
 2525cc	Per a familiars
 e932c9	Com acompanyar algú que ho passa malament, i cuidar-te tu també.
+c54edc	Si estàs passant per...
+55c654	<a#0><span#1>💔</span> Una ruptura</a><a#2><span#3>💼</span> Perdre la feina</a><a#4><span#5>📝</span> Els exàmens</a><a#6><span#7>🍼</span> Tenir un fill</a><a#8><span#9>🫂</span> La solitud</a><a#10><span#11>🧡</span> Cuidar algú</a><a#12>Totes les situacions →</a>
 d6c88d	També pots <a#0>cercar a tot el web</a> o consultar l'<a#1>índex alfabètic</a>.
 cfa67e	Eines d'autoajuda: respiració, grounding i registre d'ànim | Psicòleg
 74fb96	Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.
@@ -643,9 +649,10 @@ a040a6	<span#0>Dia a dia</span>
 7b11de	<strong>Atenció</strong>Si algun exercici t'incomoda o et fa sentir pitjor, atura'l. Si estàs en crisi, vés a <a#0>ajuda urgent</a>.
 86a2ad	🌱 Eines de TCC
 87f4ff	Activació conductual per a la depressió, diari de son i registre de pànic.
-36b8b1	<a#0>Obrir les eines</a>
+8edc61	<a#0>Obrir les eines de TCC</a>
 30cda6	🫥 Ansietat social
 1341d8	Eines específiques de TCC: jerarquia d'exposició, registre de pensaments socials i experiments conductuals.
+55635d	<a#0>Obrir les eines d'ansietat social</a>
 1c90a3	🫁 Respiració guiada
 7baa69	Segueix el cercle. Escull un patró i respira pel nas si pots.
 a8ac49	Patró
@@ -655,12 +662,16 @@ a8ac49	Patró
 6f3df0	<span#0>Preparat/da?</span>
 388a35	Prem començar quan vulguis.
 38bf86	Començar
+991acc	Opcions de la respiració
+d2dc6c	<span>Guia per veu (per fer-ho amb els ulls tancats)</span>
+83ad60	<span>Vibració del mòbil</span>
 4b0ade	🌿 Grounding 5-4-3-2-1
 4372ae	Ajuda a tornar al present quan l'ansietat o els pensaments t'envaeixen.
 92bbd8	5 coses que veus
 7df30e	Mira al teu voltant i anomena en veu baixa o mentalment cinc coses que veus.
 d97f10	Anterior
 75ee59	Següent
+38a491	Opcions de la guia
 763e11	💆 Relaxació muscular progressiva
 34dffd	Tensa cada grup muscular uns 5 segons i deixa anar durant 10. Fes-ho assegut/da o estirat/da.
 6ee604	Preparat/da?
@@ -715,6 +726,7 @@ df7751	Fixa't en el que tens al voltant, sense pressa.
 3a2325	Si és la primera vegada que et passa, si tens un dolor fort al pit o al braç, o si no millora, truca al <a#0>112</a>.
 ebb4df	Per parlar amb algú ara: <a#0>024</a> (gratuït, 24 h) o el Telèfon de l'Esperança, <a#1>717 003 717</a> (24 h). Per a orientació sanitària: <a#2>061</a>.
 040275	Truca o escriu a una persona de confiança i explica-li què et passa.
+623488	Si tens un <a#0>pla de seguretat</a>, obre'l i segueix-ne els passos.
 735c19	<a#0>Trobar ajuda</a><a#1>Què és un atac de pànic</a><a#2>Més eines</a>
 666672	Ansietat social: eines de TCC | Psicòleg
 eca898	Jerarquia d'exposició, registre de pensaments i experiments conductuals per treballar l'ansietat social amb TCC.
@@ -1061,6 +1073,7 @@ bd8472	Si hi ha risc per a la vida o la integritat de qualsevol persona, no espe
 5c1d09	Risc immediat per a la vida o la integritat.
 3096b4	Línia de prevenció de la conducta suïcida
 de44b0	Gratuïta, confidencial i oberta 24 h tots els dies. Per a qui pensa a fer-se mal i per a familiars.
+303849	Quan estiguis més tranquil/l·la, prepara el teu <a#0>pla de seguretat</a>: què fer i a qui trucar si torna a passar.
 80d32b	Vull parlar amb algú
 6d20f4	Per a un moment difícil, encara que no sigui una emergència.
 368bb2	Telèfon de l'Esperança (xarxa estatal)
@@ -1088,6 +1101,7 @@ a866d2	Associació contra l'Anorèxia i la Bulímia: orientació per a persones 
 2273d3	016 – violència de gènere
 0a0a50	Informació i atenció, gratuïta i confidencial, 24 h, en 53 idiomes. La trucada no surt a la factura, però pot quedar al registre del telèfon: esborra-la si cal.
 4140b8	Atenció sanitària pública a Catalunya
+81bebb	<a#0>📍 Troba el teu CAP i els centres de salut mental a prop teu</a>
 0727bc	<strong>CAP (Centre d'Atenció Primària):</strong> el metge de família és el primer pas. Pot valorar, orientar i derivar a salut mental.
 4bc256	<strong>CSMA / CSMIJ:</strong> Centres de Salut Mental d'Adults i d'Infants i Juvenil. S'hi accedeix normalment per derivació.
 d4d268	<strong>CAS:</strong> Centres d'Atenció i Seguiment a les drogodependències.
@@ -1106,6 +1120,7 @@ b5c694	Com trobar un psicòleg a la sanitat pública o privada, com comprovar qu
 34d05c	Com trobar un psicòleg, com saber si és de confiança i què passa a la primera visita.
 a0c9eb	<strong>Si ara estàs en perill, no esperis una visita</strong>Truca al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h).
 d59205	<a#0>Per on començar</a>
+48ba7b	<a#0>Dubtes freqüents</a>
 f58c82	<a#0>Com saber si és de confiança</a>
 bee855	<a#0>Senyals d'alerta</a>
 485ab6	<a#0>Què preguntar</a>
@@ -1115,10 +1130,20 @@ ac8918	<a#0>La primera visita</a>
 7fe3ec	Sanitat pública
 78c3fb	Demana hora al teu CAP. El metge de família et pot valorar i, si cal, derivar-te al centre de salut mental (CSMA per a adults, CSMIJ per a infants i joves). És gratuït.
 01029e	L'espera pot ser llarga. Si empitjores mentre esperes, torna al CAP o truca al <a#0>061</a>.
+26a75c	<a#0>Troba el teu CAP →</a>
 d2d9ea	Consulta privada
 022f5f	Tries tu el professional i sovint s'hi accedeix abans. Té un cost per sessió. Algunes mútues i algunes empreses en cobreixen una part: pregunta-ho.
 fea78a	Pots combinar-la amb el seguiment del teu metge de família.
 f27f7d	Moltes associacions ofereixen orientació i grups de suport gratuïts. En trobaràs a <a#0>Trobar ajuda</a>.
+aa4ee7	Dubtes freqüents
+9a1700	Psicòleg o psiquiatre: qui fa què?
+6fcfe1	Què fa un psicòleg, un psiquiatre i el metge de família, qui pot receptar medicaments i a qui anar segons el que et passa.
+8717ba	Quan cal anar al psicòleg?
+151ebf	Senyals que indiquen que et pot anar bé parlar amb un professional, què fer si dubtes i quan cal ajuda urgent.
+01d6d3	Teràpia en línia o presencial?
+74233f	Què diu la recerca sobre la teràpia en línia, els avantatges de cada opció, quan és millor anar en persona i com fer-la amb seguretat.
+cd1b27	Què és la teràpia cognitivoconductual (TCC)?
+f92d51	Com funciona la TCC, per a quins problemes la recomanen les guies clíniques, com és una sessió i quant dura.
 049523	Com saber si és un professional de confiança
 201f84	<strong>Està col·legiat/da.</strong> Demana-li el número de col·legiat i comprova'l al <a#0>Col·legi Oficial de Psicologia de Catalunya</a>.
 f7e962	<strong>Té la titulació sanitària.</strong> Per fer psicoteràpia en l'àmbit sanitari cal ser psicòleg/òloga general sanitari/ària o especialista en psicologia clínica.
@@ -1148,6 +1173,447 @@ be383f	Apunta què et passa, des de quan i què t'ha ajudat o no fins ara.
 fa778b	Si has fet els <a#0>qüestionaris</a> o has fet servir els registres de les eines, els pots imprimir des de <a#1>Les meves dades</a>.
 01b4ed	Porta la llista dels medicaments que prens, si en prens.
 968b36	A <a#0>Com parlar-ne</a> trobaràs frases per començar la conversa.
+c48e64	Psicòleg o psiquiatre: diferències i a qui anar | Psicòleg
+9bc022	<a#0>← Parlar amb un professional</a>
+b582dd	<span#0>Preguntes freqüents</span>
+ce91fd	🧑‍⚕️ Psicòleg o psiquiatre: qui fa què?
+13d114	Tots dos tracten la salut mental, però tenen una formació diferent i fan coses diferents. Sovint treballen junts.
+0cb9c8	<strong>Informació, no diagnòstic</strong>Aquesta guia és informativa. Només un professional pot valorar la teva situació.
+9324a0	<a#0>Qui fa què</a>
+086eb7	<a#0>Les diferències, d'un cop d'ull</a>
+04d21a	<a#0>A qui anar</a>
+fce937	<a#0>Psicoterapeuta, coach i altres noms</a>
+ba4124	<a#0>Treballar junts</a>
+3ea71c	<a#0>Més preguntes</a>
+675b6e	Qui fa què
+229ca2	Psicòleg/òloga sanitari/ària
+e65802	Ha estudiat Psicologia i té una titulació sanitària: el màster de psicòleg general sanitari o l'especialitat en psicologia clínica (PIR). Avalua el que et passa i fa psicoteràpia: t'ajuda a entendre-ho i a canviar maneres de pensar i de fer que mantenen el malestar.
+052b59	No recepta medicaments.
+28b96d	Psiquiatre/a
+8de1ee	És metge/essa especialista en psiquiatria (MIR). Diagnostica, valora si cal medicació, la recepta i en fa el seguiment. També pot fer psicoteràpia.
+9673de	Sovint atén els problemes més greus o els que necessiten medicació.
+4948b6	Metge/essa de família
+fc8c05	És la porta d'entrada a la sanitat pública. Pot atendre problemes lleus o moderats, receptar alguns medicaments i derivar-te al centre de salut mental (CSMA per a adults, CSMIJ per a infants i joves).
+34e0eb	El trobaràs al teu CAP.
+26b7a2	Les diferències, d'un cop d'ull
+14161a	Formació
+2b0b0f	Psicologia i màster sanitari o especialitat PIR
+b38d5f	Medicina i especialitat MIR
+cdc784	Què fa
+75553a	Avaluació i psicoteràpia
+e2dfa0	Diagnòstic, medicació i seguiment; també psicoteràpia
+56da0a	Recepta medicaments
+816c52	No
+873caa	Sí
+880eb7	On el trobes
+6f829c	Centres de salut mental i consulta privada
+9f5564	Centres de salut mental, hospitals i consulta privada
+5b4123	A qui anar
+2469bf	<strong>Si no saps per on començar,</strong> demana hora al teu CAP. El metge de família et valorarà i, si cal, et derivarà.
+fed02c	<strong>Un psicòleg</strong> és una bona opció si vols entendre què et passa i aprendre a gestionar-ho: ansietat, estat d'ànim baix, estrès, dol, problemes de relació o d'autoestima. Per a l'ansietat i la depressió lleu, les guies clíniques proposen començar per tractaments psicològics.
+008b9e	<strong>Un psiquiatre</strong> és important si els símptomes són greus o no milloren, si hi ha canvis molt intensos de l'estat d'ànim o sents coses que els altres no senten, o si cal valorar una medicació. Normalment s'hi arriba a través del metge de família.
+4155a9	<strong>Si tens pensaments de fer-te mal, no esperis cap visita</strong>Truca al <a#0>024</a> (gratuït, 24 h) o al <a#1>112</a>.
+4627e3	Psicoterapeuta, coach i altres noms
+69af14	Els professionals sanitaris que fan psicoteràpia són els psicòlegs generals sanitaris, els especialistes en psicologia clínica i els psiquiatres.
+1b6ce3	«Psicoterapeuta» o «terapeuta» no és, per si sol, un títol sanitari a Espanya. Si algú es presenta així, pregunta-li quina titulació i quin número de col·legiat té.
+79eaa6	Un coach no és un professional sanitari i no pot tractar problemes de salut mental.
+58420e	Un xatbot o una app d'intel·ligència artificial no és un psicòleg. Tampoc l'assistent d'aquest web.
+f008b0	A <a#0>Parlar amb un professional</a> t'expliquem com comprovar la col·legiació.
+c5c9a5	Treballar junts
+0ccc59	Sovint el millor tractament combina la psicoteràpia i la medicació, i el psicòleg, el psiquiatre i el metge de família es coordinen. Si prens medicació, no la deixis ni la canviïs sense parlar-ne amb qui te la recepta.
+f31aca	Més preguntes
+8c118f	<a#0>Quan cal anar al psicòleg?</a>
+d41f9c	<a#0>Teràpia en línia o presencial?</a>
+c45798	<a#0>Què és la teràpia cognitivoconductual (TCC)?</a>
+d39908	<a#0>Com triar un psicòleg i què passa a la primera visita</a>
+b8feb6	<strong>Fonts</strong>
+b50912	Aquesta guia és una síntesi divulgativa feta amb ajuda d'IA a partir d'aquestes fonts. No les substitueix: consulta-les per ampliar o contrastar la informació.
+a28898	<a#0>Llei 33/2011, General de Salut Pública: disposició addicional setena (psicòleg general sanitari)</a> <span#1>(en castellà)</span>
+d7e525	<a#0>Llei 44/2003, d'ordenació de les professions sanitàries</a> <span#1>(en castellà)</span>
+3d9de1	<a#0>Col·legi Oficial de Psicologia de Catalunya</a> <span#1>(en català)</span>
+c58f86	<a#0>Royal College of Psychiatrists: What to expect of your psychiatrist</a> <span#1>(en anglès)</span>
+6415b5	Quan cal anar al psicòleg? Senyals per demanar ajuda | Psicòleg
+383c04	🤔 Quan cal anar al psicòleg?
+3cb54e	No cal estar molt malament per demanar ajuda. Demanar-la aviat sol evitar que el problema es faci més gran.
+b689a1	<a#0>Senyals que et pot anar bé</a>
+f3a73e	<a#0>Quan és urgent</a>
+79b11c	<a#0>També sense un trastorn</a>
+37770e	<a#0>Mites que frenen</a>
+d2b817	<a#0>Si encara dubtes</a>
+87d58a	Senyals que et pot anar bé parlar amb un professional
+7fbe11	El malestar dura més de dues setmanes i no millora.
+c7fb44	Et costa fer coses del dia a dia: la feina, els estudis, cuidar-te o veure gent.
+e73f80	Dorms o menges molt més o molt menys que abans.
+828cc7	Et preocupes tant que no pots pensar en res més, o tens por sense saber per què.
+108e14	Ja no gaudeixes de coses que t'agradaven.
+5560ef	Fas servir l'alcohol, altres drogues, el joc o les pantalles per no pensar-hi.
+f1ad72	Has viscut una situació molt dura (una pèrdua, una separació, una agressió) i no et refàs.
+771b2b	Les persones properes et diuen que et veuen diferent.
+4f6b97	No cal que es compleixin tots. Si un d'aquests senyals et fa pensar «això em passa a mi», ja és un bon motiu per consultar.
+869180	Quan és urgent
+d0b05d	<strong>No esperis una visita</strong>Si penses en el suïcidi o en fer-te mal, si sents que perds el control o si algú corre perill, truca al <a#0>024</a> (gratuït, 24 h) o al <a#1>112</a>, o ves a urgències.
+401b94	Si tens un atac de pànic o una angoixa molt forta, segueix els passos de <a#0>Calma't ara</a>.
+027dce	També sense un trastorn
+00c8d1	No cal tenir un trastorn per anar al psicòleg. També hi pots anar per:
+7188cb	prendre una decisió difícil;
+d2964f	superar una ruptura o un dol;
+341b01	millorar l'autoestima o les relacions;
+a4a46d	aprendre a gestionar l'estrès;
+fe2d1e	acompanyar un familiar que està malament.
+30c5dc	Mites que frenen
+e321a5	<b>Mite:</b> Anar al psicòleg és per a gent que està molt malament.<br><b#0>Realitat:</b> Segons l'OMS, el 2023 gairebé 1 de cada 7 persones al món vivia amb un trastorn mental, sobretot ansietat i depressió. Hi va gent de tota mena, per problemes molt comuns.
+782fa6	<b>Mite:</b> Demanar ajuda és de persones febles.<br><b#0>Realitat:</b> Reconèixer que necessites ajuda i buscar-la demana valentia. És com anar al metge quan et fa mal alguna cosa.
+3a8d0b	<b>Mite:</b> Només et fan parlar i no serveix de res.<br><b#0>Realitat:</b> Les teràpies amb evidència tenen objectius, tècniques concretes i exercicis entre sessions. Les guies clíniques les recomanen com a primer tractament per a molts problemes, com l'ansietat i la depressió.
+c84cfe	<b>Mite:</b> Si hi vaig, hi hauré d'anar tota la vida.<br><b#0>Realitat:</b> Moltes teràpies són breus. La TCC, per exemple, sol durar entre 5 i 15 sessions, segons el problema.
+2df65f	Si encara dubtes
+b32cc9	Fes un dels <a#0>qüestionaris orientatius</a>. No donen un diagnòstic, però t'ajuden a posar-ho en paraules.
+7c2ba6	Llegeix la <a#0>fitxa</a> del que creus que et passa.
+7f9df7	Parla-ho amb el teu metge de família, o amb algú de confiança. A <a#0>Com parlar-ne</a> trobaràs frases per començar.
+2c4356	Prova <a#0>El meu pla</a>: cinc preguntes i una proposta de petits passos.
+7c6a36	<a#0>Psicòleg o psiquiatre: qui fa què?</a>
+86d5c8	<a#0>OMS: Mental disorders (fitxa informativa)</a> <span#1>(en anglès)</span>
+ab6d8e	<a#0>NHS: Talking therapies</a> <span#1>(en anglès)</span>
+bf7e7a	<a#0>NHS: Cognitive behavioural therapy (CBT)</a> <span#1>(en anglès)</span>
+3ee1c9	Teràpia psicològica en línia o presencial: quina triar | Psicòleg
+804816	💻 Teràpia en línia o presencial?
+7441df	Les dues poden funcionar. La millor és la que pots mantenir, amb un professional amb qui et sentis còmode/a.
+0fd73b	<a#0>Què diu la recerca</a>
+3a2a69	<a#0>Avantatges de cada opció</a>
+854100	<a#0>Quan és millor en persona</a>
+aa821f	<a#0>En línia, amb seguretat</a>
+093858	<a#0>Apps i intel·ligència artificial</a>
+de8229	Què diu la recerca
+211403	Una revisió de 20 estudis va trobar que la TCC per internet, amb el suport d'un terapeuta, té efectes semblants als de la TCC presencial en problemes com la depressió, el pànic o l'ansietat social (Carlbring i col., 2018).
+b7a7cf	Avui moltes teràpies es fan per videotrucada o per telèfon. Serveis públics com l'NHS britànic les ofereixen en persona, per telèfon, per videotrucada o amb cursos en línia guiats per un terapeuta.
+2720a9	Avantatges de cada opció
+d70d1a	En línia
+4afe65	No et desplaces i hi dediques menys temps.
+3c8150	Tens més horaris i més professionals on triar, també en la teva llengua.
+e62a56	Pot ser més fàcil començar si et fa vergonya o et costa sortir de casa.
+c596ec	Pots continuar encara que canviïs de ciutat.
+012c55	En persona
+6a1ce6	Hi ha menys distraccions i interrupcions.
+aff640	És més fàcil llegir els gestos i el to.
+5356f6	Tens un espai fora de casa només per a això.
+81ce69	Algunes intervencions es fan millor cara a cara.
+aeca07	Quan pot ser millor anar en persona
+63d5e9	Si estàs en una crisi o tens pensaments de fer-te mal.
+9a5251	Si els símptomes són greus, per exemple un trastorn alimentari greu o símptomes psicòtics.
+3a7623	Si a casa no tens un lloc on parlar sense que t'escoltin.
+81f51f	Si la teràpia és per a un infant petit.
+499e90	En tot cas, en parlareu amb el professional: és qui millor et pot orientar.
+f2f6b7	En línia, amb seguretat
+76577d	Comprova la col·legiació igual que en una consulta presencial: t'expliquem com fer-ho a <a#0>Parlar amb un professional</a>.
+215aec	Pregunta quina plataforma fa servir i com protegeix la confidencialitat. Millor una eina pensada per a consultes que no pas una xarxa social.
+1caa34	Busca un lloc tranquil on ningú no t'escolti, i fes servir auriculars.
+7ae1b4	Acordeu què fareu si es talla la connexió.
+8d00f1	Digues-li on ets: si hi hagués una emergència, el professional ha de poder demanar ajuda allà on siguis.
+046e77	<strong>En una emergència, sigui on sigui el professional</strong>Truca al <a#0>112</a> o al <a#1>024</a>.
+75e35e	Apps i intel·ligència artificial
+a9c216	Les apps d'autoajuda i les <a#0>eines d'aquest web</a> poden ajudar a practicar, però no són una teràpia. Un xatbot d'intel·ligència artificial no és un psicòleg: no et pot avaluar, no coneix la teva història i es pot equivocar. Desconfia de les apps que no diuen qui hi ha al darrere ni què fan amb les teves dades.
+8cca70	<a#0>Carlbring P. i col. (2018). Internet-based vs. face-to-face cognitive behavior therapy for psychiatric and somatic disorders: an updated systematic review and meta-analysis. Cognitive Behaviour Therapy, 47(1), 1-18</a> <span#1>(en anglès)</span>
+464970	Què és la teràpia cognitivoconductual (TCC) i com funciona | Psicòleg
+4849f4	🔄 Què és la teràpia cognitivoconductual (TCC)?
+e5decd	És una de les teràpies psicològiques amb més evidència. Treballa sobre el que et passa ara i et dona eines per fer-hi front.
+7f1d25	<a#0>Com funciona</a>
+fc76a0	<a#0>Per a què es recomana</a>
+874c9a	<a#0>Com és una sessió</a>
+d172bf	<a#0>Tècniques habituals</a>
+ff69b1	<a#0>Altres teràpies amb evidència</a>
+ba29e5	Com funciona
+40921d	La TCC parteix d'una idea senzilla: el que pensem, el que sentim (les emocions i les sensacions del cos) i el que fem estan connectats i s'influeixen entre ells. Quan estem malament, podem entrar en cercles que mantenen el malestar.
+a695c5	<strong>Un exemple de cercle</strong>
+14f737	<b>Pensament:</b> «Si parlo a la reunió, faré el ridícul.»
+1315f8	<b>Emoció i cos:</b> ansietat, el cor batega fort.
+fd1fb0	<b>Conducta:</b> no dius res i surts tan aviat com pots.
+045f4d	<b>Resultat:</b> l'ansietat baixa una estona, però la por a parlar es fa més gran, i el cercle torna a començar.
+7f8a8f	A la TCC aprens a detectar aquests cercles i a canviar-los pas a pas, amb el teu terapeuta.
+c72d9a	Per a què es recomana
+a268d8	Les guies clíniques del NICE (Regne Unit) recomanen la TCC, o tractaments basats en la TCC, per a molts problemes, entre els quals:
+2ba3f5	<a#0>depressió</a>;
+0ef206	<a#0>ansietat generalitzada</a> i <a#1>trastorn de pànic</a>;
+da41e1	<a#0>ansietat social</a>;
+70b3f0	<a#0>trastorn obsessivocompulsiu</a>, amb exposició i prevenció de resposta;
+98637e	<a#0>estrès posttraumàtic</a>, amb TCC centrada en el trauma;
+8dc334	<a#0>trastorns de la conducta alimentària</a>.
+0fbb3a	També pot ajudar en altres problemes, com l'<a#0>insomni</a>.
+06d211	Com és una sessió
+9c5f97	Sol haver-hi una sessió cada setmana o cada dues setmanes.
+04b21f	Normalment, en calen entre 5 i 15, segons el problema.
+61cc40	Al principi acordeu objectius concrets: què voldries que canviés.
+ff5cc3	A cada sessió reviseu com ha anat, treballeu un tema i acordeu què practicaràs.
+f257f3	Practicar entre sessions és important perquè la TCC funcioni.
+665b42	Es pot fer en persona, en línia, per telèfon, en grup o amb un programa d'autoajuda guiat per un terapeuta.
+f0e8da	Tècniques habituals
+0f15e9	<strong>Reestructuració cognitiva:</strong> mirar els pensaments i buscar-ne alternatives més ajustades. Ho pots practicar amb el <a#0>diari de pensaments</a>.
+65a512	<strong>Activació conductual:</strong> tornar a fer, a poc a poc, activitats que donen plaer o sensació d'assoliment. Prova l'<a#0>eina d'activació conductual</a>.
+fac520	<strong>Exposició gradual:</strong> apropar-se pas a pas al que fa por, sense fugir-ne. En tens un exemple a les <a#0>eines per a l'ansietat social</a>.
+b9c887	<strong>Experiments conductuals:</strong> posar a prova una predicció («si dic que no, s'enfadarà») i veure què passa de veritat.
+2ef591	<strong>Respiració i relaxació:</strong> per baixar l'activació del cos. Tens <a#0>respiració guiada</a> i <a#1>relaxació muscular</a>.
+dfc4ff	<strong>Resolució de problemes</strong> i <strong>hàbits de son</strong>, amb el <a#0>diari de son</a>.
+4e22ef	<strong>Les eines no substitueixen la teràpia</strong>T'ajuden a practicar, però un professional adapta el tractament al que et passa a tu.
+02c18f	Mites
+bdf245	<b>Mite:</b> La TCC és pensar en positiu.<br><b#0>Realitat:</b> Es tracta de pensar de manera més realista, no de convèncer-te que tot va bé.
+3498c8	<b>Mite:</b> La TCC no té en compte el passat.<br><b#0>Realitat:</b> Se centra en el present, però també mira com s'han format els patrons que et fan mal.
+93d09f	<b>Mite:</b> És una teràpia freda, de fitxes.<br><b#0>Realitat:</b> La relació amb el terapeuta també és important a la TCC. Els registres només són una eina.
+0d0bbf	Altres teràpies amb evidència
+ba0698	La TCC no és l'única teràpia que funciona. Segons el problema, les guies també recomanen altres opcions, com la teràpia interpersonal per a la depressió, l'EMDR per a l'estrès posttraumàtic, la teràpia dialèctica conductual en el trastorn límit de la personalitat o la teràpia familiar en els trastorns alimentaris de joves. El professional t'ha d'explicar per què et proposa un tractament.
+9aec56	<a#0>NIMH: Psychotherapies</a> <span#1>(en anglès)</span>
+af4150	Una ruptura de parella: com fer-hi front | Psicòleg
+a45f84	Què és normal sentir després d'una ruptura, què t'ajuda a passar-la i quan convé demanar ajuda.
+c67a46	<a#0>← Situacions de la vida</a>
+bc6295	<span#0>Situacions de la vida</span>
+c7fe58	💔 Quan s'acaba una relació
+b33178	Una ruptura pot fer molt de mal, encara que l'hagis decidit tu. És una pèrdua, i com qualsevol pèrdua demana temps.
+a5523c	<a#0>Què és normal sentir</a>
+f0492b	<a#0>Què t'ajuda</a>
+08fa00	<a#0>Quan demanar ajuda</a>
+af3b01	<a#0>On trobar suport</a>
+849c6a	<a#0>També et pot interessar</a>
+dbbed8	Què és normal sentir
+045b3e	Tristesa, ràbia, culpa o alleujament, de vegades tot alhora.
+38de83	Pensar-hi molt i repassar què va passar.
+9ea679	Dormir malament, menjar menys o més, i costar-te concentrar-te.
+ab0a7b	Sentir-te sol/a, encara que tinguis gent al voltant.
+efd900	Són reaccions habituals davant d'un moment difícil. Solen anar perdent força amb el temps i amb el suport de la gent propera.
+5dc6aa	Què t'ajuda
+0b4985	Parla-ho amb persones de confiança. No cal que tinguin solucions: n'hi ha prou que t'escoltin.
+a4faae	Mantén horaris de son, menjars i una mica de moviment cada dia.
+744c0e	Posa distància si et fa mal: no cal mirar-ne les xarxes ni respondre de seguida.
+204d3d	Evita l'alcohol i altres drogues per oblidar: alleugen una estona i després et fan sentir pitjor.
+3d1ce1	Recupera coses que t'agradaven, encara que al principi costin. L'<a#0>activació conductual</a> t'hi pot ajudar.
+fc9e59	Si et vénen pensaments que no et deixen, prova el <a#0>diari de pensaments</a>.
+314dca	Quan demanar ajuda
+2c9478	Passen les setmanes i no millores, o cada cop estàs pitjor.
+671e50	No pots fer la feina, estudiar o cuidar-te.
+3f9892	Beus o consumeixes més que abans per no pensar-hi.
+b7e95c	Penses que la vida no té sentit o en fer-te mal.
+afbaca	Si et passa alguna d'aquestes coses, parla-ho amb un professional. A <a#0>Quan cal anar al psicòleg?</a> en tens més senyals.
+b0e149	<strong>Si la relació era violenta o tens por</strong>Truca al <a#0>016</a> (gratuït, 24 h; no surt a la factura, però pot quedar al registre del telèfon). Si hi ha perill ara, truca al <a#1>112</a>.
+83fa62	On trobar suport
+5b5c3c	Si et costa sortir-ne, parla-ho amb el teu metge de família o amb un psicòleg. A <a#0>Centres a prop teu</a> trobaràs el teu CAP.
+41deda	També et pot interessar
+bf50ee	<a#0>Dol</a>
+1ead0f	<a#0>Depressió</a>
+53b2ed	Altres situacions:
+ef59e8	<a#0>Quan perds la feina</a>
+de4de7	<a#0>Estrès pels exàmens</a>
+6f0bb1	<a#0>Després de tenir un fill</a>
+b28d39	<a#0>Quan et sents sol/a</a>
+15db71	<a#0>Quan cuides una persona</a>
+fda1c6	<a#0>NHS: Maintaining healthy relationships and mental wellbeing</a> <span#1>(en anglès)</span>
+2d8bd8	<a#0>Ministeri d'Igualtat: 016, atenció a les víctimes de violència contra les dones</a> <span#1>(en castellà)</span>
+24690c	<a#0>OMS: Doing What Matters in Times of Stress (guia il·lustrada)</a> <span#1>(en anglès)</span>
+5fb4be	Perdre la feina: com cuidar la salut mental | Psicòleg
+6142ae	Com afecta perdre la feina, què et pot ajudar els primers dies i setmanes, on trobar suport i quan demanar ajuda.
+450b1f	💼 Quan perds la feina
+21b20f	La feina no és només un sou: també dona horaris, companys i la sensació de ser útil. És normal que perdre-la et sacsegi.
+a902d6	Preocupació pels diners i pel futur.
+34de17	Vergonya, ràbia o sensació d'injustícia.
+ca3230	Perdre la rutina i no saber què fer amb el temps.
+62aebb	Dubtar de tu mateix/a.
+8e8729	Mantén una rutina: llevar-te a una hora, sortir de casa i tenir algun objectiu cada dia.
+9ef33a	Fes una llista dels passos pràctics (inscripció com a demandant d'ocupació, prestacions, despeses) i fes-los d'un en un.
+95cb1e	Explica-ho a la gent propera. Amagar-ho sol fer-ho més pesat.
+ae3e86	Separa la teva vàlua de la feina: perdre-la no diu qui ets.
+d88e0c	Cuida el son i el moviment. Si l'angoixa és forta, prova la <a#0>respiració guiada</a>.
+44f050	Planifica petites activitats que et donin plaer o sensació d'assoliment, amb l'<a#0>activació conductual</a>.
+5f0119	La preocupació no et deixa dormir ni pensar en res més durant setmanes.
+b85dbc	Has deixat de fer coses i no surts de casa.
+1f17bc	Beus o consumeixes més que abans.
+622dac	Penses que ets una càrrega o en fer-te mal.
+2c76fe	<a#0>Servei d'Ocupació de Catalunya (SOC)</a>: inscripció, orientació i formació.
+d6c9c3	Si tens deutes o problemes per pagar l'habitatge, demana orientació als serveis socials del teu ajuntament.
+4cbbf4	Si et costa sortir-ne, parla-ho amb el teu metge de família. A <a#0>Centres a prop teu</a> trobaràs el teu CAP.
+1d147f	<a#0>Ansietat generalitzada</a>
+12bfec	<a#0>Burnout</a>
+cf1e18	<a#0>Quan s'acaba una relació</a>
+b75e3e	<a#0>NHS: Money worries and mental health</a> <span#1>(en anglès)</span>
+67e0a2	<a#0>Servei d'Ocupació de Catalunya</a> <span#1>(en català)</span>
+d0a629	Estrès pels exàmens: consells per estudiar i calmar-te | Psicòleg
+a09e44	Com organitzar l'estudi, què fer amb els nervis abans i durant l'examen, i quan l'estrès ja és massa.
+577fb6	📝 Estrès pels exàmens
+90db9f	Una mica de nervis t'ajuda a concentrar-te. Quan són massa, et bloquegen. Hi ha maneres d'abaixar-los.
+254a47	Nervis, mal de panxa o dormir malament els dies abans.
+7b688b	Por de quedar-te en blanc.
+12b8e1	Pensar que tothom ho porta millor que tu.
+b547cf	Fes un calendari d'estudi realista i divideix la feina en trossos petits.
+80ea29	Fes pauses curtes i regulars: estudiar hores seguides cansa i fa perdre concentració.
+5b223a	Practica amb exàmens d'altres anys, amb el temps que tindràs.
+22dd95	Dorm prou, sobretot la nit d'abans. Estudiar tota la nit sol empitjorar el resultat.
+905aab	Abans d'entrar, fes uns minuts de <a#0>respiració guiada</a>. Si et bloqueges, respira a poc a poc i comença per la pregunta que et sembli més fàcil.
+f41d6f	Si et dius «suspendré segur», mira el pensament amb el <a#0>diari de pensaments</a>: què ho demostra i què no?
+ceb661	Els nervis no et deixen dormir, menjar o estudiar durant dies.
+3e872b	Tens atacs de pànic.
+8d3882	Et sents sense esperança o penses en fer-te mal.
+f3787d	Parla-ho amb la teva família, un professor o el servei d'orientació del teu centre.
+c2e6cb	Si tens menys de 18 anys: <a#0>ANAR, 900 20 20 10</a> (gratuït, 24 h). Més recursos a <a#1>Per a joves</a>.
+d36821	Pares i mares: a <a#0>Per a familiars</a> trobaràs com acompanyar.
+dd9c68	<a#0>Trastorn de pànic</a>
+955c43	<a#0>Per a joves</a>
+95a1ea	<a#0>NHS: Tips on preparing for exams</a> <span#1>(en anglès)</span>
+a65a13	<a#0>NHS: Help your child beat exam stress</a> <span#1>(en anglès)</span>
+b77a5d	Salut mental després de tenir un fill: tristesa postpart i depressió | Psicòleg
+2fcb79	Diferència entre la tristesa dels primers dies i la depressió postpart, què ajuda i on demanar ajuda. També per a pares i parelles.
+8cc3d9	🍼 Després de tenir un fill
+6d8737	Tenir un fill canvia la vida, el son i les relacions. Moltes persones se senten desbordades, i també pot passar als pares i a les parelles.
+e714be	Plorar, estar irritable o ansiós/osa els primers dies després del part: sol passar en unes dues setmanes.
+4a2733	Cansament i dubtes sobre si ho estàs fent bé.
+c9e80d	Necessitar ajuda i que et costi demanar-la.
+679f09	Accepta ajuda amb les tasques de casa, els àpats o perquè puguis dormir una estona.
+c24d97	Explica com et sents a la teva parella o a algú de confiança.
+792d7a	Menja i dorm tant com puguis, i surt a fer un tomb cada dia.
+2cc0e4	No et comparis amb el que veus a les xarxes.
+796346	Parla-ho amb la llevadora, el pediatre o el metge de família: estan acostumats a aquestes preguntes.
+51b4da	La tristesa, l'ansietat o la irritabilitat duren més de dues setmanes o van a pitjor.
+0ca879	No gaudeixes de res, et sents sense esperança o culpable tot el temps.
+559004	Et costa cuidar-te o cuidar el nadó.
+2ee581	Tens pensaments que et fan por.
+dd1612	<strong>És urgent si</strong>penses en fer-te mal o en fer mal al nadó, o si veus canvis molt sobtats com confusió, idees estranyes o veure o sentir coses que no hi són. Truca al <a#0>112</a> o al <a#1>024</a> ara.
+960551	La teva llevadora o el teu CAP. Si cal, et poden derivar a una unitat de salut mental perinatal.
+82085e	A <a#0>Centres a prop teu</a> trobaràs el teu CAP.
+cfab6a	<a#0>Per a familiars</a>
+21382b	<a#0>NHS: Postnatal depression</a> <span#1>(en anglès)</span>
+a329eb	<a#0>NHS: Postpartum psychosis</a> <span#1>(en anglès)</span>
+74d214	<a#0>NICE: Antenatal and postnatal mental health (CG192)</a> <span#1>(en anglès)</span>
+ae41ad	<a#0>Hospital Clínic de Barcelona: Unitat de Salut Mental Perinatal</a> <span#1>(en català)</span>
+212b6d	Sentir-se sol: què fer amb la solitud | Psicòleg
+f5ce76	La solitud no desitjada pot afectar la salut. Idees per connectar amb altres persones, a poc a poc, i on trobar companyia i suport.
+d33335	🫂 Quan et sents sol/a
+20bdd0	Et pots sentir sol/a envoltat de gent, o estar sol/a i sentir-te bé. El que fa mal és la solitud que no has triat.
+441d8c	Sentir que ningú no t'entén o que no tens amb qui parlar.
+7eb053	Costar-te més fer el pas de quedar amb algú.
+0f16cc	Passar més hores a les pantalles i sentir-te pitjor.
+0ae5e9	Fes un pas petit: envia un missatge a algú que fa temps que no veus.
+d35919	Busca un grup o una activitat que t'agradi. Si et fa vergonya, pots anar-hi el primer dia només a mirar.
+f3f3c1	Ves a llocs on hi ha gent, com una biblioteca, un parc o un mercat, encara que no hi parlis.
+fe0966	El voluntariat t'ajuda a connectar i et fa sentir útil.
+8f2767	No ho vulguis fer tot alhora: posa't objectius petits.
+307022	Prova <a#0>El meu pla</a> per triar un primer pas.
+4bca7b	La solitud ve amb tristesa, desànim o ansietat que no marxen.
+2e4994	Has deixat de sortir de casa.
+3b4224	Penses que a ningú no li importaria si no hi fossis.
+ff962c	Per parlar ara amb algú: Telèfon de l'Esperança, <a#0>717 003 717</a> (24 h), o Creu Roja Te Escucha, <a#1>900 107 917</a>. Tots dos són gratuïts. En trobaràs més a <a#2>Trobar ajuda</a>.
+f87ff3	El teu ajuntament i el teu CAP sovint coneixen activitats i grups de la zona.
+3622d2	<a#0>Ansietat social</a>
+f357d1	<a#0>NHS: Get help with loneliness</a> <span#1>(en anglès)</span>
+a1f492	<a#0>NHS Every Mind Matters: Loneliness</a> <span#1>(en anglès)</span>
+ae1a7b	<a#0>OMS: Commission on Social Connection</a> <span#1>(en anglès)</span>
+b57951	Cuidar una persona malalta o dependent: cuida't tu també | Psicòleg
+3d7a7a	Cuidar algú cansa i pot desgastar. Senyals que estàs al límit, què t'ajuda i on trobar suport com a persona cuidadora.
+d41d73	🧡 Quan cuides una persona
+04e801	Cuidar una persona que estimes és valuós, però també pot esgotar. Per poder cuidar, també t'has de cuidar tu.
+f8be00	Cansament, també quan descanses.
+a10410	Culpa per voler temps per a tu.
+176e5b	Tristesa, ràbia o frustració, de vegades amb la persona que cuides.
+735da0	Deixar de veure amics i de fer coses que t'agradaven.
+8327ca	Demana i accepta ajuda: de la família, dels amics i dels serveis socials.
+d13bd6	Reserva una estona per a tu cada setmana, encara que sigui curta.
+0de78f	Parla amb altres persones cuidadores: hi ha grups de suport.
+de7c4d	Cuida el teu son, els àpats i el teu propi seguiment mèdic.
+f9d003	Si estàs molt tens/a, prova la <a#0>relaxació muscular</a> o la <a#1>respiració guiada</a>.
+1f2eaa	Estàs esgotat/ada i no et recuperes.
+eff8b2	Et sents trist/a o sense esperança gairebé cada dia.
+67fd06	Perds la paciència amb la persona que cuides i després et sents molt malament.
+7cebc0	Beus, consumeixes o prens pastilles per aguantar.
+71d05a	Els serveis socials del teu ajuntament: et poden informar d'ajudes, respir i grups per a persones cuidadores.
+c9c70e	Explica-ho al teu metge de família. A <a#0>Centres a prop teu</a> trobaràs el teu CAP.
+58bf6f	Si la persona que cuides té un problema de salut mental, mira <a#0>Per a familiars</a>.
+eb0fa4	<a#0>Ajuntament de Barcelona: Ets cuidador o cuidadora? Recursos i serveis municipals</a> <span#1>(en català)</span>
+7ed37f	<a#0>NHS Every Mind Matters: Supporting others</a> <span#1>(en anglès)</span>
+897248	<a#0>Royal College of Psychiatrists: Caring for someone with a mental illness</a> <span#1>(en anglès)</span>
+45ce98	Situacions de la vida: ruptura, feina, exàmens, maternitat, solitud i cures | Psicòleg
+283b54	Què és normal sentir, què ajuda i quan demanar ajuda en moments difícils: una ruptura, perdre la feina, els exàmens, tenir un fill, la solitud o cuidar algú.
+4871bc	Quan la vida et posa a prova
+d312a6	Moments difícils que pot viure qualsevol persona. Per a cada un: què és normal sentir, què t'ajuda i quan demanar ajuda.
+4d37e5	Quan s'acaba una relació
+973a71	Quan perds la feina
+930b72	Estrès pels exàmens
+dcddc0	Després de tenir un fill
+c2f94e	Quan et sents sol/a
+f10445	Quan cuides una persona
+b09dfe	Has perdut algú?
+fbc177	El dol té el seu propi temps. <a#0>Llegeix la fitxa sobre el dol</a>.
+7905a9	Has viscut una situació molt dura?
+ec4dfa	Una agressió, un accident o una catàstrofe poden deixar empremta. <a#0>Llegeix la fitxa sobre l'estrès posttraumàtic</a>.
+e3ea17	<strong>Si ara estàs en perill</strong>Truca al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h).
+29ebba	Centres a prop teu: CAP, urgències i salut mental a Catalunya | Psicòleg
+7710ca	Troba el teu CAP, els centres d'atenció continuada i els centres de salut mental (CSMA i CSMIJ) a prop teu, amb telèfons i adreces.
+83526e	<span#0>Sanitat pública a Catalunya</span>
+5ca2ad	Centres a prop teu
+e093cd	Troba el teu CAP, on atenen urgències que no són greus i els centres de salut mental de la zona.
+e8efcd	<strong>Si és una emergència, no busquis un centre</strong>Truca al <a#0>112</a>. Si penses en fer-te mal, truca al <a#1>024</a> (gratuït, 24 h).
+a9393e	Com funciona la sanitat pública
+1ce897	<strong>El CAP és la porta d'entrada.</strong> Demana hora amb el teu metge de família, per telèfon, a La Meva Salut o al mateix CAP.
+e1b0da	<strong>Si cal, et deriva al centre de salut mental:</strong> el CSMA (adults) o el CSMIJ (infants i joves) que et correspon per on vius.
+be208d	<strong>Per a un problema urgent però no greu</strong> fora de l'horari del CAP, hi ha centres d'atenció continuada. Si dubtes, truca abans al <a#0>061</a> (Salut Respon, 24 h).
+2289f4	Cerca per municipi
+b01806	El teu municipi
+9948a6	Ex.: Girona, Reus, Vic...
+d4ab46	Cercar
+646e79	📍 Fes servir la meva ubicació
+cabb13	La ubicació només es fa servir en aquest dispositiu per calcular distàncies: no s'envia enlloc.
+26ba3b	<strong>Sobre aquestes dades</strong>Venen del conjunt «Equipaments de Catalunya» de les <a#0>dades obertes de la Generalitat</a>. La llista de centres de salut mental no hi és completa i els telèfons poden haver canviat. Per a la informació oficial, fes servir el <a#1>cercador de centres del CatSalut</a>. Dades descarregades el
+09ba43	<a#0>Telèfons d'ajuda i associacions →</a>
+6f4338	El meu pla de seguretat per a moments de crisi | Psicòleg
+959581	Prepara, en un moment de calma, què fer si arriba una crisi: senyals d'alerta, coses que t'ajuden, persones i telèfons. Es guarda només al teu dispositiu.
+a9f8f5	<span#0>Per a moments de crisi</span>
+24a0ad	El meu pla de seguretat
+4d2ad4	Escriu ara, amb calma, què et pot ajudar si arriba un moment molt difícil. Quan costa pensar, tenir-ho escrit ajuda.
+e76129	<strong>Si estàs en perill ara, no omplis el pla</strong>Truca al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h).
+465133	<strong>Com funciona</strong>Fes-lo en un moment de calma i, si pots, amb un professional o una persona de confiança. Es desa automàticament i només en aquest dispositiu: no s'envia enlloc.
+6d7683	Imprimir
+2b5f23	Editar
+3c6c9a	Escriu el teu pla
+d19530	Una idea per línia. No cal omplir-ho tot: comença pel que tinguis clar.
+ba3286	Els meus senyals d'alerta
+14d207	Pensaments, emocions, situacions o coses que faig que em diuen que pot venir una crisi.
+714efb	Ex.: no dormo, deixo de contestar missatges, em sento atrapat/da...
+5600f8	Coses que puc fer jo sol/a per calmar-me
+3f3de3	Activitats que m'ajuden a passar el moment sense haver de parlar amb ningú.
+f8bdbd	Ex.: respirar a poc a poc, sortir a caminar, dutxar-me, escoltar música...
+4e57e1	Idees: la respiració i el grounding de <a#0>Calma't ara</a>.
+17bc24	Persones i llocs que em distreuen
+fe7762	No cal parlar-los de com estàs: només estar acompanyat/da.
+c3f82d	Ex.: trucar a un amic, anar a la biblioteca, fer un cafè amb la veïna...
+3eabff	Persones a qui puc demanar ajuda
+8e2a91	Persones de confiança a qui puc dir que no estic bé.
+87bf1f	Persona 1: nom
+7ff203	Nom
+acb022	Persona 1: telèfon
+dba4f0	Telèfon
+cf9442	Persona 2: nom
+63e184	Persona 2: telèfon
+2aa183	Persona 3: nom
+eb6133	Persona 3: telèfon
+ed9f76	Professionals i serveis
+965e3f	Sempre hi són:
+5189f8	<a#0>112</a> Emergències
+e6fd94	<a#0>024</a> Línia de prevenció del suïcidi (gratuïta, 24 h)
+9c989e	<a#0>061</a> Salut Respon (orientació sanitària, 24 h)
+d48dbc	I els meus professionals (psicòleg, metge de família, centre de salut mental):
+5cb0d3	Professional 1: nom
+b3ecba	Professional 1: telèfon
+9b9785	Professional 2: nom
+9e0238	Professional 2: telèfon
+f0123f	Fer més segur el meu entorn
+7fbe7b	Què puc fer perquè sigui més difícil tenir a l'abast el que podria fer servir per fer-me mal.
+7aca96	Ex.: demanar a algú que em guardi els medicaments, no quedar-me sol/a a casa quan estic malament...
+d10421	El que és important per a mi
+75eb28	Les raons per seguir endavant: persones, projectes, coses que estimo.
+7b5d27	Ex.: la meva filla, el meu gos, el viatge que vull fer...
+94c6cb	Fet: veure el meu pla
+dbd9b4	Esborrar el pla
+67195e	Com fer-lo servir
+fdf6d7	Quan notis els senyals d'alerta, segueix els passos per ordre. Si un pas no n'hi ha prou, passa al següent.
+30ffab	Si en algun moment estàs en perill, truca al <a#0>112</a>.
+0cefd1	Guarda'n una còpia on la trobis fàcilment: imprimeix-la, fes-hi una foto o dona-la a una persona de confiança.
+89eb4e	Revisa'l de tant en tant, i sobretot després d'un moment difícil.
+12fd1f	Si vas a un professional, porta-l'hi i reviseu-lo junts. A <a#0>Parlar amb un professional</a> t'expliquem com trobar-ne un.
+63a340	El pla també surt a <a#0>Les meves dades</a>, on en pots fer una còpia de seguretat o esborrar-lo.
+7fc721	Aquesta pàgina segueix els passos de la intervenció de pla de seguretat de Stanley i Brown, que les guies clíniques recomanen fer amb la persona. Els textos són nostres.
+75f7f2	<a#0>Stanley B., Brown G. K. (2012). Safety Planning Intervention: A Brief Intervention to Mitigate Suicide Risk. Cognitive and Behavioral Practice, 19(2), 256-264</a> <span#1>(en anglès)</span>
+b3c044	<a#0>Ministeri de Sanitat: Línia 024 d'atenció a la conducta suïcida</a> <span#1>(en castellà)</span>
 94f210	Declaració d'accessibilitat | Psicòleg
 bad27e	Com fem que aquest web sigui accessible, quines limitacions té i com informar d'un problema.
 eeae0c	<span#0>Per a tothom</span>
@@ -1252,7 +1718,6 @@ dd700f	<strong>Val la pena parlar-ne amb algú</strong>Les teves respostes indiq
 d1a815	Tria els que et semblin possibles aquesta setmana. Si un pas no et va bé, canvia'l per un altre.
 f5665a	<a#0>Posar un recordatori a l'agenda</a>
 94b8a0	Tornar a respondre
-dbd9b4	Esborrar el pla
 b554e3	Si tens menys de 18 anys, mira també la pàgina <a#0>per a joves</a>. Si les dificultats duren més de dues setmanes o afecten el teu dia a dia, <a#1>busca ajuda professional</a>.
 c95c4a	Cerca i índex alfabètic | Psicòleg
 257698	Cerca per paraules a tot el web i índex alfabètic de fitxes, eines i guies.

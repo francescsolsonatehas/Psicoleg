@@ -296,7 +296,7 @@ def help_html():
     h.append("</section>")
     h.append('<section class="fitxa" id="h-calma"><h3>Pàgina «Calma\'t ara» (moment d\'angoixa o atac de pànic)</h3>'
              '<p class="meta">Pàgina: <code>calma.html</code> (també en castellà i anglès). S\'hi enllaça des de la portada, del peu de totes les pàgines, de «Trobar ajuda» i de les fitxes de trastorn de pànic i d\'ansietat generalitzada.</p>'
-             '<p><b>Funcionament:</b> respiració guiada amb un cercle (inspirar 4 segons, expirar 6 segons, fins que la persona l\'atura) i els mateixos passos del grounding 5-4-3-2-1 que a la pàgina d\'eines.</p>')
+             '<p><b>Funcionament:</b> respiració guiada amb un cercle (inspirar 4 segons, expirar 6 segons, fins que la persona l\'atura), amb guia per veu i vibració opcionals, i els mateixos passos del grounding 5-4-3-2-1 que a la pàgina d\'eines.</p>')
     h.append(blocks_html([b for b in page_blocks("calma.html") if b[0] != "h1"], h_shift=2))
     h.append(rev_box("&nbsp; ☐ Els passos són segurs per a algú en plena crisi &nbsp; ☐ Els criteris per trucar al 112 són adequats"))
     h.append("</section>")
@@ -306,6 +306,39 @@ def help_html():
     h.append(blocks_html([b for b in page_blocks("professional.html") if b[0] != "h1"], h_shift=2))
     h.append(rev_box("&nbsp; ☐ Els requisits professionals (col·legiació, titulació sanitària) són correctes &nbsp; ☐ Els senyals d'alerta són adequats"))
     h.append("</section>")
+    h.append('<section class="fitxa" id="h-seguretat"><h3>Pàgina «El meu pla de seguretat» (prevenció del suïcidi)</h3>'
+             '<p class="meta">Pàgina: <code>pla-seguretat.html</code> (també en castellà i anglès). S\'hi enllaça des de «Trobar ajuda», «Calma\'t ara» i la fitxa d\'autolesions i suïcidi. Té el botó de sortida ràpida i no es desa a la memòria cau del navegador.</p>'
+             '<p><b>Funcionament:</b> la persona escriu els set passos (basats en la intervenció de Stanley i Brown, 2012); es desa només al dispositiu i es pot imprimir, descarregar i incloure a la còpia de seguretat. Els exemples dels camps diuen, per exemple: «no dormo, deixo de contestar missatges, em sento atrapat/da»; «demanar a algú que em guardi els medicaments, no quedar-me sol/a a casa quan estic malament».</p>')
+    h.append(blocks_html([b for b in page_blocks("pla-seguretat.html") if b[0] != "h1"], h_shift=2))
+    h.append(rev_box("&nbsp; ☐ És segur oferir-lo perquè la persona el faci sola &nbsp; ☐ El pas 6 (entorn més segur) està ben formulat &nbsp; ☐ Falta algun pas o avís"))
+    h.append("</section>")
+    from guies import GUIDES
+    for g in GUIDES:
+        h.append(f'<section class="fitxa" id="h-{g["slug"]}"><h3>Guia «{e(g["h1"])}»</h3>'
+                 f'<p class="meta">Pàgina: <code>{g["slug"]}.html</code> (també en castellà i anglès). S\'hi arriba des de «Parlar amb un professional». Fonts: '
+                 + "; ".join(e(t) for t, u, l in g["sources"]) + '.</p>')
+        h.append(blocks_html([b for b in page_blocks(g["slug"] + ".html") if b[0] != "h1"], h_shift=2))
+        h.append(rev_box("&nbsp; ☐ Correcte &nbsp; ☐ Cal corregir (vegeu notes)"))
+        h.append("</section>")
+    h.append('<section class="fitxa" id="h-centres"><h3>Pàgina «Centres a prop teu» (cercador de CAP i centres de salut mental)</h3>'
+             '<p class="meta">Pàgina: <code>trobar-centres.html</code> (també en castellà i anglès). S\'hi enllaça des de «Trobar ajuda», «Parlar amb un professional» i les situacions de la vida.</p>'
+             '<p>Explica el circuit públic (CAP → derivació al CSMA o CSMIJ; atenció continuada i 061 per al que és urgent però no greu) i cerca, per municipi o per ubicació (calculada només al dispositiu), els CAP, els centres d\'atenció continuada i els centres de salut mental més propers. Les dades són les obertes de la Generalitat; la llista de centres de salut mental hi és incompleta i la pàgina ho avisa i enllaça el cercador oficial del CatSalut.</p>')
+    h.append(blocks_html([b for b in page_blocks("trobar-centres.html") if b[0] != "h1"], h_shift=2))
+    h.append(rev_box("&nbsp; ☐ El circuit d\'accés és correcte &nbsp; ☐ Els avisos sobre urgències són adequats"))
+    h.append("</section>")
+    return "\n".join(h)
+
+
+def situations_html():
+    from situacions import SITUATIONS
+    h = []
+    for x in SITUATIONS:
+        h.append(f'<section class="fitxa" id="v-{x["slug"]}"><h3>Situació «{e(x["h1"])}»</h3>'
+                 f'<p class="meta">Pàgina: <code>{x["slug"]}.html</code> (també en castellà i anglès). S\'hi arriba des de la portada i de «Situacions de la vida». Fonts: '
+                 + "; ".join(e(t) for t, u, l in x["sources"]) + '.</p>')
+        h.append(blocks_html([b for b in page_blocks(x["slug"] + ".html") if b[0] != "h1"], h_shift=2))
+        h.append(rev_box("&nbsp; ☐ «Què és normal» no minimitza &nbsp; ☐ Els senyals per demanar ajuda són adequats &nbsp; ☐ Cal corregir (vegeu notes)"))
+        h.append("</section>")
     return "\n".join(h)
 
 
@@ -371,7 +404,7 @@ def build():
     commit = sh("git", "rev-parse", "--short", "HEAD") or "?"
     fx = "\n".join(fitxa_html(c) for c in CONDITIONS)
     sections = {
-        "fitxes": fx, "cribratges": screening_html(), "assistent": assistant_html(), "ajuda": help_html(), "guies": pages_html(), "eines": tools_html(),
+        "fitxes": fx, "cribratges": screening_html(), "assistent": assistant_html(), "ajuda": help_html(), "guies": pages_html(), "eines": tools_html(), "situacions": situations_html(),
     }
     total = sum(words(v) for v in sections.values())
     p1 = [c for c in CONDITIONS if c["slug"] in P1]
@@ -404,8 +437,8 @@ def build():
 
 <h2 id="s-prioritats">2. Prioritats</h2>
 <p>Podeu començar pel que té més risc o més mencions de medicació.</p>
-<table><tr><th>Prioritat 1</th><td>{' · '.join(link(c) for c in p1)} · <a href="#q-phq">PHQ-9</a> · <a href="#q-gad">GAD-7</a> · <a href="#q-cbi">CBI</a> · <a href="#a-assistent">Assistent d'IA</a> · <a href="#h-ajuda">Trobar ajuda</a> · <a href="#h-calma">Calma't ara</a> · <a href="#h-professional">Parlar amb un professional</a></td></tr>
-<tr><th>Prioritat 2</th><td>{' · '.join(link(c) for c in p2)} · <a href="#s-guies">Guies</a> · <a href="#s-eines">Eines i pla</a></td></tr></table>
+<table><tr><th>Prioritat 1</th><td>{' · '.join(link(c) for c in p1)} · <a href="#q-phq">PHQ-9</a> · <a href="#q-gad">GAD-7</a> · <a href="#q-cbi">CBI</a> · <a href="#a-assistent">Assistent d'IA</a> · <a href="#h-ajuda">Trobar ajuda</a> · <a href="#h-calma">Calma't ara</a> · <a href="#h-professional">Parlar amb un professional</a> · <a href="#h-seguretat">Pla de seguretat</a></td></tr>
+<tr><th>Prioritat 2</th><td>{' · '.join(link(c) for c in p2)} · <a href="#s-guies">Guies</a> · <a href="#s-eines">Eines i pla</a> · <a href="#s-situacions">Situacions de la vida</a> · <a href="#h-centres">Centres a prop teu</a></td></tr></table>
 
 <h2 id="s-criteris">3. Criteris de revisió</h2>
 <ul><li><b>Correcció:</b> les definicions, els símptomes i els tractaments coincideixen amb la pràctica clínica i amb les fonts citades?</li>
@@ -434,7 +467,11 @@ def build():
 <h2 id="s-eines">9. Eines d'autoajuda i pla personal</h2>
 {sections['eines']}
 
-<h2 id="s-preguntes">10. Preguntes concretes per al revisor</h2>
+<h2 id="s-situacions">10. Situacions de la vida</h2>
+<p>Sis pàgines per a moments difícils que no són un trastorn: què és normal sentir, què ajuda, quan demanar ajuda i on trobar suport. A la portada hi ha una fila d'accessos («Si estàs passant per...»).</p>
+{sections['situacions']}
+
+<h2 id="s-preguntes">11. Preguntes concretes per al revisor</h2>
 <ol>
 <li>Està bé el criteri de les durades i els llindars que surten a les fitxes (veure els requadres «Xifres i terminis»)? Quins canviaríeu?</li>
 <li>Els avisos de crisi, la barra fixa del 112 / 024 i el botó de sortida ràpida són suficients i oportuns?</li>
@@ -443,7 +480,11 @@ def build():
 <li>La versió catalana del CBI (no validada) és assumible amb l'avís que porta, o la retiraríeu fins que es valides?</li>
 <li>Recomaneu mantenir l'assistent d'IA?</li>
 <li>Les crides «Vols parlar-ho amb un professional?» al final de cada fitxa i als resultats dels qüestionaris són adequades i prou prudents? Si un dia el web ofereix visites d'un professional, quines condicions hauria de complir (per exemple, mantenir sempre visible l'opció de la sanitat pública)?</li>
+<li>El pla de seguretat: és prudent que una persona el pugui fer sola des del web, amb la recomanació de fer-lo amb un professional? Els exemples i el pas «Fer més segur el meu entorn» són adequats?</li>
+<li>Les quatre guies (psicòleg o psiquiatre, quan anar al psicòleg, teràpia en línia, què és la TCC): les afirmacions sobre titulacions sanitàries, durada de la TCC i evidència de la teràpia en línia són correctes?</li>
 <li>La pàgina «Calma't ara» (respiració 4-6 i grounding) és adequada per a un atac de pànic? Els criteris per trucar al 112 (primera vegada, dolor al pit o al braç, si no millora) són correctes?</li>
+<li>Les situacions de la vida (ruptura, perdre la feina, exàmens, tenir un fill, solitud, cuidar algú): «què és normal sentir» pot fer que algú que necessita ajuda no la demani? Els senyals de «quan demanar ajuda» i els avisos urgents (psicosi postpart, violència de parella) són correctes?</li>
+<li>Les eines de relaxació i grounding es poden fer ara amb guia per veu (la veu del sistema llegeix cada pas). Hi veieu algun risc?</li>
 <li>Voldríeu fer una revisió periòdica (per exemple, anual) i en quines condicions?</li>
 </ol>
 <p class="muted">Dossier generat automàticament a partir del repositori amb <code>scripts/dossier-revisio.py</code>. Cap dada personal.</p>

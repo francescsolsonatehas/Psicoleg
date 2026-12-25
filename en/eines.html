@@ -17,13 +17,13 @@
 <meta property="og:url" content="https://francescsolsonatehas.github.io/Psicoleg/en/eines.html">
 <meta property="og:site_name" content="Psicòleg">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://francescsolsonatehas.github.io/Psicoleg/img/og-image.png">
+<meta property="og:image" content="https://francescsolsonatehas.github.io/Psicoleg/img/og/en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/poppins-700-latin.woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=af5639af">
+<link rel="stylesheet" href="../css/style.css?v=b8a1daae">
 <script>try{var t=localStorage.getItem('psi-theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);var f=localStorage.getItem('psi-fs');if(f)document.documentElement.style.setProperty('--fs',f)}catch(e){}</script>
 
 <link rel="alternate" hreflang="ca" href="https://francescsolsonatehas.github.io/Psicoleg/eines.html">
@@ -39,11 +39,11 @@
   <nav aria-label="Main navigation"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="trastorns.html">Conditions</a></li><li><a href="eines.html" aria-current="page">Tools</a></li><li><a href="cribratges.html">Screening</a></li><li><a href="parlar-ne.html">How to talk about it</a></li><li><a href="joves.html">Young people</a></li><li><a href="familiars.html">Family</a></li><li><a href="ajuda.html">Find help</a></li></ul></nav>
   <div class="tools">
     <nav class="langsw" aria-label="Idioma / Idioma / Language"><a href="../eines.html" lang="ca" hreflang="ca">CA</a><a href="../es/eines.html" lang="es" hreflang="es">ES</a><a href="eines.html" lang="en" hreflang="en" aria-current="true">EN</a></nav>
-    <a class="icon-btn" href="cerca.html" aria-label="Search the website">🔍</a>
+    <a class="icon-btn" href="cerca.html" aria-label="Search the website"><span aria-hidden="true">🔍</span></a>
     <button class="icon-btn" id="fs-down" aria-label="Decrease text size">A−</button>
     <button class="icon-btn" id="fs-up" aria-label="Increase text size">A+</button>
-    <button class="icon-btn" id="theme" aria-label="Switch between light and dark mode">🌓</button>
-    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <button class="icon-btn" id="theme" aria-label="Switch between light and dark mode"><span aria-hidden="true">🌓</span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span></button>
   </div>
 </div></header>
 <main id="main">
@@ -56,12 +56,12 @@
 <section style="padding-top:10px"><div class="container narrow">
 
 <div class="grid grid-2 tcc-cards" style="margin-bottom:28px">
-  <div class="card"><h2>🌱 CBT tools</h2><p class="muted">Behavioural activation for depression, sleep diary and panic log.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="eines-tcc.html">Open the tools</a></div></div>
-  <div class="card"><h2>🫥 Social anxiety</h2><p class="muted">Specific CBT tools: exposure ladder, social thought record and behavioural experiments.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="ansietat-social-eines.html">Open the tools</a></div></div>
+  <div class="card"><h2><span aria-hidden="true">🌱</span> CBT tools</h2><p class="muted">Behavioural activation for depression, sleep diary and panic log.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="eines-tcc.html">Open the CBT tools</a></div></div>
+  <div class="card"><h2><span aria-hidden="true">🫥</span> Social anxiety</h2><p class="muted">Specific CBT tools: exposure ladder, social thought record and behavioural experiments.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="ansietat-social-eines.html">Open the social anxiety tools</a></div></div>
 </div>
 
 <div class="tool" id="respiracio">
-  <h2>🫁 Guided breathing</h2>
+  <h2><span aria-hidden="true">🫁</span> Guided breathing</h2>
   <p class="muted">Follow the circle. Choose a pattern and breathe through your nose if you can.</p>
   <div class="field"><label for="b-mode">Pattern</label>
     <select id="b-mode">
@@ -74,34 +74,37 @@
     <p id="b-live" class="muted" aria-live="polite">Press start whenever you are ready.</p>
     <button class="btn btn-primary" id="b-btn">Start</button>
   </div>
+  <div class="c-opts" role="group" aria-label="Breathing options"><label class="chk" hidden><input type="checkbox" class="veu-v" id="b-voice"> <span>Voice guidance (so you can do it with your eyes closed)</span></label><label class="chk" hidden><input type="checkbox" class="veu-b" id="b-vib"> <span>Phone vibration</span></label></div>
 </div>
 
 <div class="tool" id="grounding">
-  <h2>🌿 5-4-3-2-1 grounding</h2>
+  <h2><span aria-hidden="true">🌿</span> 5-4-3-2-1 grounding</h2>
   <p class="muted">Helps bring you back to the present when anxiety or thoughts overwhelm you.</p>
   <div class="progress"><i id="g-bar"></i></div>
   <div class="step-box" aria-live="polite"><div class="big" id="g-title">5 things you see</div><p id="g-text" class="muted">Look around you and name, quietly or in your head, five things you can see.</p></div>
   <div class="btn-row"><button class="btn btn-outline btn-sm" id="g-prev">Previous</button><button class="btn btn-primary btn-sm" id="g-next">Next</button></div>
+  <div class="c-opts" role="group" aria-label="Guidance options"><label class="chk" hidden><input type="checkbox" class="veu-v" id="g-voice"> <span>Voice guidance (so you can do it with your eyes closed)</span></label></div>
 </div>
 
 <div class="tool" id="relaxacio">
-  <h2>💆 Progressive muscle relaxation</h2>
+  <h2><span aria-hidden="true">💆</span> Progressive muscle relaxation</h2>
   <p class="muted">Tense each muscle group for about 5 seconds and let go for 10. Do it sitting or lying down.</p>
   <div class="progress"><i id="r-bar"></i></div>
   <div class="step-box" aria-live="polite"><div class="big" id="r-title">Ready?</div><p id="r-text" class="muted">Press start and it will guide you step by step.</p></div>
   <div class="btn-row"><button class="btn btn-primary btn-sm" id="r-btn">Start</button></div>
+  <div class="c-opts" role="group" aria-label="Guidance options"><label class="chk" hidden><input type="checkbox" class="veu-v" id="r-voice"> <span>Voice guidance (so you can do it with your eyes closed)</span></label></div>
 </div>
 
 <div class="tool" id="anim">
-  <h2>📓 Mood log</h2>
+  <h2><span aria-hidden="true">📓</span> Mood log</h2>
   <p class="muted">Stored only in your browser. No one else sees it.</p>
   <div class="field"><span class="lbl" id="m-lbl">How are you feeling now?</span>
     <div class="mood-row" role="group" aria-labelledby="m-lbl">
-      <button data-v="1" aria-pressed="false" aria-label="Very bad">😞</button>
-      <button data-v="2" aria-pressed="false" aria-label="Bad">🙁</button>
-      <button data-v="3" aria-pressed="false" aria-label="Okay">😐</button>
-      <button data-v="4" aria-pressed="false" aria-label="Good">🙂</button>
-      <button data-v="5" aria-pressed="false" aria-label="Very good">😄</button>
+      <button data-v="1" aria-pressed="false" aria-label="Very bad"><span aria-hidden="true">😞</span></button>
+      <button data-v="2" aria-pressed="false" aria-label="Bad"><span aria-hidden="true">🙁</span></button>
+      <button data-v="3" aria-pressed="false" aria-label="Okay"><span aria-hidden="true">😐</span></button>
+      <button data-v="4" aria-pressed="false" aria-label="Good"><span aria-hidden="true">🙂</span></button>
+      <button data-v="5" aria-pressed="false" aria-label="Very good"><span aria-hidden="true">😄</span></button>
     </div></div>
   <div class="field"><label for="m-note">Note (optional)</label><input type="text" id="m-note" maxlength="200" placeholder="What happened today?"></div>
   <button class="btn btn-primary btn-sm" id="m-save">Save</button>
@@ -111,7 +114,7 @@
 </div>
 
 <div class="tool" id="pensaments">
-  <h2>🧠 Thought diary (CBT)</h2>
+  <h2><span aria-hidden="true">🧠</span> Thought diary (CBT)</h2>
   <p class="muted">Name the thought, look at the evidence and find a more balanced version.</p>
   <div class="field"><label for="t-sit">1. Situation</label><textarea id="t-sit" placeholder="What happened? Where were you?"></textarea></div>
   <div class="field"><label for="t-th">2. Automatic thought</label><textarea id="t-th" placeholder="What thought came into your head?"></textarea></div>
@@ -124,16 +127,16 @@
   <ul class="log" id="t-log"></ul>
 </div>
 
-<div class="card" style="margin-bottom:28px"><h2>🧭 My plan</h2><p class="muted">Five questions about the last two weeks and a proposal of small steps, with links to the tools.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="pla.html">Make my plan</a></div></div>
+<div class="card" style="margin-bottom:28px"><h2><span aria-hidden="true">🧭</span> My plan</h2><p class="muted">Five questions about the last two weeks and a proposal of small steps, with links to the tools.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="pla.html">Make my plan</a></div></div>
 
-<div class="card" style="margin-bottom:28px"><h2>📦 My data</h2><p class="muted">Print or download your records to take to your appointment, make backups and create reminders.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="meves-dades.html">Open</a></div></div>
+<div class="card" style="margin-bottom:28px"><h2><span aria-hidden="true">📦</span> My data</h2><p class="muted">Print or download your records to take to your appointment, make backups and create reminders.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="meves-dades.html">Open</a></div></div>
 
 </div></section>
 </main>
 <footer class="site-footer"><div class="container">
   <div class="foot">
     <div><p class="fh">Psicòleg</p><p>Information and tools to look after your mental health. Informational content: it does not replace care from a health professional.</p></div>
-    <div><p class="fh">Sections</p><ul><li><a href="index.html">Home</a></li><li><a href="trastorns.html">Conditions</a></li><li><a href="eines.html">Tools</a></li><li><a href="cribratges.html">Screening</a></li><li><a href="parlar-ne.html">How to talk about it</a></li><li><a href="joves.html">Young people</a></li><li><a href="familiars.html">Family</a></li><li><a href="ajuda.html">Find help</a></li><li><a href="calma.html">Calm down now</a></li><li><a href="professional.html">Talk to a professional</a></li><li><a href="pla.html">My plan</a></li><li><a href="cerca.html">Search and index</a></li></ul></div>
+    <div><p class="fh">Sections</p><ul><li><a href="index.html">Home</a></li><li><a href="trastorns.html">Conditions</a></li><li><a href="eines.html">Tools</a></li><li><a href="cribratges.html">Screening</a></li><li><a href="parlar-ne.html">How to talk about it</a></li><li><a href="joves.html">Young people</a></li><li><a href="familiars.html">Family</a></li><li><a href="ajuda.html">Find help</a></li><li><a href="calma.html">Calm down now</a></li><li><a href="professional.html">Talk to a professional</a></li><li><a href="situacions.html">Life situations</a></li><li><a href="trobar-centres.html">Services near you</a></li><li><a href="pla.html">My plan</a></li><li><a href="cerca.html">Search and index</a></li></ul></div>
     <div><p class="fh">Legal</p><ul><li><a href="fonts-i-revisio.html">Who reviews it, and sources</a></li><li><a href="avis-legal.html">Legal and medical notice</a></li><li><a href="privacitat.html">Privacy and cookies</a></li><li><a href="accessibilitat.html">Accessibility</a></li></ul></div>
   </div>
   <p class="copy">© 2026 Psicòleg. The Inter and Poppins typefaces are distributed under the SIL OFL 1.1 licence.</p>
@@ -141,11 +144,11 @@
 <div class="sos" role="region" aria-label="Urgent help">
   <span>🆘 Do you need help now?</span> <a href="tel:112">112 Emergencies</a> <a href="tel:024">024 Suicide prevention (24 h, free)</a> <a class="sos-btn" href="ajuda.html">More resources</a>
 </div>
-<script src="../js/lang/en.js?v=227c20b1" defer></script>
+<script src="../js/lang/en.js?v=b4939430" defer></script>
 <script src="../js/i18n.js?v=35ff69a5" defer></script>
 <script src="../js/main.js?v=11873d88" defer></script>
 <script src="../js/lectura.js?v=c0c0585c" defer></script>
 <script src="../js/sortida.js?v=351b6b8c" defer></script>
-<script src="../js/eines.js?v=e6134361" defer></script>
+<script src="../js/veu.js?v=5314eb8a" defer></script><script src="../js/eines.js?v=037ee467" defer></script>
 </body>
 </html>
