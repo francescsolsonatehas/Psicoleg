@@ -98,3 +98,24 @@ test('els emojis i les fletxes dels títols, enllaços i botons no es llegeixen 
     }
   }
 });
+
+test('revisió: avisos sense JavaScript traduïts, menú amb Esc, cercador amb descripcions, 404 en tres llengües', () => {
+  for (const l of ['es/', 'en/']) for (const p of ['cerca.html', 'trobar-centres.html']) {
+    const ns = (read(`${l}${p}`).match(/<noscript>([\s\S]*?)<\/noscript>/) || [])[1] || '';
+    assert.ok(ns && !/necessita|Pots /.test(ns), `${l}${p}: l'avís sense JavaScript és en català`);
+  }
+  const main = read('js/main.js');
+  assert.ok(/Escape/.test(main) && /menu\.contains\(e\.target\)/.test(main), 'el menú s\'ha de tancar amb Esc i tocant fora');
+  global.window = {};
+  require(path.join(ROOT, 'js/search/es.js'));
+  const mat = window.PSI_INDEX.find((e) => e.u === 'situacio-maternitat.html');
+  assert.ok(mat && /posparto/.test(mat.d), 'l\'índex ha d\'incloure el títol i la descripció');
+  const nf = read('404.html');
+  for (const [lang, home] of [['es', '/Psicoleg/es/index.html'], ['en', '/Psicoleg/en/index.html']])
+    assert.ok(nf.includes(`lang="${lang}"`) && nf.includes(`href="${home}"`), `404: falta la part en ${lang}`);
+});
+
+test('el missatge de risc del PHQ-9 enllaça el pla de seguretat en les tres llengües', () => {
+  assert.ok(/Gràcies per ser sincer[\s\S]{0,700}pla-seguretat\.html/.test(read('js/cribratges.js')), 'ca');
+  for (const l of ['es', 'en']) assert.ok(/(sincero\/a|being honest)[\s\S]{0,800}pla-seguretat\.html/.test(read(`js/lang/${l}.js`)), l);
+});

@@ -17,7 +17,7 @@ LANG_NAME = {"ca": "Català", "es": "Español", "en": "English"}
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 INLINE = {"a", "abbr", "b", "br", "cite", "code", "em", "i", "kbd", "mark", "output", "q", "s", "small", "span", "strong", "sub", "sup", "u"}
-SKIP = {"script", "style", "svg", "pre", "noscript"}
+SKIP = {"script", "style", "svg", "pre"}  # <noscript> sí que es tradueix (avisos per a qui no té JavaScript)
 RAW = {"script", "style"}
 ATTRS = {"placeholder", "aria-label", "title", "alt"}
 NOTRANSLATE = {"Psicòleg"}

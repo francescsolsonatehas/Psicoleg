@@ -98,7 +98,7 @@
     if(miss){res.className='result show';res.innerHTML='<div class="notice">'+_f('Falten {0} pregunta(es) per respondre.',[miss])+'</div>';return}
     var band=r.band;
     var h='<div class="card"><h2>'+_f('Puntuació: {0}',[sum])+' · '+band[1]+'</h2><p>'+band[2]+'</p><p class="muted">'+__('Aquest resultat és orientatiu i no és un diagnòstic.')+'</p></div>';
-    if(risk)h=__('<div class="notice warn" role="alert"><strong>Gràcies per ser sincer/a</strong>Has indicat que has tingut pensaments de fer-te mal o de no voler viure. No estàs sol/a, i això es pot tractar. Truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a> si hi ha perill immediat, i parla-ho amb una persona de confiança o amb el teu metge.</div>')+h;
+    if(risk)h=__('<div class="notice warn" role="alert"><strong>Gràcies per ser sincer/a</strong>Has indicat que has tingut pensaments de fer-te mal o de no voler viure. No estàs sol/a, i això es pot tractar. Truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a> si hi ha perill immediat, i parla-ho amb una persona de confiança o amb el teu metge. També et pot ajudar preparar el teu <a href="pla-seguretat.html">pla de seguretat</a>: què fer i a qui trucar si tornes a estar malament.</div>')+h;
     h+=__('<div class="btn-row"><a class="btn btn-primary" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="professional.html">Parlar amb un professional</a><a class="btn btn-outline" href="eines.html">Eines d\'autoajuda</a></div>');
     h+=saveBtn();
     res.className='result show';res.innerHTML=h;

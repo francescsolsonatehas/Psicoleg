@@ -1593,8 +1593,17 @@ body = f'''
 write("fonts-i-revisio.html", with_scripts(page("fonts-i-revisio.html", f"Qui ho revisa i fonts | {NAME}", "Com s'ha elaborat el contingut, quines fonts s'han fet servir i què està pendent de revisió professional.", body, "")))
 
 # ---------- 404 ----------
-body = '''<section class="hero"><div class="container narrow"><h1>Pàgina no trobada</h1><p class="lead">Potser l'enllaç ha canviat. Torna a l'inici o consulta els recursos.</p><div class="btn-row"><a class="btn btn-primary" href="/Psicoleg/index.html">Inici</a><a class="btn btn-outline" href="/Psicoleg/ajuda.html">Trobar ajuda</a></div></div></section>'''
-write("404.html", with_scripts(page("404.html", f"Pàgina no trobada | {NAME}", "Pàgina no trobada", body, root="/Psicoleg/")))
+# GitHub Pages serveix aquest únic fitxer per a qualsevol adreça que no existeix, també les de /es/ i /en/:
+# per això el missatge és en les tres llengües (amb lang perquè els lectors de pantalla canviïn de veu).
+body = '''<section class="hero"><div class="container narrow">
+  <h1>Pàgina no trobada</h1><p class="lead">Potser l'enllaç ha canviat. Torna a l'inici o consulta els recursos.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="/Psicoleg/index.html">Inici</a><a class="btn btn-outline" href="/Psicoleg/ajuda.html">Trobar ajuda</a></div>
+  <div class="nf-other" lang="es"><h2>Página no encontrada</h2><p>Quizá el enlace ha cambiado. Vuelve al inicio o consulta los recursos.</p>
+  <div class="btn-row"><a class="btn btn-outline btn-sm" href="/Psicoleg/es/index.html">Inicio</a><a class="btn btn-outline btn-sm" href="/Psicoleg/es/ajuda.html">Encontrar ayuda</a></div></div>
+  <div class="nf-other" lang="en"><h2>Page not found</h2><p>The link may have changed. Go back to the home page or see where to get help.</p>
+  <div class="btn-row"><a class="btn btn-outline btn-sm" href="/Psicoleg/en/index.html">Home</a><a class="btn btn-outline btn-sm" href="/Psicoleg/en/ajuda.html">Find help</a></div></div>
+</div></section>'''
+write("404.html", with_scripts(page("404.html", f"Pàgina no trobada · Página no encontrada · Page not found | {NAME}", "Pàgina no trobada · Página no encontrada · Page not found", body, root="/Psicoleg/")))
 
 # ---------- llista de pàgines ----------
 # El web no s'ha d'indexar: cada pàgina duu <meta name="robots" content="noindex…"> (vegeu page()).

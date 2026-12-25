@@ -15,7 +15,7 @@
   function prep(){
     IDX=(window.PSI_INDEX||[]).map(function(e){
       var nx=norm(e.x);
-      return {u:e.u,t:e.t,h:e.h,x:e.x,k:e.k,nt:norm(e.t),nh:norm(e.h),nx:nx,ok:nx.length===e.x.length,
+      return {u:e.u,t:e.t,h:e.h,x:e.x,k:e.k,nt:norm(e.t),nd:norm(e.d||''),nh:norm(e.h),nx:nx,ok:nx.length===e.x.length,
               sk:norm(e.t.replace(PRE[PSI.lang]||PRE.ca,'')||e.t)};
     });
   }
@@ -62,9 +62,11 @@
       for(var i=0;i<toks.length;i++){
         var t=toks[i];
         if(e.nt.indexOf(t)>-1)sc+=(e.nt.indexOf(t)===0||e.nt.indexOf(' '+t)>-1)?15:10;
+        else if(e.nd.indexOf(t)>-1)sc+=6; /* títol de la pestanya o descripció */
         else if(e.nh.indexOf(t)>-1)sc+=4;
         else if(e.nx.indexOf(t)>-1)sc+=1;
         else return;
+        sc+=Math.min(e.nx.split(t).length-1,10)/10; /* desempat: quantes vegades surt al text (com a molt +1) */
       }
       res.push({e:e,s:sc});
     });

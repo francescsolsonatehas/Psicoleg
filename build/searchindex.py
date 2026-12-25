@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Índex del cercador: un js/search/<llengua>.js per idioma, construït a partir de les pàgines ja traduïdes.
 
-Cada entrada: u (ruta relativa a l'arrel de l'idioma), t (títol), h (encapçalaments), x (text), k (tipus: p/f/e).
+Cada entrada: u (ruta relativa a l'arrel de l'idioma), t (títol), d (títol de la pestanya i descripció), h (encapçalaments),
+x (text), k (tipus: p/f/e). «d» permet trobar paraules que només surten al títol o a la descripció (p. ex. «postpart»).
 """
 import html as htmllib
 import json
@@ -35,7 +36,10 @@ def entries(page, h):
         return []
     heads = [clean(x) for x in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", main, re.S)]
     kind = "f" if page.startswith("trastorns/") else "p"
-    out = [dict(u=page, t=title_of(h1.group(1)), h=" · ".join(x for x in heads if x), x=clean(main)[:MAXTEXT], k=kind)]
+    tab = re.search(r"<title>(.*?)</title>", h, re.S)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', h)
+    d = " · ".join(x for x in (clean(re.sub(r"\s*\|[^|]*$", "", tab.group(1))) if tab else "", clean(desc.group(1)) if desc else "") if x)
+    out = [dict(u=page, t=title_of(h1.group(1)), d=d, h=" · ".join(x for x in heads if x), x=clean(main)[:MAXTEXT], k=kind)]
     for tid, t2, rest in [] if page not in TOOL_PAGES else re.findall(r'<div class="tool" id="([\w-]+)">\s*<h2[^>]*>(.*?)</h2>(.*?)(?=<div class="tool"|$)', main, re.S):
         p = re.search(r"<p[^>]*>(.*?)</p>", rest, re.S)
         out.append(dict(u=page + "#" + tid, t=title_of(t2), h="", x=clean(p.group(1)) if p else "", k="e"))

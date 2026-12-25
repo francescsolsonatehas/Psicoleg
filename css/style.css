@@ -321,3 +321,6 @@ table.cmp tbody th{font-weight:600;width:28%}
 .tc-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .tc-note{font-size:.9rem;margin-top:-4px}
 #tc-res:focus{outline:none}
+/* 404 en tres llengües */
+.nf-other{margin-top:28px;padding-top:20px;border-top:1px solid var(--border)}
+.nf-other h2{font-size:1.25rem;margin-bottom:.3em}
