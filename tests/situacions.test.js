@@ -6,7 +6,8 @@ const path = require('node:path');
 const { ROOT, read, pages } = require('./helpers');
 
 const LANGS = ['', 'es/', 'en/'];
-const SITS = ['situacio-ruptura', 'situacio-feina', 'situacio-examens', 'situacio-maternitat', 'situacio-solitud', 'situacio-cuidar'];
+const SITS = ['situacio-ruptura', 'situacio-feina', 'situacio-examens', 'situacio-maternitat', 'situacio-solitud', 'situacio-cuidar',
+  'situacio-assetjament', 'situacio-migracio', 'situacio-jubilacio', 'situacio-malaltia'];
 const ld = (h) => JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 
 test('cada situació té les seccions, fonts, ajuda urgent i crida a un professional, en tres llengües', () => {
@@ -27,7 +28,7 @@ test('cada situació té les seccions, fonts, ajuda urgent i crida a un professi
   }
 });
 
-test('el centre de situacions i la portada enllacen les sis situacions', () => {
+test('el centre de situacions i la portada enllacen totes les situacions', () => {
   for (const l of LANGS) for (const p of ['situacions.html', 'index.html']) {
     const h = read(`${l}${p}`);
     for (const s of SITS) assert.ok(h.includes(`href="${s}.html"`), `${l}${p}: no enllaça ${s}`);
@@ -118,4 +119,31 @@ test('revisió: avisos sense JavaScript traduïts, menú amb Esc, cercador amb d
 test('el missatge de risc del PHQ-9 enllaça el pla de seguretat en les tres llengües', () => {
   assert.ok(/Gràcies per ser sincer[\s\S]{0,700}pla-seguretat\.html/.test(read('js/cribratges.js')), 'ca');
   for (const l of ['es', 'en']) assert.ok(/(sincero\/a|being honest)[\s\S]{0,800}pla-seguretat\.html/.test(read(`js/lang/${l}.js`)), l);
+});
+
+test('situacions noves: telèfons i recursos verificats en tres llengües', () => {
+  for (const l of LANGS) {
+    const a = read(`${l}situacio-assetjament.html`);
+    for (const t of ['900923098', '017', '116111', '900202010']) assert.ok(a.includes(`href="tel:${t}"`), `${l}assetjament: falta el ${t}`);
+    assert.ok(read(`${l}situacio-migracio.html`).includes('catsalut.gencat.cat/ca/coneix-catsalut/acces-sistema-salut/'), `${l}migració: falta l'accés a la sanitat pública`);
+    assert.ok(read(`${l}situacio-malaltia.html`).includes('programa-pacient-expert-catalunya'), `${l}malaltia: falta el Programa Pacient Expert`);
+    assert.ok(read(`${l}situacio-jubilacio.html`).includes('voluntariat.gencat.cat'), `${l}jubilació: falta el voluntariat`);
+  }
+  const phones = read('scripts/check-links.py');
+  assert.ok(phones.includes('"900923098"') && phones.includes('"017"'), 'els telèfons nous han de ser a la llista de verificats');
+});
+
+test('títols de pàgina curts (65 caràcters com a molt) i icona PNG de reserva', () => {
+  const llargs = pages().filter((p) => p !== '404.html').map((p) => [p, read(p).match(/<title>([\s\S]*?)<\/title>/)[1]
+    .replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"')]).filter(([, t]) => [...t].length > 65);
+  assert.deepEqual(llargs, [], 'títols massa llargs');
+  for (const l of LANGS) assert.ok(read(`${l}index.html`).includes('img/favicon-32.png'), `${l}: falta la icona PNG`);
+  assert.ok(fs.existsSync(path.join(ROOT, 'img/favicon-32.png')), 'img/favicon-32.png');
+  assert.ok(read('sw.js').includes('img/favicon-32.png'), 'la icona PNG ha de funcionar fora de línia');
+});
+
+test('avís quan les dades dels centres són antigues, i fulls per a la revisió nativa', () => {
+  const b = read('build/build.py');
+  assert.ok(/CENTRES_AGE > 183/.test(b) && /scripts\/centres-salut\.py/.test(b), 'la compilació ha d\'avisar si les dades tenen més de sis mesos');
+  for (const l of ['es', 'en']) assert.ok(fs.existsSync(path.join(ROOT, `notes/revisio-traduccions-${l}.xlsx`)), `falta el full de revisió ${l}`);
 });

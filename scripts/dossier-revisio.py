@@ -483,7 +483,8 @@ def build():
 <li>El pla de seguretat: és prudent que una persona el pugui fer sola des del web, amb la recomanació de fer-lo amb un professional? Els exemples i el pas «Fer més segur el meu entorn» són adequats?</li>
 <li>Les quatre guies (psicòleg o psiquiatre, quan anar al psicòleg, teràpia en línia, què és la TCC): les afirmacions sobre titulacions sanitàries, durada de la TCC i evidència de la teràpia en línia són correctes?</li>
 <li>La pàgina «Calma't ara» (respiració 4-6 i grounding) és adequada per a un atac de pànic? Els criteris per trucar al 112 (primera vegada, dolor al pit o al braç, si no millora) són correctes?</li>
-<li>Les situacions de la vida (ruptura, perdre la feina, exàmens, tenir un fill, solitud, cuidar algú): «què és normal sentir» pot fer que algú que necessita ajuda no la demani? Els senyals de «quan demanar ajuda» i els avisos urgents (psicosi postpart, violència de parella) són correctes?</li>
+<li>Les situacions de la vida (ruptura, perdre la feina, exàmens, tenir un fill, solitud, cuidar algú, assetjament, migrar, jubilació i malaltia crònica): «què és normal sentir» pot fer que algú que necessita ajuda no la demani? Els senyals de «quan demanar ajuda» i els avisos urgents (psicosi postpart, violència de parella, assetjament amb amenaces) són correctes?</li>
+<li>A «Quan has deixat el teu país» parlem de «dol migratori» com una reacció normal i no com una malaltia. Hi esteu d'acord?</li>
 <li>Les eines de relaxació i grounding es poden fer ara amb guia per veu (la veu del sistema llegeix cada pas). Hi veieu algun risc?</li>
 <li>Voldríeu fer una revisió periòdica (per exemple, anual) i en quines condicions?</li>
 </ol>

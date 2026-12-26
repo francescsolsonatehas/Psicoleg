@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import os, html, sys, re, json, hashlib
+import os, html, sys, re, json, hashlib, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import i18n
 import jsi18n
@@ -56,6 +56,7 @@ def page(path, title, desc, body, current="", root="", extra_head="", ld=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<link rel="icon" type="image/png" sizes="32x32" href="{root}img/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="{root}img/favicon.svg">
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <link rel="manifest" href="{root}manifest.webmanifest">
@@ -346,7 +347,7 @@ for c in CONDITIONS:
   {review_note('../')}
 </div></section>'''
     write(f"trastorns/{c['slug']}.html", with_scripts(
-        page(f"trastorns/{c['slug']}.html", f"{c['name']} – símptomes i ajuda | {NAME}", c["summary"], body, "trastorns.html", "../")))
+        page(f"trastorns/{c['slug']}.html", f"{c.get('title') or c['name'] + ' – símptomes i ajuda'} | {NAME}", c["summary"], body, "trastorns.html", "../")))
 
 # ---------- Hub de trastorns ----------
 cards = "".join(
@@ -405,7 +406,9 @@ tcards = "".join(
     "".join(f'<a class="card" href="{h}"><span class="ico" aria-hidden="true">{i}</span><h4>{t}</h4><p class="muted">{d}</p></a>' for i, t, d, h in items) +
     '</div>' for g, items in paths)
 SIT_SHORT = {"situacio-ruptura": "Una ruptura", "situacio-feina": "Perdre la feina", "situacio-examens": "Els exàmens",
-             "situacio-maternitat": "Tenir un fill", "situacio-solitud": "La solitud", "situacio-cuidar": "Cuidar algú"}
+             "situacio-maternitat": "Tenir un fill", "situacio-solitud": "La solitud", "situacio-cuidar": "Cuidar algú",
+             "situacio-assetjament": "L'assetjament", "situacio-migracio": "Migrar", "situacio-jubilacio": "La jubilació",
+             "situacio-malaltia": "Una malaltia crònica"}
 tcards += ('<h3 class="path-title">Si estàs passant per...</h3><div class="sit-row">'
            + "".join(f'<a class="sit-chip" href="{x["slug"]}.html"><span aria-hidden="true">{x["icon"]}</span> {SIT_SHORT[x["slug"]]}</a>' for x in SITUATIONS)
            + '<a class="sit-chip more" href="situacions.html">Totes les situacions →</a></div>')
@@ -529,7 +532,7 @@ body = f'''
 <div class="card" style="margin-bottom:28px"><h2>📦 Les meves dades</h2><p class="muted">Imprimeix o descarrega els teus registres per portar-los a la consulta, fes còpies i crea recordatoris.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="meves-dades.html">Obrir</a></div></div>
 
 </div></section>'''
-write("eines.html", with_scripts(page("eines.html", f"Eines d'autoajuda: respiració, grounding i registre d'ànim | {NAME}", "Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.", body, "eines.html"), ["js/veu.js", "js/eines.js"]))
+write("eines.html", with_scripts(page("eines.html", f"Eines d'autoajuda: respiració i grounding | {NAME}", "Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.", body, "eines.html"), ["js/veu.js", "js/eines.js"]))
 
 # ---------- Calma't ara (moment d'angoixa o atac de pànic) ----------
 body = f'''
@@ -580,7 +583,7 @@ body = f'''
   <div class="btn-row"><a class="btn btn-outline" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="trastorns/trastorn-de-panic.html">Què és un atac de pànic</a><a class="btn btn-outline" href="eines.html">Més eines</a></div>
 </div>
 </div></section>'''
-write("calma.html", with_scripts(page("calma.html", f"Calma't ara: respiració i passos per a un moment d'angoixa | {NAME}", "Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.", body, "calma.html"), ["js/veu.js", "js/calma.js"]))
+write("calma.html", with_scripts(page("calma.html", f"Calma't ara: respiració i passos per a l'angoixa | {NAME}", "Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.", body, "calma.html"), ["js/veu.js", "js/calma.js"]))
 
 # ---------- Ansietat social: eines TCC ----------
 DIST = ["Lectura de ment (crec saber què pensen)", "Catastrofisme (ho veig pitjor del que és)", "Personalització (tot gira al meu voltant)", "Etiquetatge («sóc un fracàs»)", "Filtre mental (només veig el negatiu)", "Hauria de... (exigències rígides)"]
@@ -1189,7 +1192,7 @@ body = f'''
     <li>A <a href="parlar-ne.html">Com parlar-ne</a> trobaràs frases per començar la conversa.</li>
   </ul>
 </div></section>'''
-write("professional.html", with_scripts(page("professional.html", f"Parlar amb un professional: com triar un psicòleg i què passa a la primera visita | {NAME}", "Com trobar un psicòleg a la sanitat pública o privada, com comprovar que és de confiança, què preguntar i què passa a la primera visita.", body, "ajuda.html")))
+write("professional.html", with_scripts(page("professional.html", f"Com triar un psicòleg i què passa a la primera visita | {NAME}", "Com trobar un psicòleg a la sanitat pública o privada, com comprovar que és de confiança, què preguntar i què passa a la primera visita.", body, "ajuda.html")))
 
 # ---------- Guies: preguntes freqüents abans de demanar una visita (build/guies.py) ----------
 for g in GUIDES:
@@ -1235,7 +1238,7 @@ for x in SITUATIONS:
   <div class="notice"><strong>Informació, no diagnòstic</strong>Aquesta guia és informativa. Només un professional pot valorar la teva situació.</div>
   {toc}
   <h2 id="normal">Què és normal sentir</h2>{li(x["normal"])}
-  <p>Són reaccions habituals davant d'un moment difícil. Solen anar perdent força amb el temps i amb el suport de la gent propera.</p>
+  <p>{e(x.get("normal_note") or "Són reaccions habituals davant d'un moment difícil. Solen anar perdent força amb el temps i amb el suport de la gent propera.")}</p>
   <h2 id="ajuda">Què t'ajuda</h2>{x["helps"]}
   <h2 id="quan">Quan demanar ajuda</h2>{li(x["when"])}
   <p>Si et passa alguna d'aquestes coses, parla-ho amb un professional. A <a href="quan-anar-al-psicoleg.html">Quan cal anar al psicòleg?</a> en tens més senyals.</p>
@@ -1267,12 +1270,14 @@ body = f'''
   </div>
   <div class="notice warn" style="margin-top:24px"><strong>Si ara estàs en perill</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h).</div>
 </div></section>'''
-write("situacions.html", with_scripts(page("situacions.html", f"Situacions de la vida: ruptura, feina, exàmens, maternitat, solitud i cures | {NAME}", "Què és normal sentir, què ajuda i quan demanar ajuda en moments difícils: una ruptura, perdre la feina, els exàmens, tenir un fill, la solitud o cuidar algú.", body, "situacions.html")))
+write("situacions.html", with_scripts(page("situacions.html", f"Situacions difícils de la vida i com afrontar-les | {NAME}", "Què és normal sentir, què ajuda i quan demanar ajuda en moments difícils: una ruptura, perdre la feina, l'assetjament, migrar, la jubilació, una malaltia crònica i més.", body, "situacions.html")))
 
 # ---------- Centres a prop teu (js/data/centres.js, generat per scripts/centres-salut.py) ----------
 _cd = open(os.path.join(OUT, "js", "data", "centres.js"), encoding="utf-8").read()
 CENTRES_DATE = json.loads(_cd[_cd.index("=") + 1:_cd.rindex(";")])["u"]
 _y, _m, _d = CENTRES_DATE.split("-")
+# Els telèfons i adreces canvien: si les dades tenen més de sis mesos, cal tornar-les a baixar.
+CENTRES_AGE = (datetime.date.today() - datetime.date.fromisoformat(CENTRES_DATE)).days
 body = f'''
 <section class="page-hero"><div class="container narrow">
   <p class="crumbs"><a href="ajuda.html">← Trobar ajuda</a></p>
@@ -1303,7 +1308,7 @@ body = f'''
   <div class="notice soft" style="margin-top:24px"><strong>Sobre aquestes dades</strong>Venen del conjunt «Equipaments de Catalunya» de les <a href="https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i" rel="noopener">dades obertes de la Generalitat</a>. La llista de centres de salut mental no hi és completa i els telèfons poden haver canviat. Per a la informació oficial, fes servir el <a href="https://catsalut.gencat.cat/ca/centres-sanitaris/" rel="noopener">cercador de centres del CatSalut</a>. Dades descarregades el <time datetime="{CENTRES_DATE}">{_d}/{_m}/{_y}</time>.</div>
   <p><a href="ajuda.html">Telèfons d'ajuda i associacions →</a></p>
 </div></section>'''
-write("trobar-centres.html", with_scripts(page("trobar-centres.html", f"Centres a prop teu: CAP, urgències i salut mental a Catalunya | {NAME}", "Troba el teu CAP, els centres d'atenció continuada i els centres de salut mental (CSMA i CSMIJ) a prop teu, amb telèfons i adreces.", body, "ajuda.html"), ["js/data/centres.js", "js/centres.js"]))
+write("trobar-centres.html", with_scripts(page("trobar-centres.html", f"Centres a prop teu: CAP, urgències i salut mental | {NAME}", "Troba el teu CAP, els centres d'atenció continuada i els centres de salut mental (CSMA i CSMIJ) a prop teu, amb telèfons i adreces.", body, "ajuda.html"), ["js/data/centres.js", "js/centres.js"]))
 
 # ---------- Pla de seguretat (js/seguretat.js; dades a localStorage «psi-safety») ----------
 def ps_text(id_, n, q, hint, ph):
@@ -1624,6 +1629,9 @@ idir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "i18n")
 with open(os.path.join(idir, "units.tsv"), "w", encoding="utf-8") as f:
     for h, k in UNITS.items():
         f.write(f"{h}\t{k}\n")
+with open(os.path.join(idir, "unit-pages.tsv"), "w", encoding="utf-8") as f:
+    for h in UNITS:
+        f.write(f"{h}\t{' '.join(sorted(i18n.UNIT_PAGES.get(h, ())))}\n")
 bad = 0
 for lang in ("es", "en"):
     miss = sorted(MISSING[lang])
@@ -1674,7 +1682,7 @@ OFFLINE_PAGES = ["index.html", "calma.html", "ajuda.html", "professional.html"]
 CORE_ASSETS = ["css/style.css", "js/i18n.js", "js/main.js", "js/lectura.js", "js/sortida.js", "js/veu.js", "js/calma.js", "js/lang/es.js", "js/lang/en.js"]
 precache = [i18n.prefix(l) + p for l in i18n.LANGS for p in OFFLINE_PAGES]
 precache += [f"{a}?v={file_hash(a)}" for a in CORE_ASSETS]
-precache += ["img/favicon.svg", "fonts/inter-latin.woff2", "fonts/poppins-700-latin.woff2", "fonts/poppins-600-latin.woff2", "manifest.webmanifest"]
+precache += ["img/favicon.svg", "img/favicon-32.png", "fonts/inter-latin.woff2", "fonts/poppins-700-latin.woff2", "fonts/poppins-600-latin.woff2", "manifest.webmanifest"]
 sw_version = hashlib.sha1("".join(file_hash(p.split("?")[0]) for p in precache).encode()).hexdigest()[:10]
 no_cache = sorted(i18n.prefix(l) + p for l in i18n.LANGS for p in QUICK_EXIT)
 sw = f"""/* Generat per build/build.py: no l'editis a mà. Fa que les pàgines clau funcionin sense connexió.
@@ -1697,7 +1705,7 @@ self.addEventListener('fetch',function(e){{
       return res;
     }}).catch(function(){{
       var lang=/^(es|en)\\//.test(path)?path.slice(0,3):'';
-      var idx=(path===''||/\/$/.test(path))?path+'index.html':null;
+      var idx=(path===''||/\\/$/.test(path))?path+'index.html':null;
       var calma=lang+'calma.html';
       return caches.match(r,{{ignoreSearch:true}}).then(function(m){{return m||(idx&&caches.match(idx))}}).then(function(m){{
         if(m)return m;
@@ -1733,6 +1741,11 @@ if INDEXABLE:
     sm.append("</urlset>")
     _write("sitemap.xml", "\n".join(sm) + "\n")
 
+if CENTRES_AGE > 183:
+    # A GitHub Actions surt com a avís a la pàgina de l'execució.
+    _pre = "::warning title=Dades dels centres::" if os.environ.get("GITHUB_ACTIONS") else "AVÍS: "
+    print(f"{_pre}les dades dels centres de salut són del {CENTRES_DATE} ({CENTRES_AGE} dies). "
+          "Actualitza-les amb: python3 scripts/centres-salut.py")
 print("OK", len(urls) * 3, "pàgines")
 if "--strict" in sys.argv and bad:
     sys.exit(1)

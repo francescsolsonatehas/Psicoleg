@@ -104,6 +104,10 @@ def inline_full(n):
     return n.tag in INLINE and all(inline_full(c) for c in n.children)
 
 
+# Pàgines on surt cada unitat (per al full de revisió de les traduccions: scripts/revisio-traduccions.py)
+UNIT_PAGES = {}
+
+
 class Ctx:
     def __init__(self, lang, path, tr, units=None):
         self.lang, self.path, self.tr, self.units, self.missing = lang, path, tr, units, set()
@@ -156,6 +160,7 @@ def tr_unit(ctx, key):
         return key
     if ctx.units is not None:
         ctx.units.setdefault(h6(k), k)
+        UNIT_PAGES.setdefault(h6(k), set()).add(ctx.path)
     if ctx.lang == "ca":
         return key
     t = ctx.tr.get(h6(k))
