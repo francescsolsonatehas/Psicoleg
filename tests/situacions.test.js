@@ -147,3 +147,12 @@ test('avís quan les dades dels centres són antigues, i fulls per a la revisió
   assert.ok(/CENTRES_AGE > 183/.test(b) && /scripts\/centres-salut\.py/.test(b), 'la compilació ha d\'avisar si les dades tenen més de sis mesos');
   for (const l of ['es', 'en']) assert.ok(fs.existsSync(path.join(ROOT, `notes/revisio-traduccions-${l}.xlsx`)), `falta el full de revisió ${l}`);
 });
+
+test('«Trobar ajuda»: el 116 111 és Infància Respon (a Catalunya), no l\'ANAR', () => {
+  for (const l of LANGS) {
+    const h = read(`${l}ajuda.html`);
+    const anar = h.match(/<h3>ANAR[^<]*<\/h3><p>([^<]*)<\/p>/);
+    assert.ok(anar && !anar[1].includes('116'), `${l}ajuda.html: la fitxa de l'ANAR no ha de donar el 116 111`);
+    assert.ok(/<h3>Infància Respon[^<]*<\/h3><p>[^<]*<\/p><\/div><a class="num blue" href="tel:116111"/.test(h), `${l}ajuda.html: falta Infància Respon amb el 116 111`);
+  }
+});

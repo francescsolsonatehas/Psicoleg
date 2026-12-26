@@ -1058,7 +1058,8 @@ body = f'''
 
   <h2 id="joves" style="margin-top:2em">Joves i famílies</h2>
   <p class="muted">Serveis pensats per a menors, adolescents i joves, i per a les seves famílies.</p>
-  {res("ANAR – infants i adolescents", "Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. També al 116 111. Familiars i centres escolars: 600 50 51 52.", "900 20 20 10", "tel:900202010", True)}
+  {res("ANAR – infants i adolescents", "Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. Familiars i centres escolars: 600 50 51 52.", "900 20 20 10", "tel:900202010", True)}
+  {res("Infància Respon (Catalunya)", "Telèfon de la Generalitat, gratuït i 24 h tots els dies, per a infants i adolescents que pateixen maltractament o violència, també assetjament. Hi pot trucar qualsevol persona que en sàpiga o en sospiti un cas.", "116 111", "tel:116111", True)}
   {res("Xat Joves de Barcelona", "Xat de suport emocional per WhatsApp, gratuït i confidencial, 24 h, per a joves de 14 a 25 anys. Servei de l'Ajuntament de Barcelona.", "679 33 33 63", "https://wa.me/34679333363", True)}
   {res("FAD Joventut", "Orientació gratuïta sobre benestar emocional, conductes de risc i addiccions, per a joves i famílies. De dilluns a divendres, de 9 a 21 h.", "900 16 15 15", "tel:900161515", True)}
 
