@@ -324,3 +324,15 @@ table.cmp tbody th{font-weight:600;width:28%}
 /* 404 en tres llengües */
 .nf-other{margin-top:28px;padding-top:20px;border-top:1px solid var(--border)}
 .nf-other h2{font-size:1.25rem;margin-bottom:.3em}
+/* Fàcil de llegir: lletra més gran, més espai i una idea per línia */
+.facil-link{margin:10px 0 0;font-weight:600}
+.facil-link a{text-decoration:none}
+.facil{font-size:1.12rem;line-height:1.75}
+.facil h2{margin-top:1.5em}
+.facil > p,.facil .fl-box p,.facil .notice p{margin:0 0 .45em}
+.facil .fl-box{border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:0 0 14px;background:var(--surface)}
+.facil .tel{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.6rem;color:var(--danger);text-decoration:none}
+.facil .tel.blue{color:var(--primary-strong)}
+.facil ul.fl{margin:0 0 .8em;padding-left:1.3em}
+.facil ul.fl li{margin:0 0 .35em}
+.facil .facil-note{font-size:1rem;margin-top:32px}

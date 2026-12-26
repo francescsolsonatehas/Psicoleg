@@ -12,6 +12,14 @@
     ['safe',__('Fer més segur el meu entorn')],
     ['why',__('El que és important per a mi')]
   ];
+  /* Els títols del pla surten de les preguntes de la pàgina (la versió fàcil de llegir en té de més senzilles). */
+  STEPS.forEach(function(s){
+    var el=$('ps-'+s[0]);if(!el)return;
+    var q=document.querySelector('label[for="ps-'+s[0]+'"]')||(el.closest('fieldset')&&el.closest('fieldset').querySelector('legend'));
+    if(!q)return;
+    var c=q.cloneNode(true);[].forEach.call(c.querySelectorAll('[aria-hidden="true"]'),function(x){x.remove()});
+    var t=c.textContent.replace(/\s+/g,' ').trim();if(t)s[1]=t;
+  });
   var FIXED=[['112',__('Emergències')],['024',__('Línia de prevenció del suïcidi (gratuïta, 24 h)')],['061',__('Salut Respon (orientació sanitària, 24 h)')]];
   function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
   function lines(s){return String(s||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}

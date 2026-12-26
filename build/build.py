@@ -35,7 +35,7 @@ ROBOTS_ON = "index, follow, max-image-preview:large"
 MAIL_SUBJECT = {"ca": "Primera%20visita", "es": "Primera%20visita", "en": "First%20appointment"}
 
 # Pàgines amb temes sensibles (violència, autolesions, trauma): hi surt el botó «Sortida ràpida».
-QUICK_EXIT = {"ajuda.html", "joves.html", "pla-seguretat.html", "trastorns/autolesions-suicidi.html", "trastorns/estres-posttraumatic.html", "trastorns/tept-complex.html"}
+QUICK_EXIT = {"ajuda.html", "ajuda-facil.html", "joves.html", "pla-seguretat.html", "pla-seguretat-facil.html", "situacio-violencia-masclista.html", "trastorns/autolesions-suicidi.html", "trastorns/estres-posttraumatic.html", "trastorns/tept-complex.html"}
 
 LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7d6e"/><stop offset="1" stop-color="#6c8ebf"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="url(#g)"/><path d="M20 28c-6-4-9-7.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3.500-3 7-9 11z" fill="#fff" opacity=".95"/></svg>'
 
@@ -408,9 +408,14 @@ tcards = "".join(
 SIT_SHORT = {"situacio-ruptura": "Una ruptura", "situacio-feina": "Perdre la feina", "situacio-examens": "Els exàmens",
              "situacio-maternitat": "Tenir un fill", "situacio-solitud": "La solitud", "situacio-cuidar": "Cuidar algú",
              "situacio-assetjament": "L'assetjament", "situacio-migracio": "Migrar", "situacio-jubilacio": "La jubilació",
-             "situacio-malaltia": "Una malaltia crònica"}
+             "situacio-malaltia": "Una malaltia crònica", "situacio-dol-suicidi": "Un dol per suïcidi",
+             "situacio-perdua-embaras": "Perdre un embaràs", "situacio-violencia-masclista": "La violència masclista",
+             "situacio-lgbti": "Ser LGBTI+", "situacio-joc-pantalles": "El joc i les pantalles"}
+# A la portada, només una selecció (la resta, a «Totes les situacions»): amb totes, la fila seria massa llarga al mòbil.
+HOME_SITS = ["situacio-ruptura", "situacio-feina", "situacio-examens", "situacio-solitud", "situacio-cuidar",
+             "situacio-assetjament", "situacio-violencia-masclista", "situacio-joc-pantalles"]
 tcards += ('<h3 class="path-title">Si estàs passant per...</h3><div class="sit-row">'
-           + "".join(f'<a class="sit-chip" href="{x["slug"]}.html"><span aria-hidden="true">{x["icon"]}</span> {SIT_SHORT[x["slug"]]}</a>' for x in SITUATIONS)
+           + "".join(f'<a class="sit-chip" href="{x["slug"]}.html"><span aria-hidden="true">{x["icon"]}</span> {SIT_SHORT[x["slug"]]}</a>' for x in SITUATIONS if x["slug"] in HOME_SITS)
            + '<a class="sit-chip more" href="situacions.html">Totes les situacions →</a></div>')
 hero_pro = ('<a class="btn btn-outline" href="professional.html#visita">Demana una primera visita</a>' if PRACTICE
             else '<a class="btn btn-outline" href="professional.html">Parlar amb un professional</a>')
@@ -539,6 +544,7 @@ body = f'''
 <section class="page-hero" style="padding:20px 0 4px"><div class="container narrow">
   <h1>Calma't ara</h1>
   <p class="lead muted">Si t'estàs angoixant o tens un atac de pànic, segueix aquests passos al teu ritme.</p>
+  <p class="facil-link"><a href="calma-facil.html"><span aria-hidden="true">📖</span> Versió fàcil de llegir</a></p>
 </div></section>
 <section style="padding-top:6px"><div class="container narrow">
   <div class="notice warn" role="alert"><strong>Si estàs en perill o penses a fer-te mal</strong>Truca ara al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h).</div>
@@ -1038,6 +1044,7 @@ body = f'''
 <section class="page-hero"><div class="container narrow">
   <span class="eyebrow">Recursos</span><h1>Trobar ajuda</h1>
   <p class="lead muted">Telèfons i serveis per a diferents moments. Si dubtes, truca: ningú no et jutjarà.</p>
+  <p class="facil-link"><a href="ajuda-facil.html"><span aria-hidden="true">📖</span> Versió fàcil de llegir</a></p>
 </div></section>
 <section style="padding-top:10px"><div class="container narrow">
   <div class="notice warn" id="urgent" role="alert"><strong>Urgent: perill per a tu o per a algú altre</strong>No esperis. Truca ara.</div>
@@ -1271,7 +1278,7 @@ body = f'''
   </div>
   <div class="notice warn" style="margin-top:24px"><strong>Si ara estàs en perill</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h).</div>
 </div></section>'''
-write("situacions.html", with_scripts(page("situacions.html", f"Situacions difícils de la vida i com afrontar-les | {NAME}", "Què és normal sentir, què ajuda i quan demanar ajuda en moments difícils: una ruptura, perdre la feina, l'assetjament, migrar, la jubilació, una malaltia crònica i més.", body, "situacions.html")))
+write("situacions.html", with_scripts(page("situacions.html", f"Situacions difícils de la vida i com afrontar-les | {NAME}", "Què és normal sentir, què ajuda i quan demanar ajuda en moments difícils: una ruptura, perdre la feina, l'assetjament, la violència masclista, un dol per suïcidi, el joc i més.", body, "situacions.html")))
 
 # ---------- Centres a prop teu (js/data/centres.js, generat per scripts/centres-salut.py) ----------
 _cd = open(os.path.join(OUT, "js", "data", "centres.js"), encoding="utf-8").read()
@@ -1328,6 +1335,7 @@ body = f'''
   <p class="crumbs"><a href="ajuda.html">← Trobar ajuda</a></p>
   <span class="eyebrow">Per a moments de crisi</span><h1>El meu pla de seguretat</h1>
   <p class="lead muted">Escriu ara, amb calma, què et pot ajudar si arriba un moment molt difícil. Quan costa pensar, tenir-ho escrit ajuda.</p>
+  <p class="facil-link"><a href="pla-seguretat-facil.html"><span aria-hidden="true">📖</span> Versió fàcil de llegir</a></p>
 </div></section>
 <section style="padding-top:10px"><div class="container narrow">
   <div class="notice warn" role="alert"><strong>Si estàs en perill ara, no omplis el pla</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h).</div>
@@ -1378,6 +1386,173 @@ body = f'''
   {review_note()}
 </div></section>'''
 write("pla-seguretat.html", with_scripts(page("pla-seguretat.html", f"El meu pla de seguretat per a moments de crisi | {NAME}", "Prepara, en un moment de calma, què fer si arriba una crisi: senyals d'alerta, coses que t'ajuden, persones i telèfons. Es guarda només al teu dispositiu.", body, "ajuda.html"), ["js/seguretat.js"]))
+
+# ---------- Fàcil de llegir: «Trobar ajuda», «Calma't ara» i el pla de seguretat ----------
+# Esborranys en llenguatge fàcil (frases curtes, una idea per frase). No porten el logotip de Lectura Fàcil:
+# per fer-lo servir, cal la validació de persones expertes i de persones lectores.
+def facil_note(full, name):
+    return (f'<div class="notice soft facil-note"><strong>Sobre aquesta pàgina</strong>Hem escrit aquesta pàgina perquè sigui fàcil de llegir. '
+            f'Encara l\'han de revisar persones expertes en lectura fàcil. La versió completa és <a href="{full}">{name}</a>.</div>')
+
+
+def facil_hero(full, name, h1, lead):
+    return (f'<section class="page-hero"><div class="container narrow">\n'
+            f'  <p class="crumbs"><a href="{full}">← Versió completa: {name}</a></p>\n'
+            f'  <span class="eyebrow">Fàcil de llegir</span><h1>{h1}</h1>\n'
+            f'  <p class="lead">{lead}</p>\n</div></section>')
+
+
+def tel_box(num, href, lines, blue=True):
+    return (f'<div class="fl-box"><p><a class="tel{" blue" if blue else ""}" href="{href}">{num}</a></p>'
+            + "".join(f"<p>{x}</p>" for x in lines) + "</div>")
+
+
+body = f'''
+{facil_hero("ajuda.html", "Trobar ajuda", "Trobar ajuda", "Aquí trobaràs telèfons per demanar ajuda.")}
+<section style="padding-top:10px"><div class="container narrow facil">
+  <div class="notice warn" role="alert"><strong>Estàs en perill ara?</strong>Truca al <a href="tel:112">112</a>.</div>
+
+  <h2 id="perill">Si estàs en perill</h2>
+  {tel_box("112", "tel:112", ["El 112 és el telèfon d'emergències.", "Truca si tu o una altra persona esteu en perill."], False)}
+  {tel_box("024", "tel:024", ["Truca al 024 si penses a treure't la vida o a fer-te mal.", "També hi pot trucar la teva família.", "És gratis.", "Contesten de dia i de nit, tots els dies."], False)}
+
+  <h2 id="parlar">Si vols parlar amb algú</h2>
+  {tel_box("717 003 717", "tel:717003717", ["És el Telèfon de l'Esperança.", "Hi pots trucar si et sents molt malament.", "És gratis.", "Contesten de dia i de nit."])}
+  {tel_box("061", "tel:061", ["És Salut Respon.", "T'ajuden si tens dubtes de salut.", "Contesten de dia i de nit."])}
+
+  <h2 id="joves">Per a nens, nenes i joves</h2>
+  {tel_box("900 20 20 10", "tel:900202010", ["És la Fundació ANAR.", "És per a nens, nenes i joves de menys de 18 anys.", "És gratis.", "Contesten de dia i de nit."])}
+  {tel_box("116 111", "tel:116111", ["És Infància Respon.", "Truca si algú et fa mal o et maltracta.", "És gratis.", "Contesten de dia i de nit."])}
+
+  <h2 id="dones">Si ets una dona i et fan mal</h2>
+  <div class="fl-box"><p><a class="tel blue" href="tel:900900120">900 900 120</a> o <a class="tel blue" href="tel:016">016</a></p>
+    <p>Truca si ets una dona i algú et fa mal, et controla o et fa por.</p>
+    <p>Moltes vegades és la parella o l'exparella.</p>
+    <p>Són gratis.</p>
+    <p>Contesten de dia i de nit.</p>
+    <p>El 016 no surt a la factura del telèfon.</p></div>
+
+  <h2 id="metge">Per anar al metge</h2>
+  <p>Pots anar al teu CAP.</p>
+  <p>El CAP és el centre de salut del teu barri o del teu poble.</p>
+  <p>Demana hora amb el metge o la metgessa de família.</p>
+  <p>Explica-li com et sents.</p>
+  <p>El metge et pot enviar a un psicòleg.</p>
+  <p><a class="btn btn-outline" href="trobar-centres.html">Busca el teu CAP</a></p>
+
+  <h2 id="trucar">Quan truques</h2>
+  <p>Pots dir: «No estic bé. Necessito ajuda.»</p>
+  <p>No cal que ho expliquis tot.</p>
+  <p>T'escoltaran i t'ajudaran.</p>
+
+  <h2 id="mes">Més coses que t'ajuden</h2>
+  <p><a href="calma-facil.html">Calma't ara</a>: passos per calmar-te.</p>
+  <p><a href="pla-seguretat-facil.html">El meu pla de seguretat</a>: què faràs si et trobes molt malament.</p>
+
+  {facil_note("ajuda.html", "Trobar ajuda")}
+</div></section>'''
+write("ajuda-facil.html", with_scripts(page("ajuda-facil.html", f"Trobar ajuda, fàcil de llegir | {NAME}", "Telèfons per demanar ajuda, explicats de manera fàcil: 112, 024, Telèfon de l'Esperança, telèfons per a joves i per a dones, i el CAP.", body, "ajuda.html")))
+
+body = f'''
+{facil_hero("calma.html", "Calma't ara", "Calma't ara", "Fes aquests passos si estàs molt nerviós o nerviosa, o si tens molta por.")}
+<section style="padding-top:10px"><div class="container narrow facil">
+  <div class="notice warn" role="alert"><strong>Et vols fer mal?</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a>.</div>
+
+  <h2 id="seu">1. Seu</h2>
+  <p>Busca un lloc tranquil.</p>
+  <p>Seu, si pots.</p>
+
+  <h2 id="respira">2. Respira a poc a poc</h2>
+  <p>Agafa aire pel nas.</p>
+  <p>Compta fins a 4: 1, 2, 3, 4.</p>
+  <p>Treu l'aire a poc a poc.</p>
+  <p>Compta fins a 6: 1, 2, 3, 4, 5, 6.</p>
+  <p>Fes-ho 5 vegades.</p>
+  <p><a href="calma.html#respira">Aquí tens un cercle que t'ajuda a respirar.</a></p>
+
+  <h2 id="mira">3. Mira al teu voltant</h2>
+  <p>Digues 5 coses que veus.</p>
+  <p>Per exemple: una taula, una finestra, una planta.</p>
+  <p>Toca alguna cosa.</p>
+  <p>És freda o calenta? És tova o dura?</p>
+
+  <h2 id="recorda">4. Recorda</h2>
+  <p>El que sents és ansietat.</p>
+  <p>L'ansietat és una por molt forta.</p>
+  <p>És molt desagradable.</p>
+  <p>Però baixarà.</p>
+
+  <h2 id="si-no-millora">5. Si no millores</h2>
+  <p>Truca a una persona de confiança.</p>
+  <p>Si vols parlar amb algú, truca al <a href="tel:024">024</a> o al <a href="tel:717003717">717 003 717</a>.</p>
+  <p>Truca al <a href="tel:112">112</a> si:</p>
+  <ul class="fl">
+    <li>Tens un dolor fort al pit o al braç.</li>
+    <li>És la primera vegada que et passa.</li>
+    <li>No millores.</li>
+  </ul>
+  <p>Si tens un <a href="pla-seguretat-facil.html">pla de seguretat</a>, mira'l.</p>
+  <p><a class="btn btn-outline" href="ajuda-facil.html">Telèfons per demanar ajuda</a></p>
+
+  {facil_note("calma.html", "Calma't ara")}
+</div></section>'''
+write("calma-facil.html", with_scripts(page("calma-facil.html", f"Calma't ara, fàcil de llegir | {NAME}", "Passos fàcils per calmar-te si estàs molt nerviós o nerviosa: seure, respirar a poc a poc, mirar al voltant i a qui trucar.", body, "calma.html")))
+
+body = f'''
+{facil_hero("pla-seguretat.html", "El meu pla de seguretat", "El meu pla de seguretat", "Un pla de seguretat diu què faràs si et trobes molt malament.")}
+<section style="padding-top:10px"><div class="container narrow facil">
+  <div class="notice warn" role="alert"><strong>Estàs en perill ara?</strong>No omplis el pla. Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a>.</div>
+  <div class="notice soft"><strong>Com funciona</strong>
+    <p>Omple el pla quan estiguis tranquil o tranquil·la.</p>
+    <p>Si pots, fes-lo amb una persona de confiança o amb el teu psicòleg.</p>
+    <p>El pla es guarda només en aquest mòbil o ordinador.</p>
+    <p>No l'enviem a ningú.</p>
+    <p>És el mateix pla que el de la versió completa.</p></div>
+
+  <div class="card ps-view" id="ps-view" hidden>
+    <h2 id="ps-view-h">El meu pla</h2>
+    <p class="muted" id="ps-date"></p>
+    <div id="ps-out"></div>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="ps-print">Imprimir</button><button class="btn btn-outline" type="button" id="ps-txt">Guardar en un fitxer</button><button class="btn btn-outline" type="button" id="ps-edit">Canviar el pla</button></div>
+  </div>
+
+  <div id="ps-editor">
+  <h2 id="ps-form-h">Escriu el teu pla</h2>
+  <p>Escriu una idea a cada línia.</p>
+  <p>No cal que ho omplis tot.</p>
+  <form id="ps-form" class="ps-form" novalidate>
+    {ps_text("warn", 1, "Com sé que començo a estar malament?", "Pensa què notes quan comences a estar malament.", "Per exemple: no dormo, no vull veure ningú")}
+    {ps_text("cope", 2, "Què puc fer jo per calmar-me?", "Coses que pots fer tu sol o sola.", "Per exemple: respirar a poc a poc, caminar, escoltar música")}
+    <p class="ps-tip">Idees: <a href="calma-facil.html">Calma't ara</a>.</p>
+    {ps_text("places", 3, "On puc anar o amb qui puc estar per distreure'm?", "No cal que expliquis com estàs.", "Per exemple: anar a la plaça, fer un cafè amb un amic")}
+    <fieldset class="ps-step"><legend class="ps-q"><span class="ps-n" aria-hidden="true">4</span> A qui puc demanar ajuda?</legend>
+      <p class="muted">Persones de confiança. Escriu el nom i el telèfon.</p>
+      <div id="ps-people">{ps_rows("people", 3, "Persona")}</div>
+    </fieldset>
+    <fieldset class="ps-step"><legend class="ps-q"><span class="ps-n" aria-hidden="true">5</span> Quins professionals em poden ajudar?</legend>
+      <p class="muted">Aquests telèfons sempre hi són:</p>
+      <ul class="ps-fixed"><li><a href="tel:112">112</a> Emergències</li><li><a href="tel:024">024</a> Si penses a treure't la vida. És gratis, de dia i de nit.</li><li><a href="tel:061">061</a> Dubtes de salut, de dia i de nit.</li></ul>
+      <p class="muted">Escriu també el teu metge o el teu psicòleg:</p>
+      <div id="ps-pros">{ps_rows("pros", 2, "Professional")}</div>
+    </fieldset>
+    {ps_text("safe", 6, "Com puc estar més segur o segura?", "Què pots apartar perquè no et puguis fer mal.", "Per exemple: demanar a algú que em guardi les medicines")}
+    {ps_text("why", 7, "Què és important per a mi?", "Persones, animals o coses que estimes.", "Per exemple: la meva filla, el meu gos")}
+    <p class="muted" id="ps-status" aria-live="polite"></p>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="ps-done">Ja està: veure el meu pla</button><button class="btn btn-outline" type="button" id="ps-wipe">Esborrar el pla</button></div>
+  </form>
+  </div>
+
+  <h2 id="ps-us">Com fer-lo servir</h2>
+  <p>Quan notis que comences a estar malament, mira el pla.</p>
+  <p>Fes els passos per ordre: 1, 2, 3...</p>
+  <p>Si un pas no t'ajuda, passa al següent.</p>
+  <p>Si estàs en perill, truca al <a href="tel:112">112</a>.</p>
+  <p>Imprimeix el pla o fes-hi una foto.</p>
+  <p>Dona'n una còpia a una persona de confiança.</p>
+
+  {facil_note("pla-seguretat.html", "El meu pla de seguretat")}
+</div></section>'''
+write("pla-seguretat-facil.html", with_scripts(page("pla-seguretat-facil.html", f"El meu pla de seguretat, fàcil de llegir | {NAME}", "Un pla de seguretat explicat de manera fàcil: què faràs i a qui trucaràs si et trobes molt malament. Es guarda només al teu dispositiu.", body, "ajuda.html"), ["js/seguretat.js"]))
 
 # ---------- Declaració d'accessibilitat ----------
 body = f'''
@@ -1679,7 +1854,7 @@ manifest = {"name": NAME, "short_name": NAME, "lang": "ca", "dir": "ltr",
                       {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 _write("manifest.webmanifest", json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
 
-OFFLINE_PAGES = ["index.html", "calma.html", "ajuda.html", "professional.html"]
+OFFLINE_PAGES = ["index.html", "calma.html", "calma-facil.html", "ajuda.html", "professional.html"]
 CORE_ASSETS = ["css/style.css", "js/i18n.js", "js/main.js", "js/lectura.js", "js/sortida.js", "js/veu.js", "js/calma.js", "js/lang/es.js", "js/lang/en.js"]
 precache = [i18n.prefix(l) + p for l in i18n.LANGS for p in OFFLINE_PAGES]
 precache += [f"{a}?v={file_hash(a)}" for a in CORE_ASSETS]

@@ -639,7 +639,7 @@ e0597e	Informació clara i propera per a adolescents i joves.
 2525cc	Per a familiars
 e932c9	Com acompanyar algú que ho passa malament, i cuidar-te tu també.
 c54edc	Si estàs passant per...
-b47f8e	<a#0><span#1>💔</span> Una ruptura</a><a#2><span#3>💼</span> Perdre la feina</a><a#4><span#5>📝</span> Els exàmens</a><a#6><span#7>🍼</span> Tenir un fill</a><a#8><span#9>🫂</span> La solitud</a><a#10><span#11>🧡</span> Cuidar algú</a><a#12><span#13>🛡️</span> L'assetjament</a><a#14><span#15>🧳</span> Migrar</a><a#16><span#17>🌅</span> La jubilació</a><a#18><span#19>🩺</span> Una malaltia crònica</a><a#20>Totes les situacions →</a>
+ee70a1	<a#0><span#1>💔</span> Una ruptura</a><a#2><span#3>💼</span> Perdre la feina</a><a#4><span#5>📝</span> Els exàmens</a><a#6><span#7>🫂</span> La solitud</a><a#8><span#9>🧡</span> Cuidar algú</a><a#10><span#11>🛡️</span> L'assetjament</a><a#12><span#13>💜</span> La violència masclista</a><a#14><span#15>🎲</span> El joc i les pantalles</a><a#16>Totes les situacions →</a>
 d6c88d	També pots <a#0>cercar a tot el web</a> o consultar l'<a#1>índex alfabètic</a>.
 ef8219	Eines d'autoajuda: respiració i grounding | Psicòleg
 74fb96	Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.
@@ -712,6 +712,7 @@ c003ed	<a#0>Obrir</a>
 6624a3	Calma't ara: respiració i passos per a l'angoixa | Psicòleg
 b720f0	Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.
 a1d28d	Si t'estàs angoixant o tens un atac de pànic, segueix aquests passos al teu ritme.
+f85df9	<a#0><span#1>📖</span> Versió fàcil de llegir</a>
 cefb7b	<strong>Si estàs en perill o penses a fer-te mal</strong>Truca ara al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h).
 db5f5c	<strong>Ara no tens connexió</strong>Aquesta pàgina, la portada i «Trobar ajuda» funcionen igualment, i els telèfons també.
 51a8c2	1. Respira amb mi
@@ -1407,6 +1408,11 @@ b28d39	<a#0>Quan et sents sol/a</a>
 c845b9	<a#0>Quan has deixat el teu país</a>
 999f6a	<a#0>Quan et jubiles</a>
 e8483a	<a#0>Quan tens una malaltia crònica</a>
+274156	<a#0>Quan has perdut algú per suïcidi</a>
+eae3d8	<a#0>Quan perds un embaràs o un nadó</a>
+41115d	<a#0>Quan pateixes violència masclista</a>
+5d06ff	<a#0>Ser LGBTI+ i cuidar la salut mental</a>
+2d847c	<a#0>Quan el joc o les pantalles es fan un problema</a>
 fda1c6	<a#0>NHS: Maintaining healthy relationships and mental wellbeing</a> <span#1>(en anglès)</span>
 2d8bd8	<a#0>Ministeri d'Igualtat: 016, atenció a les víctimes de violència contra les dones</a> <span#1>(en castellà)</span>
 24690c	<a#0>OMS: Doing What Matters in Times of Stress (guia il·lustrada)</a> <span#1>(en anglès)</span>
@@ -1635,8 +1641,156 @@ f04da0	La preocupació per la malaltia no et deixa dormir ni pensar en res més.
 b2132d	<a#0>NHS Every Mind Matters: Health issues</a> <span#1>(en anglès)</span>
 9230ea	<a#0>Mental Health Foundation: Long-term physical conditions and mental health</a> <span#1>(en anglès)</span>
 923f0a	<a#0>Canal Salut: Programa Pacient Expert Catalunya</a> <span#1>(en català)</span>
+dcbc45	Dol per suïcidi: suport per a familiars i amics | Psicòleg
+1043e4	Perdre algú per suïcidi: què és normal sentir, què t'ajuda, com parlar-ne amb els infants i on trobar suport.
+ba773e	🕯️ Quan has perdut algú per suïcidi
+6a3beb	La mort per suïcidi d'una persona estimada és un cop molt fort. No hi ha una manera correcta de viure-ho, i no ho has de passar sol/a.
+648c92	Xoc, incredulitat i la pregunta «per què?» una vegada i una altra.
+01eaf2	Culpa, i pensar què hauries pogut fer diferent. No és culpa teva.
+44a43a	Ràbia, també cap a la persona que ha mort, i després sentir-te malament per haver-la sentit.
+b9f6c9	Imatges o records que tornen sense voler, sobretot si vas trobar la persona.
+2a3a5e	Vergonya o ganes d'amagar com va morir, i notar que la gent no sap què dir-te.
+4490ef	Són reaccions habituals en un dol per suïcidi. El dol no segueix cap calendari, i pot passar molt de temps abans que pesi menys.
+4d599c	Parla de la persona i de com va morir amb qui et faci sentir segur/a. Posar-hi paraules ajuda, i no cal amagar la paraula «suïcidi».
+26c494	Accepta ajuda pràctica: menjars, tràmits, cuidar els infants. Hi pot haver tràmits policials i judicials que fan aquells dies encara més durs: pots demanar que t'expliquin cada pas.
+094d98	Als infants i adolescents, explica'ls la veritat amb paraules adaptades a l'edat, i deixa'ls fer preguntes. Assabentar-se'n per una altra via els fa més mal.
+4a6e0b	Prepara't per a les dates difícils, com aniversaris i festes: decideix amb qui les vols passar i què t'ajudarà.
+1d95f1	Cuida el son, el menjar i una mica de moviment. Evita l'alcohol per adormir el dolor.
+3dc9ab	Els grups de suport amb altres supervivents, persones que també han perdut algú per suïcidi, ajuden molta gent a sentir-se menys sola.
+41753a	Passen els mesos i el dolor no afluixa, o cada cop estàs pitjor.
+b3035c	Les imatges o els records et desperten a la nit o t'envaeixen durant el dia.
+747be6	No pots fer la feina, estudiar o cuidar-te, o beus més per aguantar.
+34514e	Tu també penses en morir o en fer-te mal. Pot passar després d'un suïcidi, i té ajuda.
+50b746	<strong>Si tu també penses en el suïcidi</strong>Truca al <a#0>024</a>: és gratuït, funciona 24 h i també atén familiars i persones properes. Si hi ha perill ara, truca al <a#1>112</a>.
+11b2e6	<strong>Línia 024:</strong> per a qualsevol persona amb pensaments de suïcidi, i també per als seus familiars i persones properes. Gratuïta, 24 h.
+50a406	<strong>Després del Suïcidi – Associació de Supervivents (DSAS):</strong> entitat feta per supervivents, amb grups de suport conduïts per persones que ja han fet aquest dol. Informació a <a#0>dsas.org</a>.
+fe4731	<strong>Telèfon de l'Esperança:</strong> <a#0>717 003 717</a> (24 h), per parlar amb algú.
+e01443	Parla-ho amb el teu metge de família: et pot derivar a un psicòleg o al centre de salut mental. A <a#0>Centres a prop teu</a> trobaràs el teu CAP.
+232239	<a#0>Autolesions i pensaments suïcides</a>
+b05ec3	<a#0>Govern del Regne Unit: Help is at Hand, suport després d'una mort per suïcidi</a> <span#1>(en anglès)</span>
+29dd6e	<a#0>DSAS: Després del Suïcidi – Associació de Supervivents</a> <span#1>(en català)</span>
+b3c044	<a#0>Ministeri de Sanitat: Línia 024 d'atenció a la conducta suïcida</a> <span#1>(en castellà)</span>
+9c7707	Perdre un embaràs o un nadó: el dol perinatal | Psicòleg
+e7b087	Després d'un avortament espontani, una mort perinatal o una interrupció per motius mèdics: què és normal sentir, què ajuda i on trobar suport.
+fc88c0	🤍 Quan perds un embaràs o un nadó
+476f05	Perdre un embaràs, sigui quina sigui la setmana, pot ser perdre un fill i un futur que ja imaginaves. Cada persona ho viu a la seva manera, i el dol és real encara que l'entorn no sempre el reconegui.
+d0ed41	Tristesa profunda, sensació de buit o plor que arriba sense avisar.
+0bda22	Culpa, i preguntar-te si podies haver fet alguna cosa. Sovint la causa és un problema en com es desenvolupava l'embaràs, no res que hagis fet.
+35b9ca	Dolor en veure embarassades o nadons.
+f9fb38	Por davant d'un embaràs nou.
+3cf51e	Que la parella també faci el dol, però d'una altra manera o en un altre moment.
+e18535	Són reaccions habituals després d'una pèrdua. El dol perinatal no té calendari, i amb temps i suport sol anar pesant menys.
+7a800a	Pren-te el temps que necessitis. El cos també s'ha de recuperar: segueix les indicacions de la llevadora o del metge.
+3e12e9	Si la pèrdua és més avançada, pots decidir si vols veure el nadó, posar-li nom o guardar-ne records, com una ecografia o una foto. No hi ha decisions correctes ni equivocades.
+b42324	Demana que t'expliquin què ha passat i què pot significar per a un altre embaràs, si en vols un.
+7fa480	Digues a l'entorn què necessites. Frases com «ja en tindreu un altre» fan mal encara que es diguin amb bona intenció, i ho pots dir.
+9fcc80	Parleu-ne en parella, respectant que cadascú ho viu al seu ritme.
+e4ca53	Busca altres famílies que hagin passat per una pèrdua: els grups de suport de les associacions ajuden a no sentir-se sol/a.
+212f1d	Passen les setmanes i la tristesa o l'angoixa no afluixen.
+e539cb	Les imatges del que va passar tornen sense voler, tens malsons o evites tot el que t'ho recorda.
+31a04f	En un embaràs nou, l'angoixa no et deixa viure'l.
+754ebe	Et costa fer la vida de cada dia, o penses que la vida no té sentit.
+18ab38	<strong>Si tens símptomes físics forts</strong>Si sagnes molt, tens un dolor fort a la panxa o a l'espatlla, o et mareges o et desmaies, truca al <a#0>112</a>. Per a dubtes sobre la recuperació, truca al <a#1>061</a> o a la teva llevadora.
+df18e3	<strong>La teva llevadora o l'<a#0>ASSIR</a></strong> (atenció a la salut sexual i reproductiva) i el teu metge de família: t'acompanyen en la recuperació i et poden derivar a un psicòleg. A <a#1>Centres a prop teu</a> trobaràs el teu CAP.
+ec49b6	<strong>Petits amb Llum:</strong> associació de famílies que han perdut un fill durant l'embaràs o després del part. Ofereix suport i informació a <a#0>petitsambllum.org</a>.
+a07997	<strong>Umamanita:</strong> associació de suport en la mort i el dol perinatal, amb informació per a famílies a <a#0>umamanita.es</a> (en castellà).
+115d8c	<a#0>NHS: Miscarriage</a> <span#1>(en anglès)</span>
+183cd7	<a#0>Departament de Salut: Guia d'acompanyament en el dol perinatal (per a professionals)</a> <span#1>(en català)</span>
+c2a309	<a#0>Petits amb Llum</a> <span#1>(en català)</span>
+c2bca5	<a#0>Umamanita: Apoyo en la muerte y el duelo perinatal</a> <span#1>(en castellà)</span>
+d7b7fb	Violència masclista: reconèixer-la i demanar ajuda | Psicòleg
+acf80f	Si et controlen, t'humilien, t'amenacen o et fan mal pel fet de ser dona: com reconèixer la violència masclista i on demanar ajuda, les 24 hores.
+857542	💜 Quan pateixes violència masclista
+cc60ab	La violència masclista no és només que et peguin. També és controlar-te, humiliar-te, aïllar-te, amenaçar-te, obligar-te a fer coses sexuals o controlar els teus diners. No és culpa teva, i hi ha ajuda gratuïta i confidencial.
+668114	Confusió, i dubtar de tu mateixa: «potser exagero».
+abcc52	Culpa o vergonya, com si ho haguessis provocat. La responsabilitat és sempre de qui exerceix la violència.
+f8672c	Por, i estar sempre en alerta per no provocar una reacció.
+cec3e2	Sentiments barrejats: estimar la persona i alhora tenir-li por.
+ecd104	Angoixa, tristesa, mal de cap o d'estómac, i dormir malament.
+34c796	Són reaccions habituals davant d'una situació que no és normal. Pots trucar només per informar-te i decidir després, al teu ritme.
+824300	Parla-ho amb algú de confiança i, si pots, pacteu una paraula o un senyal per demanar ajuda.
+09ecdd	Truca al 900 900 120 o al 016 per informar-te, encara que no sàpigues què vols fer. Són gratuïts i confidencials.
+e939bd	Guarda en un lloc segur, o amb algú de confiança, els documents importants, una mica de diners, unes claus i els telèfons que necessitis.
+23b961	Si ho pots fer sense risc, guarda'n proves: missatges, fotos de les lesions, informes mèdics i dates.
+1211dd	Protegeix el mòbil: canvia les contrasenyes, revisa quines aplicacions comparteixen la teva ubicació i esborra les trucades i les pàgines que no vulguis que es vegin.
+0e8b1b	Si algú pot veure la pantalla, fes servir el botó «Sortida ràpida» d'aquesta pàgina, o prem Esc dues vegades.
+ddce16	Tens por de la teva parella o exparella, o de com reaccionarà.
+3ae7f9	Et controla el mòbil, els diners, la roba o amb qui et veus.
+84c200	T'aïlla de la família o de les amistats.
+6ba15d	T'ha empès, pegat o obligat a fer alguna cosa que no volies, encara que hagi estat una sola vegada.
+f8ddb5	<strong>Si ara estàs en perill</strong>Truca al <a#0>112</a>. Per parlar-ne a qualsevol hora: <a#1>900 900 120</a> o <a#2>016</a>, gratuïts i confidencials.
+4c5424	<strong>Línia d'atenció a les dones en situació de violència:</strong> <a#0>900 900 120</a>, de la Generalitat. Gratuïta, confidencial i 24 h tots els dies, també per correu electrònic. Atén qualsevol forma de violència contra les dones.
+43fe47	<strong>016:</strong> servei estatal d'informació i atenció, gratuït i 24 h. No surt a la factura, però pot quedar al registre del telèfon.
+ef7174	<strong>SIAD i SIE:</strong> els serveis d'informació i atenció a les dones (SIAD) del teu ajuntament o consell comarcal t'informen i t'orienten. Els serveis d'intervenció especialitzada (SIE) ofereixen atenció gratuïta per recuperar-se, a les dones i també als seus fills i filles.
+149ed2	<strong>Mossos d'Esquadra:</strong> si vols denunciar, a qualsevol comissaria. Si hi ha perill, al 112.
+23b21a	Per refer-te, també pots parlar amb el teu metge de família o amb un psicòleg. A <a#0>Centres a prop teu</a> trobaràs el teu CAP.
+2b007d	<a#0>TEPT complex</a>
+ff83c2	<a#0>Interior: Serveis i recursos d'atenció en violència masclista</a> <span#1>(en català)</span>
+30fc4f	<a#0>Departament d'Igualtat i Feminisme: Davant les violències masclistes, actuem</a> <span#1>(en català)</span>
+33735c	<a#0>OMS: Violence against women (fitxa informativa)</a> <span#1>(en anglès)</span>
+679758	Persones LGBTI+: salut mental, discriminació i suport | Psicòleg
+6040ac	Ser lesbiana, gai, bisexual, trans, intersexual o no binari no és un trastorn. Com afecten el rebuig i la discriminació, què ajuda i on trobar suport.
+53cdb9	🌈 Ser LGBTI+ i cuidar la salut mental
+a9c188	Ser LGBTI+ no és cap problema de salut mental. El que sí que pot fer mal és el rebuig, la discriminació o haver d'amagar qui ets.
+af31b8	Por del rebuig en explicar-ho a la família, a les amistats o a la feina.
+5af7ba	Cansament d'amagar-te o d'estar sempre pendent de com reaccionarà la gent.
+629b79	Tristesa, ràbia o por després de comentaris, burles o agressions.
+bb7354	Dubtes sobre la teva orientació o identitat. És normal, i no cal tenir-ho tot clar.
+14c39c	Són reaccions comprensibles davant del rebuig o la discriminació. No vénen de ser LGBTI+, sinó de com et tracten.
+01c7ed	Busca persones i espais on puguis ser tu: amistats, col·lectius o grups de joves LGBTI+.
+891ed4	Explica-ho quan i a qui vulguis, al teu ritme. Si tens por d'una mala reacció a casa, pensa abans en qui et pots recolzar.
+78df46	Si vas a un psicòleg, ha de respectar la teva orientació i la teva identitat. Ho pots preguntar abans de començar.
+f11eb6	Desconfia de qualsevol «teràpia» que vulgui canviar la teva orientació o identitat: fan mal i la llei les prohibeix a tot l'Estat.
+47d21a	Si pateixes discriminació o una agressió LGBTI-fòbica, guarda'n proves i explica-ho a un servei SAI: t'assessoren i t'acompanyen.
+087c64	Cuida el son, el moviment i les coses que t'agraden. Si l'angoixa és forta, prova la <a#0>respiració guiada</a>.
+7b35ff	Fa setmanes que estàs trist/a, angoixat/ada o sense ganes de res.
+a86dfb	Et fas mal, o beus o consumeixes per aguantar.
+34b53f	A casa t'han rebutjat o tens por de quedar-te sense lloc on viure.
+b3d7b7	Penses que la vida no té sentit.
+c660ec	<strong>Si t'agredeixen o t'amenacen</strong>Si hi ha perill ara, truca al <a#0>112</a>. Si ets menor d'edat i et maltracten, també pots trucar al <a#1>116 111</a> (Infància Respon, gratuït, 24 h).
+d2ca47	<strong>Xarxa SAI LGBTI:</strong> més de cent punts d'atenció arreu de Catalunya que informen, acompanyen i assessoren davant la discriminació. Busca el més proper a la <a#0>llista de la Xarxa SAI</a>.
+230855	<strong>Trànsit (Institut Català de la Salut):</strong> servei públic de salut per a persones trans i no binàries, amb vuit punts a Catalunya. S'hi accedeix per correu electrònic, sense derivació. Informació a la <a#0>web de l'ICS</a>.
+99d771	<strong>Línia 024:</strong> si tens pensaments de suïcidi. Gratuïta, 24 h.
+137dd9	Per parlar del que sents, el teu metge de família o un psicòleg. A <a#0>Centres a prop teu</a> trobaràs el teu CAP.
+17133b	<a#0>NHS: Mental health support if you're lesbian, gay, bisexual or trans (LGBTQ+)</a> <span#1>(en anglès)</span>
+35ceb7	<a#0>Departament d'Igualtat i Feminisme: LGBTI+</a> <span#1>(en català)</span>
+567e6a	<a#0>Institut Català de la Salut: Unitat de Trànsit</a> <span#1>(en català)</span>
+d16255	<a#0>BOE: Llei 4/2023, article 17 (prohibició de les teràpies de conversió)</a> <span#1>(en castellà)</span>
+3fff2d	Apostes, videojocs i pantalles: quan és un problema | Psicòleg
+fe5414	Apostes, videojocs o mòbil: senyals que s'ha convertit en un problema, què pots fer tu o la família i on trobar ajuda.
+2e5c96	🎲 Quan el joc o les pantalles es fan un problema
+fa26f1	Jugar o fer servir pantalles no és dolent en si. Passa a ser un problema quan perds el control, quan ocupa el lloc d'altres coses importants o quan continues malgrat el mal que et fa.
+c5de1e	Vergonya o culpa pels diners o el temps perduts, i ganes d'amagar-ho.
+daa5b7	Ganes de tornar a jugar per recuperar el que has perdut.
+ee0807	Nervis o mal humor quan no pots jugar o connectar-te.
+02a915	Si ets familiar: ràbia, por o desconfiança, i no saber què fer.
+ebcd98	Són reaccions habituals, i el problema té tractament. Com més aviat demanis ajuda, més fàcil serà.
+ae4901	Posa't límits clars de diners i de temps abans de començar, i apunta el que gastes.
+2f1eff	Si apostes, pots demanar l'autoprohibició: a Catalunya, per als casinos, els bingos i els salons de joc; a tot l'Estat, també per al joc en línia (més avall t'expliquem on).
+e8704f	Treu les aplicacions d'apostes del mòbil i, si cal, deixa durant un temps el control dels diners a algú de confiança.
+25068f	Amb les pantalles, deixa el mòbil fora de l'habitació a la nit, i fes sense pantalles els àpats i l'última estona abans de dormir.
+f0ab60	Omple el temps amb altres coses que t'agradin, sobretot amb gent i a l'aire lliure.
+993162	Si ets familiar, parla-ne amb calma en un bon moment, sense encobrir-ho ni deixar-li diners: segons Canal Salut, això fa que el problema continuï. Busca ajuda també per a tu.
+a75b4d	Apostes més del que volies, o tornes a jugar per recuperar el que has perdut.
+465b4a	Menteixes sobre el que jugues o gastes, o has demanat diners per jugar.
+0176b4	Deixes de dormir, d'estudiar, de treballar o de veure gent per jugar o estar connectat/ada.
+8c6e1e	Ho has intentat deixar o reduir i no pots.
+425b48	<strong>Si els deutes o el joc et fan pensar en morir</strong>Truca al <a#0>024</a> (gratuït, 24 h). Si hi ha perill ara, truca al <a#1>112</a>.
+840229	<strong>Línia Verda:</strong> <a#0>900 900 540</a>, gratuïta i 24 h tots els dies. Atén consultes sobre el joc i les pantalles, i també sobre drogues, de la persona afectada o de la família.
+20a9aa	<strong>Metge de família:</strong> et pot derivar a una unitat especialitzada en joc patològic i altres addiccions comportamentals. A <a#0>Centres a prop teu</a> trobaràs el teu CAP.
+63988e	<strong>Autoprohibició:</strong> el registre català per als casinos, els bingos i els salons de joc s'explica a la pàgina <a#0>On adreçar-vos</a> de Canal Salut. Per a tot l'Estat i el joc en línia hi ha el <a#1>RGIAJ</a>.
+e021a5	<strong>Grups d'ajuda mútua:</strong> Jugadors Anònims i l'associació Fora de Joc, que també trobaràs a la mateixa pàgina de Canal Salut.
+7a6ffa	<strong>Infants i adolescents:</strong> Canal Salut té <a#0>recomanacions sobre les pantalles</a> per a famílies.
+f23247	<a#0>Addiccions i consum problemàtic</a>
+28e090	<a#0>Insomni i problemes de son</a>
+94229d	<a#0>Canal Salut: Joc patològic, on adreçar-vos</a> <span#1>(en català)</span>
+f7e2b1	<a#0>Canal Salut: Línia Verda</a> <span#1>(en català)</span>
+3cf5fa	<a#0>Canal Salut: Salut i benestar digital en la infància i l'adolescència</a> <span#1>(en català)</span>
+9544b4	<a#0>OMS: Gambling (fitxa informativa, 2024)</a> <span#1>(en anglès)</span>
+619277	<a#0>OMS: Addictive behaviours: gaming disorder</a> <span#1>(en anglès)</span>
+f5d627	<a#0>Dirección General de Ordenación del Juego: RGIAJ (autoprohibición)</a> <span#1>(en castellà)</span>
 6e6fae	Situacions difícils de la vida i com afrontar-les | Psicòleg
-0d51d6	Què és normal sentir, què ajuda i quan demanar ajuda en moments difícils: una ruptura, perdre la feina, l'assetjament, migrar, la jubilació, una malaltia crònica i més.
+c4a7b4	Què és normal sentir, què ajuda i quan demanar ajuda en moments difícils: una ruptura, perdre la feina, l'assetjament, la violència masclista, un dol per suïcidi, el joc i més.
 4871bc	Quan la vida et posa a prova
 d312a6	Moments difícils que pot viure qualsevol persona. Per a cada un: què és normal sentir, què t'ajuda i quan demanar ajuda.
 4d37e5	Quan s'acaba una relació
@@ -1649,6 +1803,11 @@ c98383	Quan pateixes assetjament
 42f403	Quan has deixat el teu país
 530a5a	Quan et jubiles
 87734b	Quan tens una malaltia crònica
+058eb4	Quan has perdut algú per suïcidi
+22e696	Quan perds un embaràs o un nadó
+b3387d	Quan pateixes violència masclista
+6880a6	Ser LGBTI+ i cuidar la salut mental
+f06a68	Quan el joc o les pantalles es fan un problema
 b09dfe	Has perdut algú?
 fbc177	El dol té el seu propi temps. <a#0>Llegeix la fitxa sobre el dol</a>.
 7905a9	Has viscut una situació molt dura?
@@ -1731,7 +1890,132 @@ fdf6d7	Quan notis els senyals d'alerta, segueix els passos per ordre. Si un pas 
 63a340	El pla també surt a <a#0>Les meves dades</a>, on en pots fer una còpia de seguretat o esborrar-lo.
 7fc721	Aquesta pàgina segueix els passos de la intervenció de pla de seguretat de Stanley i Brown, que les guies clíniques recomanen fer amb la persona. Els textos són nostres.
 75f7f2	<a#0>Stanley B., Brown G. K. (2012). Safety Planning Intervention: A Brief Intervention to Mitigate Suicide Risk. Cognitive and Behavioral Practice, 19(2), 256-264</a> <span#1>(en anglès)</span>
-b3c044	<a#0>Ministeri de Sanitat: Línia 024 d'atenció a la conducta suïcida</a> <span#1>(en castellà)</span>
+271f9c	Trobar ajuda, fàcil de llegir | Psicòleg
+d2c940	Telèfons per demanar ajuda, explicats de manera fàcil: 112, 024, Telèfon de l'Esperança, telèfons per a joves i per a dones, i el CAP.
+97ff7a	<a#0>← Versió completa: Trobar ajuda</a>
+9823f7	<span#0>Fàcil de llegir</span>
+51891d	Aquí trobaràs telèfons per demanar ajuda.
+e358a1	<strong>Estàs en perill ara?</strong>Truca al <a#0>112</a>.
+1e82a8	Si estàs en perill
+b6b07b	El 112 és el telèfon d'emergències.
+b51aeb	Truca si tu o una altra persona esteu en perill.
+dde2b4	Truca al 024 si penses a treure't la vida o a fer-te mal.
+6f77aa	També hi pot trucar la teva família.
+be7186	És gratis.
+e078d2	Contesten de dia i de nit, tots els dies.
+53986b	Si vols parlar amb algú
+4eb02d	És el Telèfon de l'Esperança.
+dad4ad	Hi pots trucar si et sents molt malament.
+12e499	Contesten de dia i de nit.
+589c11	És Salut Respon.
+f5532c	T'ajuden si tens dubtes de salut.
+01742d	Per a nens, nenes i joves
+dcb32e	És la Fundació ANAR.
+36ad10	És per a nens, nenes i joves de menys de 18 anys.
+c35252	És Infància Respon.
+3bc5e2	Truca si algú et fa mal o et maltracta.
+390b60	Si ets una dona i et fan mal
+1975fc	<a#0>900 900 120</a> o <a#1>016</a>
+e50ea3	Truca si ets una dona i algú et fa mal, et controla o et fa por.
+dc29c6	Moltes vegades és la parella o l'exparella.
+8f2b2a	Són gratis.
+4f0835	El 016 no surt a la factura del telèfon.
+33c141	Per anar al metge
+a30471	Pots anar al teu CAP.
+a23b54	El CAP és el centre de salut del teu barri o del teu poble.
+cbd953	Demana hora amb el metge o la metgessa de família.
+f0bb4a	Explica-li com et sents.
+bae6cf	El metge et pot enviar a un psicòleg.
+e96a72	<a#0>Busca el teu CAP</a>
+c1d55d	Quan truques
+ab4690	Pots dir: «No estic bé. Necessito ajuda.»
+706cbc	No cal que ho expliquis tot.
+f9c9d0	T'escoltaran i t'ajudaran.
+6142ed	Més coses que t'ajuden
+efbd58	<a#0>Calma't ara</a>: passos per calmar-te.
+be8306	<a#0>El meu pla de seguretat</a>: què faràs si et trobes molt malament.
+0f2717	<strong>Sobre aquesta pàgina</strong>Hem escrit aquesta pàgina perquè sigui fàcil de llegir. Encara l'han de revisar persones expertes en lectura fàcil. La versió completa és <a#0>Trobar ajuda</a>.
+10a1c1	Calma't ara, fàcil de llegir | Psicòleg
+c08d3b	Passos fàcils per calmar-te si estàs molt nerviós o nerviosa: seure, respirar a poc a poc, mirar al voltant i a qui trucar.
+77ac4b	<a#0>← Versió completa: Calma't ara</a>
+eb33b8	Fes aquests passos si estàs molt nerviós o nerviosa, o si tens molta por.
+98a4d1	<strong>Et vols fer mal?</strong>Truca al <a#0>112</a> o al <a#1>024</a>.
+6fa188	1. Seu
+443a7c	Busca un lloc tranquil.
+6f1d98	Seu, si pots.
+4294ee	2. Respira a poc a poc
+997372	Agafa aire pel nas.
+ad94e2	Compta fins a 4: 1, 2, 3, 4.
+e02c76	Treu l'aire a poc a poc.
+cfbcb4	Compta fins a 6: 1, 2, 3, 4, 5, 6.
+d1df06	Fes-ho 5 vegades.
+54e9f4	<a#0>Aquí tens un cercle que t'ajuda a respirar.</a>
+b337b5	3. Mira al teu voltant
+169bcc	Digues 5 coses que veus.
+0bbe22	Per exemple: una taula, una finestra, una planta.
+42225e	Toca alguna cosa.
+5d14d4	És freda o calenta? És tova o dura?
+13d9ec	4. Recorda
+994ab9	El que sents és ansietat.
+83bb8e	L'ansietat és una por molt forta.
+a81168	És molt desagradable.
+83deae	Però baixarà.
+4ce050	5. Si no millores
+2e0454	Truca a una persona de confiança.
+37b5fc	Si vols parlar amb algú, truca al <a#0>024</a> o al <a#1>717 003 717</a>.
+d7d447	Truca al <a#0>112</a> si:
+82f757	Tens un dolor fort al pit o al braç.
+ae2480	És la primera vegada que et passa.
+69ad63	No millores.
+483083	Si tens un <a#0>pla de seguretat</a>, mira'l.
+0ffd5b	<a#0>Telèfons per demanar ajuda</a>
+5dc840	<strong>Sobre aquesta pàgina</strong>Hem escrit aquesta pàgina perquè sigui fàcil de llegir. Encara l'han de revisar persones expertes en lectura fàcil. La versió completa és <a#0>Calma't ara</a>.
+6b8d42	El meu pla de seguretat, fàcil de llegir | Psicòleg
+528ec5	Un pla de seguretat explicat de manera fàcil: què faràs i a qui trucaràs si et trobes molt malament. Es guarda només al teu dispositiu.
+32baf8	<a#0>← Versió completa: El meu pla de seguretat</a>
+36594a	Un pla de seguretat diu què faràs si et trobes molt malament.
+36ea45	<strong>Estàs en perill ara?</strong>No omplis el pla. Truca al <a#0>112</a> o al <a#1>024</a>.
+57dd8d	<strong>Com funciona</strong>
+d68578	Omple el pla quan estiguis tranquil o tranquil·la.
+62060e	Si pots, fes-lo amb una persona de confiança o amb el teu psicòleg.
+9ada3c	El pla es guarda només en aquest mòbil o ordinador.
+3b833c	No l'enviem a ningú.
+7a0b14	És el mateix pla que el de la versió completa.
+93da89	Guardar en un fitxer
+573a65	Canviar el pla
+04e9ff	Escriu una idea a cada línia.
+c14492	No cal que ho omplis tot.
+65b663	Com sé que començo a estar malament?
+7466a2	Pensa què notes quan comences a estar malament.
+857d7e	Per exemple: no dormo, no vull veure ningú
+ad4f1d	Què puc fer jo per calmar-me?
+65dcef	Coses que pots fer tu sol o sola.
+e7dd91	Per exemple: respirar a poc a poc, caminar, escoltar música
+5868c6	Idees: <a#0>Calma't ara</a>.
+b96d30	On puc anar o amb qui puc estar per distreure'm?
+598deb	No cal que expliquis com estàs.
+c0b13d	Per exemple: anar a la plaça, fer un cafè amb un amic
+1c3308	A qui puc demanar ajuda?
+74f8ca	Persones de confiança. Escriu el nom i el telèfon.
+2a5406	Quins professionals em poden ajudar?
+484941	Aquests telèfons sempre hi són:
+a0ee48	<a#0>024</a> Si penses a treure't la vida. És gratis, de dia i de nit.
+170d27	<a#0>061</a> Dubtes de salut, de dia i de nit.
+319972	Escriu també el teu metge o el teu psicòleg:
+125d9f	Com puc estar més segur o segura?
+ce6b39	Què pots apartar perquè no et puguis fer mal.
+1cb25d	Per exemple: demanar a algú que em guardi les medicines
+01be69	Què és important per a mi?
+699a15	Persones, animals o coses que estimes.
+5e514e	Per exemple: la meva filla, el meu gos
+f14c94	Ja està: veure el meu pla
+9abf19	Quan notis que comences a estar malament, mira el pla.
+e8458d	Fes els passos per ordre: 1, 2, 3...
+2c031e	Si un pas no t'ajuda, passa al següent.
+129f60	Si estàs en perill, truca al <a#0>112</a>.
+e157c5	Imprimeix el pla o fes-hi una foto.
+64c52c	Dona'n una còpia a una persona de confiança.
+eb7d6e	<strong>Sobre aquesta pàgina</strong>Hem escrit aquesta pàgina perquè sigui fàcil de llegir. Encara l'han de revisar persones expertes en lectura fàcil. La versió completa és <a#0>El meu pla de seguretat</a>.
 94f210	Declaració d'accessibilitat | Psicòleg
 bad27e	Com fem que aquest web sigui accessible, quines limitacions té i com informar d'un problema.
 eeae0c	<span#0>Per a tothom</span>

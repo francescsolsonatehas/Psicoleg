@@ -7,7 +7,8 @@ const { ROOT, read, pages } = require('./helpers');
 
 const LANGS = ['', 'es/', 'en/'];
 const SITS = ['situacio-ruptura', 'situacio-feina', 'situacio-examens', 'situacio-maternitat', 'situacio-solitud', 'situacio-cuidar',
-  'situacio-assetjament', 'situacio-migracio', 'situacio-jubilacio', 'situacio-malaltia'];
+  'situacio-assetjament', 'situacio-migracio', 'situacio-jubilacio', 'situacio-malaltia',
+  'situacio-dol-suicidi', 'situacio-perdua-embaras', 'situacio-violencia-masclista', 'situacio-lgbti', 'situacio-joc-pantalles'];
 const ld = (h) => JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 
 test('cada situació té les seccions, fonts, ajuda urgent i crida a un professional, en tres llengües', () => {
@@ -28,10 +29,14 @@ test('cada situació té les seccions, fonts, ajuda urgent i crida a un professi
   }
 });
 
-test('el centre de situacions i la portada enllacen totes les situacions', () => {
-  for (const l of LANGS) for (const p of ['situacions.html', 'index.html']) {
-    const h = read(`${l}${p}`);
-    for (const s of SITS) assert.ok(h.includes(`href="${s}.html"`), `${l}${p}: no enllaça ${s}`);
+test('el centre de situacions enllaça totes les situacions, i la portada una selecció i «Totes les situacions»', () => {
+  const home = read('build/build.py').match(/HOME_SITS = \[([^\]]*)\]/)[1].match(/"([^"]+)"/g).map((x) => x.slice(1, -1));
+  assert.ok(home.length >= 6 && home.length <= 9, 'a la portada, entre 6 i 9 situacions');
+  for (const l of LANGS) {
+    const hub = read(`${l}situacions.html`), idx = read(`${l}index.html`);
+    for (const s of SITS) assert.ok(hub.includes(`href="${s}.html"`), `${l}situacions.html: no enllaça ${s}`);
+    for (const s of home) assert.ok(idx.includes(`class="sit-chip" href="${s}.html"`), `${l}index.html: no enllaça ${s}`);
+    assert.ok(idx.includes('class="sit-chip more" href="situacions.html"'), `${l}index.html: falta «Totes les situacions»`);
   }
 });
 
@@ -154,5 +159,43 @@ test('«Trobar ajuda»: el 116 111 és Infància Respon (a Catalunya), no l\'ANA
     const anar = h.match(/<h3>ANAR[^<]*<\/h3><p>([^<]*)<\/p>/);
     assert.ok(anar && !anar[1].includes('116'), `${l}ajuda.html: la fitxa de l'ANAR no ha de donar el 116 111`);
     assert.ok(/<h3>Infància Respon[^<]*<\/h3><p>[^<]*<\/p><\/div><a class="num blue" href="tel:116111"/.test(h), `${l}ajuda.html: falta Infància Respon amb el 116 111`);
+  }
+});
+
+test('cinc situacions noves: telèfons verificats, sortida ràpida a la violència masclista i ajuda per a familiars', () => {
+  for (const l of LANGS) {
+    const v = read(`${l}situacio-violencia-masclista.html`);
+    for (const t of ['900900120', '016', '112']) assert.ok(v.includes(`href="tel:${t}"`), `${l}violència masclista: falta el ${t}`);
+    assert.ok(v.includes('data-quick-exit'), `${l}violència masclista: cal la sortida ràpida`);
+    assert.ok(read(`${l}situacio-joc-pantalles.html`).includes('href="tel:900900540"'), `${l}joc: falta la Línia Verda`);
+    assert.ok(read(`${l}situacio-joc-pantalles.html`).includes('ordenacionjuego.es'), `${l}joc: falta l'autoprohibició del joc en línia`);
+    assert.ok(read(`${l}situacio-dol-suicidi.html`).includes('dsas.org'), `${l}dol per suïcidi: falta l'associació de supervivents`);
+    assert.ok(read(`${l}situacio-lgbti.html`).includes('xarxa-sai'), `${l}LGBTI+: falta la Xarxa SAI`);
+    assert.ok(read(`${l}situacio-perdua-embaras.html`).includes('petitsambllum.org'), `${l}pèrdua d'un embaràs: falta el suport a famílies`);
+  }
+  const phones = read('scripts/check-links.py');
+  assert.ok(phones.includes('"900900120"') && phones.includes('"900900540"'), 'els telèfons nous han de ser a la llista de verificats');
+});
+
+test('fàcil de llegir: tres pàgines en tres llengües, enllaçades amb la versió completa i amb el mateix pla de seguretat', () => {
+  const PAIRS = [['ajuda.html', 'ajuda-facil.html'], ['calma.html', 'calma-facil.html'], ['pla-seguretat.html', 'pla-seguretat-facil.html']];
+  for (const l of LANGS) for (const [full, easy] of PAIRS) {
+    const f = read(`${l}${full}`), e = read(`${l}${easy}`);
+    assert.ok(f.includes(`href="${easy}"`), `${l}${full}: no enllaça la versió fàcil`);
+    assert.ok(e.includes(`href="${full}"`), `${l}${easy}: no enllaça la versió completa`);
+    assert.ok(e.includes('class="notice soft facil-note"'), `${l}${easy}: falta l'avís que és un esborrany pendent de validar`);
+    assert.ok(e.includes('href="tel:112"'), `${l}${easy}: falta el 112`);
+  }
+  for (const l of LANGS) {
+    assert.ok(read(`${l}ajuda-facil.html`).includes('data-quick-exit'), `${l}ajuda-facil.html: cal la sortida ràpida`);
+    const ps = read(`${l}pla-seguretat-facil.html`);
+    assert.ok(ps.includes('data-quick-exit') && ps.includes('js/seguretat.js'), `${l}pla-seguretat-facil.html: sortida ràpida i el mateix script`);
+    const ids = [...read('js/seguretat.js').matchAll(/\$\('([a-z-]+)'\)/g)].map((m) => m[1]);
+    for (const id of new Set(ids)) assert.ok(ps.includes(`id="${id}"`), `${l}pla-seguretat-facil.html: falta #${id}, que fa servir seguretat.js`);
+    for (const f of ['warn', 'cope', 'places', 'safe', 'why']) assert.ok(ps.includes(`id="ps-${f}"`), `${l}: falta el camp ps-${f}`);
+  }
+  assert.ok(read('sw.js').includes('"calma-facil.html"'), '«Calma\'t ara» fàcil ha de funcionar fora de línia');
+  for (const l of LANGS) for (const [, easy] of PAIRS) {
+    assert.ok(!/Lectura Fàcil|Lectura Fácil|Easy Read\b/.test(read(`${l}${easy}`)), `${l}${easy}: sense la marca Lectura Fàcil fins que es validi`);
   }
 });

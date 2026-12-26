@@ -24,6 +24,8 @@ PHONES = {
     "900925555", "717003717", "900161515", "900525100", "900107917", "934549109", "016",
     # afegits el 2026-12-26: USAV (XTEC i Departament d'Educació) i 017 (INCIBE, web oficial)
     "900923098", "017",
+    # afegits el 2026-12-26: 900 900 120 (Interior, Generalitat) i Línia Verda 900 900 540 (Canal Salut)
+    "900900120", "900900540",
 }
 
 # El telèfon de la consulta (si n'hi ha una a build/data.py, PRACTICE) també és vàlid.

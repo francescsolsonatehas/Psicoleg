@@ -25,7 +25,8 @@ I18N = os.path.join(ROOT, "build", "i18n")
 sys.path.insert(0, os.path.join(ROOT, "build"))
 import jsi18n  # noqa: E402
 
-SAFETY_PAGES = {"ajuda.html", "pla-seguretat.html", "calma.html", "cribratges.html", "trastorns/autolesions-suicidi.html", "trobar-centres.html"}
+SAFETY_PAGES = {"ajuda.html", "pla-seguretat.html", "calma.html", "cribratges.html", "trastorns/autolesions-suicidi.html", "trobar-centres.html",
+                "ajuda-facil.html", "calma-facil.html", "pla-seguretat-facil.html", "situacio-dol-suicidi.html", "situacio-violencia-masclista.html"}
 SAFETY_JS = {"calma.js", "cribratges.js", "cribratges-logica.js", "seguretat.js", "sortida.js", "centres.js"}
 OTHER_PAGES = {"avis-legal.html", "privacitat.html", "accessibilitat.html", "fonts-i-revisio.html", "meves-dades.html", "cerca.html"}
 EVERYWHERE = 40  # una unitat que surt en tantes pàgines és de la capçalera, el peu o la barra d'ajuda urgent

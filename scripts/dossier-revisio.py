@@ -312,6 +312,14 @@ def help_html():
     h.append(blocks_html([b for b in page_blocks("pla-seguretat.html") if b[0] != "h1"], h_shift=2))
     h.append(rev_box("&nbsp; ☐ És segur oferir-lo perquè la persona el faci sola &nbsp; ☐ El pas 6 (entorn més segur) està ben formulat &nbsp; ☐ Falta algun pas o avís"))
     h.append("</section>")
+    for slug, name in (("ajuda-facil", "Trobar ajuda"), ("calma-facil", "Calma't ara"), ("pla-seguretat-facil", "El meu pla de seguretat")):
+        h.append(f'<section class="fitxa" id="h-{slug}"><h3>«{e(name)}», fàcil de llegir (esborrany)</h3>'
+                 f'<p class="meta">Pàgina: <code>{slug}.html</code> (també en castellà i anglès). S\'hi enllaça des de la versió completa i a l\'inrevés. '
+                 'Frases curtes, una idea per frase, paraules corrents i els telèfons ben grossos. No porta el logotip de Lectura Fàcil: '
+                 'és un esborrany que han de validar persones expertes en lectura fàcil i persones lectores. El pla fàcil és el mateix pla que el complet (les mateixes dades).</p>')
+        h.append(blocks_html([b for b in page_blocks(slug + ".html") if b[0] != "h1"], h_shift=2))
+        h.append(rev_box("&nbsp; ☐ Diu el mateix que la versió completa &nbsp; ☐ No s'hi ha perdut cap avís de seguretat &nbsp; ☐ Cal corregir (vegeu notes)"))
+        h.append("</section>")
     from guies import GUIDES
     for g in GUIDES:
         h.append(f'<section class="fitxa" id="h-{g["slug"]}"><h3>Guia «{e(g["h1"])}»</h3>'
@@ -400,6 +408,7 @@ nav.toc ul{columns:2}nav.toc li{font-size:.9rem}
 
 
 def build():
+    from situacions import SITUATIONS
     today = datetime.date.today().isoformat()
     commit = sh("git", "rev-parse", "--short", "HEAD") or "?"
     fx = "\n".join(fitxa_html(c) for c in CONDITIONS)
@@ -437,7 +446,7 @@ def build():
 
 <h2 id="s-prioritats">2. Prioritats</h2>
 <p>Podeu començar pel que té més risc o més mencions de medicació.</p>
-<table><tr><th>Prioritat 1</th><td>{' · '.join(link(c) for c in p1)} · <a href="#q-phq">PHQ-9</a> · <a href="#q-gad">GAD-7</a> · <a href="#q-cbi">CBI</a> · <a href="#a-assistent">Assistent d'IA</a> · <a href="#h-ajuda">Trobar ajuda</a> · <a href="#h-calma">Calma't ara</a> · <a href="#h-professional">Parlar amb un professional</a> · <a href="#h-seguretat">Pla de seguretat</a></td></tr>
+<table><tr><th>Prioritat 1</th><td>{' · '.join(link(c) for c in p1)} · <a href="#q-phq">PHQ-9</a> · <a href="#q-gad">GAD-7</a> · <a href="#q-cbi">CBI</a> · <a href="#a-assistent">Assistent d'IA</a> · <a href="#h-ajuda">Trobar ajuda</a> · <a href="#h-calma">Calma't ara</a> · <a href="#h-professional">Parlar amb un professional</a> · <a href="#h-seguretat">Pla de seguretat</a> · <a href="#h-ajuda-facil">Versions fàcils de llegir</a></td></tr>
 <tr><th>Prioritat 2</th><td>{' · '.join(link(c) for c in p2)} · <a href="#s-guies">Guies</a> · <a href="#s-eines">Eines i pla</a> · <a href="#s-situacions">Situacions de la vida</a> · <a href="#h-centres">Centres a prop teu</a></td></tr></table>
 
 <h2 id="s-criteris">3. Criteris de revisió</h2>
@@ -468,7 +477,7 @@ def build():
 {sections['eines']}
 
 <h2 id="s-situacions">10. Situacions de la vida</h2>
-<p>Sis pàgines per a moments difícils que no són un trastorn: què és normal sentir, què ajuda, quan demanar ajuda i on trobar suport. A la portada hi ha una fila d'accessos («Si estàs passant per...»).</p>
+<p>{len(SITUATIONS)} pàgines per a moments difícils que no són un trastorn: què és normal sentir, què ajuda, quan demanar ajuda i on trobar suport. A la portada hi ha una fila amb una selecció («Si estàs passant per...») i un enllaç a totes.</p>
 {sections['situacions']}
 
 <h2 id="s-preguntes">11. Preguntes concretes per al revisor</h2>
@@ -483,7 +492,9 @@ def build():
 <li>El pla de seguretat: és prudent que una persona el pugui fer sola des del web, amb la recomanació de fer-lo amb un professional? Els exemples i el pas «Fer més segur el meu entorn» són adequats?</li>
 <li>Les quatre guies (psicòleg o psiquiatre, quan anar al psicòleg, teràpia en línia, què és la TCC): les afirmacions sobre titulacions sanitàries, durada de la TCC i evidència de la teràpia en línia són correctes?</li>
 <li>La pàgina «Calma't ara» (respiració 4-6 i grounding) és adequada per a un atac de pànic? Els criteris per trucar al 112 (primera vegada, dolor al pit o al braç, si no millora) són correctes?</li>
-<li>Les situacions de la vida (ruptura, perdre la feina, exàmens, tenir un fill, solitud, cuidar algú, assetjament, migrar, jubilació i malaltia crònica): «què és normal sentir» pot fer que algú que necessita ajuda no la demani? Els senyals de «quan demanar ajuda» i els avisos urgents (psicosi postpart, violència de parella, assetjament amb amenaces) són correctes?</li>
+<li>Les situacions de la vida (ruptura, perdre la feina, exàmens, tenir un fill, solitud, cuidar algú, assetjament, migrar, jubilació, malaltia crònica, dol per suïcidi, pèrdua d'un embaràs, violència masclista, persones LGBTI+ i joc i pantalles): «què és normal sentir» pot fer que algú que necessita ajuda no la demani? Els senyals de «quan demanar ajuda» i els avisos urgents (psicosi postpart, violència de parella, assetjament amb amenaces, símptomes físics després d'una pèrdua gestacional, pensaments de suïcidi en el dol i pels deutes del joc) són correctes?</li>
+<li>Situacions noves: a «Quan has perdut algú per suïcidi», el consell d'explicar la veritat als infants; a «Quan perds un embaràs o un nadó», l'opció de veure el nadó o guardar-ne records; a «Quan pateixes violència masclista», guardar proves i protegir el mòbil; a «Ser LGBTI+», la menció de la prohibició de les teràpies de conversió. Són prudents i ben formulats?</li>
+<li>Les versions fàcils de llegir de «Trobar ajuda», «Calma't ara» i el pla de seguretat diuen el mateix que les completes, sense perdre cap avís? Coneixeu algú especialitzat en lectura fàcil que les pugui validar amb persones lectores (seguint la norma UNE 153101 EX)?</li>
 <li>A «Quan has deixat el teu país» parlem de «dol migratori» com una reacció normal i no com una malaltia. Hi esteu d'acord?</li>
 <li>Les eines de relaxació i grounding es poden fer ara amb guia per veu (la veu del sistema llegeix cada pas). Hi veieu algun risc?</li>
 <li>Voldríeu fer una revisió periòdica (per exemple, anual) i en quines condicions?</li>
