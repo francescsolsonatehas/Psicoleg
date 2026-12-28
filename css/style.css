@@ -336,3 +336,18 @@ table.cmp tbody th{font-weight:600;width:28%}
 .facil ul.fl{margin:0 0 .8em;padding-left:1.3em}
 .facil ul.fl li{margin:0 0 .35em}
 .facil .facil-note{font-size:1rem;margin-top:32px}
+/* Pràctiques guiades (mindfulness.html) */
+.practica h3{margin-top:0}
+.practica h3 .badge{margin-left:6px;font-size:.8rem;vertical-align:middle}
+.practica .step-box{min-height:150px}
+.practica .pr-now{font-size:1.15rem;line-height:1.6;margin:0;font-weight:600}
+.practica .pr-left{margin:8px 0 0;font-variant-numeric:tabular-nums}
+.practica .field select{max-width:14rem}
+.pr-text{margin-top:14px}
+.pr-text summary{cursor:pointer;color:var(--primary-strong);font-weight:600}
+.pr-text ol{margin-top:10px;padding-left:1.3rem}
+.pr-text li{margin-bottom:6px}
+/* Guies i cursos d'autoajuda */
+.res-card{margin-bottom:16px}
+.res-card h3{margin:0 0 4px;font-size:1.1rem}
+.res-card p{margin:6px 0 0}

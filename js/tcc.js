@@ -104,4 +104,61 @@
   $('pa-list').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=+b.dataset.id;store(PK,load(PK).filter(function(x){return x.id!==id}));renderP()});
   $('pa-clear').addEventListener('click',function(){if(confirm(__('Vols esborrar el registre de pànic?'))){store(PK,[]);renderP()}});
   renderP();
+  /* ---------- 4. Temps de preocupació ---------- */
+  var WK='psi-worry',WS={act:__('Hi puc fer alguna cosa'),let:__('No depèn de mi: la deixo anar'),gone:__('Ja no em preocupa')};
+  function renderW(){
+    var d=load(WK);
+    $('w-list').innerHTML=d.slice().reverse().map(function(x){
+      var st=x.s?'<br><span class="badge">'+esc(WS[x.s]||'')+'</span>'+(x.s==='act'?' <a href="#problemes">'+esc(__('Fer-ne un pla'))+' →</a>':''):
+        '<div class="btn-row" style="margin-top:8px"><button class="mini" data-act="act" data-id="'+x.t+'">'+esc(WS.act)+'</button><button class="mini" data-act="let" data-id="'+x.t+'">'+esc(WS.let)+'</button><button class="mini" data-act="gone" data-id="'+x.t+'">'+esc(WS.gone)+'</button></div>';
+      return '<li><span class="when">'+fmt(x.t)+'</span><span class="grow">'+esc(x.w)+st+'</span><button class="mini" data-act="del" data-id="'+x.t+'" aria-label="'+esc(__('Eliminar'))+'">✕</button></li>';
+    }).join('')||'<li class="muted">'+esc(__('No tens cap preocupació apuntada.'))+'</li>';
+    var rev=d.filter(function(x){return x.s}),gone=d.filter(function(x){return x.s==='gone'});
+    $('w-sum').textContent=rev.length?_f('Preocupacions revisades: {0} de {1}. Ja no et preocupaven quan les has revisat: {2}.',[rev.length,d.length,gone.length]):'';
+  }
+  $('w-add').addEventListener('click',function(){
+    var w=$('w-txt').value.trim();if(!w){alert(__('Escriu la preocupació en poques paraules.'));return}
+    var d=load(WK);d.push({t:Date.now(),w:w.slice(0,160),s:''});store(WK,d);$('w-txt').value='';renderW();
+  });
+  $('w-txt').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('w-add').click()}});
+  $('w-list').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var id=+b.dataset.id,a=b.dataset.act,d=load(WK);
+    if(a==='del')d=d.filter(function(x){return x.t!==id});
+    else d.forEach(function(x){if(x.t===id)x.s=a});
+    store(WK,d);renderW();
+  });
+  $('w-clear').addEventListener('click',function(){if(confirm(__('Vols esborrar la llista de preocupacions?'))){store(WK,[]);renderW()}});
+  renderW();
+
+  /* ---------- 5. Resolució de problemes ---------- */
+  var RK='psi-problems';
+  function lines(v){return String(v||'').split('\n').map(function(y){return y.trim()}).filter(Boolean)}
+  function renderR(){
+    var d=load(RK);
+    $('rp-list').innerHTML=d.slice().reverse().map(function(x){
+      var rows=[[__('Problema'),x.p],[__('Solucions pensades'),(x.i||[]).join('; ')],[__('Solució triada'),x.k],[__('Pla'),x.pl],[__('Quan'),x.w]].filter(function(r){return r[1]})
+        .map(function(r){return '<b>'+esc(r[0])+':</b> '+esc(r[1])}).join('<br>');
+      var tail=x.d?'<br><b>'+esc(__('Com ha anat'))+':</b> '+esc(x.r||''):
+        '<div class="inline-form" data-id="'+x.t+'"><div class="field"><label for="rp-r'+x.t+'">'+esc(__('Com ha anat?'))+'</label><textarea id="rp-r'+x.t+'" class="rp-r" maxlength="400"></textarea></div>'+
+        '<button class="btn btn-primary btn-sm" data-act="fin" data-id="'+x.t+'">'+esc(__('Desar la revisió'))+'</button></div>';
+      return '<li><span class="when">'+fmt(x.t)+'</span><span class="grow">'+rows+tail+'</span><button class="mini" data-act="del" data-id="'+x.t+'" aria-label="'+esc(__('Eliminar'))+'">✕</button></li>';
+    }).join('')||'<li class="muted">'+esc(__('Encara no has desat cap pla.'))+'</li>';
+  }
+  $('rp-save').addEventListener('click',function(){
+    var p=$('rp-p').value.trim();if(!p){alert(__('Escriu primer quin és el problema.'));return}
+    var d=load(RK);
+    d.push({t:Date.now(),p:p.slice(0,300),i:lines($('rp-ideas').value).slice(0,30).map(function(y){return y.slice(0,200)}),k:$('rp-pick').value.trim().slice(0,200),
+      pl:$('rp-plan').value.trim().slice(0,600),w:$('rp-when').value.trim().slice(0,80),d:false});
+    store(RK,d);['rp-p','rp-ideas','rp-pick','rp-plan','rp-when'].forEach(function(i){$(i).value=''});renderR();
+  });
+  $('rp-list').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var id=+b.dataset.id,d=load(RK);
+    if(b.dataset.act==='del')d=d.filter(function(x){return x.t!==id});
+    else{var f=b.closest('.inline-form');d.forEach(function(x){if(x.t===id){x.d=true;x.r=f.querySelector('.rp-r').value.trim().slice(0,400)}})}
+    store(RK,d);renderR();
+  });
+  $('rp-clear').addEventListener('click',function(){if(confirm(__('Vols esborrar tots els plans?'))){store(RK,[]);renderR()}});
+  renderR();
 })();

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { read } = require('./helpers');
 
 const LANGS = ['', 'es/', 'en/'];
-const GUIDES = ['psicoleg-o-psiquiatre', 'quan-anar-al-psicoleg', 'terapia-en-linia', 'que-es-la-tcc'];
+const GUIDES = ['psicoleg-o-psiquiatre', 'quan-anar-al-psicoleg', 'terapia-en-linia', 'que-es-la-tcc', 'hipnosi'];
 const ld = (h) => JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 
 test('cada guia existeix en tres llengües, amb fonts, ajuda urgent i crida a un professional', () => {
@@ -20,7 +20,7 @@ test('cada guia existeix en tres llengües, amb fonts, ajuda urgent i crida a un
   }
 });
 
-test('«Parlar amb un professional» enllaça les quatre guies', () => {
+test('«Parlar amb un professional» enllaça totes les guies', () => {
   for (const l of LANGS) {
     const h = read(`${l}professional.html`);
     for (const g of GUIDES) assert.ok(h.includes(`href="${g}.html"`), `${l}professional.html: no enllaça ${g}`);

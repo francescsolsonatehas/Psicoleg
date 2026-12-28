@@ -277,10 +277,14 @@ for c in CONDITIONS:
     crisi = ''
     if c["slug"] in ("trastorn-de-panic", "ansietat-generalitzada"):
         crisi = '<div class="notice soft"><strong>Si ara tens un atac de pànic o t\'estàs angoixant</strong><a href="../calma.html">Segueix els passos de «Calma\'t ara» →</a></div>'
+    if c["slug"] == "ansietat-generalitzada":
+        crisi += '<div class="notice soft"><strong>Per a les preocupacions</strong>Prova el <a href="../eines-tcc.html#preocupacio">temps de preocupació</a> i la <a href="../eines-tcc.html#problemes">resolució de problemes</a>, dues tècniques de TCC.</div>'
     if c["slug"] == "ansietat-social":
         crisi = '<div class="notice soft"><strong>Eines de TCC per a l\'ansietat social</strong>Jerarquia d\'exposició, registre de pensaments i experiments conductuals. <a href="../ansietat-social-eines.html">Obre les eines →</a></div>'
     if c["slug"] in ("depressio", "autolesions-suicidi", "trastorn-limit-personalitat"):
         crisi = '<div class="notice warn" role="alert"><strong>Si estàs en perill ara</strong>Truca al <a href="tel:112">112</a> o al <a href="tel:024">024</a> (gratuït, 24 h). No cal que estiguis sol/a amb això.</div>'
+    if c["slug"] == "depressio":
+        crisi += '<div class="notice soft"><strong>Pràctiques de mindfulness</strong>Les guies del NICE proposen la teràpia cognitiva basada en mindfulness (MBCT) per prevenir recaigudes. En pots provar algunes pràctiques a <a href="../mindfulness.html">Mindfulness i autocompassió</a>.</div>'
     if c["slug"] == "autolesions-suicidi":
         crisi += '<div class="notice soft"><strong>Prepara un pla de seguretat</strong>Escriu, en un moment de calma, què et pot ajudar si arriba una crisi i a qui pots trucar. <a href="../pla-seguretat.html">Fes el teu pla de seguretat →</a></div>'
     tcc_link = ('<p><a href="../que-es-la-tcc.html">Què és la TCC i com funciona →</a></p>'
@@ -394,8 +398,8 @@ paths = [
         ("🧭", "El meu pla", "Respon cinc preguntes i rep un pla de petits passos pensat per a tu.", "pla.html")]),
     ("Cuidar-me cada dia", [
         ("📓", "Registre d'ànim", "Apunta com et sents. Es guarda només al teu dispositiu.", "eines.html#anim"),
-        ("🧠", "Diari de pensaments", "Una eina de teràpia cognitiva per mirar els pensaments amb distància.", "eines.html#pensaments"),
-        ("🌱", "Eines de TCC", "Activació conductual, diari de son i registre de pànic.", "eines-tcc.html")]),
+        ("🧘", "Mindfulness i autocompassió", "Pràctiques guiades de 3 a 10 minuts, amb guia per veu.", "mindfulness.html"),
+        ("🌱", "Eines de TCC", "Activació conductual, son, pànic, preocupacions i resolució de problemes.", "eines-tcc.html")]),
     ("Parlar-ne i acompanyar", [
         ("💬", "Com parlar-ne", "Frases i consells per dir-ho a la família, al metge i a la feina.", "parlar-ne.html"),
         ("🧑‍🎓", "Per a joves", "Informació clara i propera per a adolescents i joves.", "joves.html"),
@@ -461,8 +465,10 @@ body = f'''
 <section style="padding-top:10px"><div class="container narrow">
 
 <div class="grid grid-2 tcc-cards" style="margin-bottom:28px">
-  <div class="card"><h2>🌱 Eines de TCC</h2><p class="muted">Activació conductual per a la depressió, diari de son i registre de pànic.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="eines-tcc.html">Obrir les eines de TCC</a></div></div>
+  <div class="card"><h2>🌱 Eines de TCC</h2><p class="muted">Activació conductual, diari de son, registre de pànic, temps de preocupació i resolució de problemes.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="eines-tcc.html">Obrir les eines de TCC</a></div></div>
   <div class="card"><h2>🫥 Ansietat social</h2><p class="muted">Eines específiques de TCC: jerarquia d'exposició, registre de pensaments socials i experiments conductuals.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="ansietat-social-eines.html">Obrir les eines d'ansietat social</a></div></div>
+  <div class="card"><h2>🧘 Mindfulness i autocompassió</h2><p class="muted">Pràctiques guiades de 3 a 10 minuts, amb guia per veu: respiració, exploració del cos, fulles al riu i més.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="mindfulness.html">Obrir les pràctiques</a></div></div>
+  <div class="card"><h2>📚 Guies i cursos gratuïts</h2><p class="muted">Materials d'autoajuda de serveis públics de salut i universitats, en castellà i en anglès.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="recursos-autoajuda.html">Veure els materials</a></div></div>
 </div>
 
 <div class="tool" id="respiracio">
@@ -653,8 +659,8 @@ write("ansietat-social-eines.html", with_scripts(page("ansietat-social-eines.htm
 body = """
 <section class="page-hero"><div class="container narrow">
   <p class="crumbs"><a href="eines.html">← Totes les eines</a></p>
-  <span class="eyebrow">TCC · autoajuda</span><h1>Activació conductual, diari de son i registre de pànic</h1>
-  <p class="lead muted">Tres eines de teràpia cognitivo-conductual per a la depressió, l'insomni i l'ansietat. Es guarden només al teu navegador.</p>
+  <span class="eyebrow">TCC · autoajuda</span><h1>Eines de TCC: ànim, son, pànic i preocupacions</h1>
+  <p class="lead muted">Cinc eines de teràpia cognitivoconductual: activació conductual, diari de son, registre de pànic, temps de preocupació i resolució de problemes. Es guarden només al teu navegador.</p>
   <div class="notice"><strong>Un suport, no un tractament</strong>Si fa setmanes que et sents malament, t'han passat atacs de pànic repetits o no dorms des de fa mesos, parla-ho amb el teu metge o un psicòleg. <a href="ajuda.html">Trobar ajuda</a></div>
   <div class="notice soft"><strong>Eines de TCC per a l'ansietat social</strong>Jerarquia d'exposició, registre de pensaments i experiments conductuals. <a href="ansietat-social-eines.html">Obre les eines →</a></div>
 </div></section>
@@ -733,9 +739,244 @@ body = """
   <div class="notice soft" style="margin-top:18px"><strong>Per saber-ne més</strong>Llegeix la fitxa de <a href="trastorns/trastorn-de-panic.html">trastorn de pànic</a> i prova la <a href="eines.html#respiracio">respiració guiada</a>.</div>
 </div>
 
+<div class="tool" id="preocupacio">
+  <h2>⏳ Temps de preocupació</h2>
+  <p class="muted">Quan les preocupacions t'acompanyen tot el dia, pot ajudar ajornar-les a una estona fixa. No es tracta de prohibir-te pensar-hi, sinó de decidir quan.</p>
+  <ol>
+    <li><strong>Tria una estona</strong> de 15 o 20 minuts cada dia, a la mateixa hora i al mateix lloc. Millor que no sigui just abans d'anar a dormir.</li>
+    <li><strong>Durant el dia, quan et vingui una preocupació,</strong> apunta-la aquí en poques paraules i digues-te: «Hi pensaré a la meva estona.» Després torna al que feies.</li>
+    <li><strong>A la teva estona,</strong> repassa la llista i, per a cada preocupació, pregunta't si hi pots fer alguna cosa.</li>
+  </ol>
+  <div class="field"><label for="w-txt">Què em preocupa</label><input type="text" id="w-txt" maxlength="160" placeholder="Ex.: i si no acabo la feina a temps?"></div>
+  <button class="btn btn-primary btn-sm" id="w-add">Apuntar i ajornar</button>
+  <h3 style="margin-top:24px">Per a la meva estona</h3>
+  <ul class="log" id="w-list"></ul>
+  <p class="muted" id="w-sum" aria-live="polite"></p>
+  <div class="btn-row"><button class="btn btn-outline btn-sm" id="w-clear">Esborrar la llista</button></div>
+  <div class="notice soft" style="margin-top:18px"><strong>A l'hora de revisar-les</strong>Si <strong>hi pots fer alguna cosa</strong>, fes-ne un pla amb la <a href="#problemes">resolució de problemes</a>. Si <strong>no depèn de tu</strong>, o és un «i si...?» que potser no passarà, prova de deixar-la anar amb l'exercici <a href="mindfulness.html#p-fulles">Fulles al riu</a>. Sovint, quan arriba l'hora, algunes preocupacions ja no semblen tan importants. Pots crear un <a href="meves-dades.html#recordatoris">recordatori</a> per a la teva estona.</div>
+</div>
+
+<div class="tool" id="problemes">
+  <h2>🧩 Resolució de problemes</h2>
+  <p class="muted">Quan un problema et bloqueja, ajuda dividir-lo en passos. Fes-ho amb calma i, si pots, amb una persona de confiança.</p>
+  <div class="field"><label for="rp-p">1. Quin és el problema? Descriu-lo de manera concreta, en una frase.</label><textarea id="rp-p" maxlength="300" placeholder="Ex.: aquest mes no m'arriba per pagar el lloguer"></textarea></div>
+  <div class="field"><label for="rp-ideas">2. Escriu totes les solucions que se t'acudeixin, una per línia, sense jutjar-les.</label><textarea id="rp-ideas" maxlength="1000" placeholder="Ex.: parlar amb el propietari, demanar informació a serveis socials..."></textarea></div>
+  <div class="field"><label for="rp-pick">3. Pensa els pros i els contres de cada una. Quina sembla més útil i possible?</label><input type="text" id="rp-pick" maxlength="200"></div>
+  <div class="field"><label for="rp-plan">4. Pla: quins passos petits i concrets faràs?</label><textarea id="rp-plan" maxlength="600" placeholder="Què faràs primer? Què necessites? Qui et pot ajudar?"></textarea></div>
+  <div class="field"><label for="rp-when">Quan començaràs?</label><input type="text" id="rp-when" maxlength="80" placeholder="Ex.: dilluns a les 10"></div>
+  <button class="btn btn-primary btn-sm" id="rp-save">Desar el pla</button>
+  <h3 style="margin-top:24px">Els teus plans</h3>
+  <ul class="log" id="rp-list"></ul>
+  <div class="btn-row"><button class="btn btn-outline btn-sm" id="rp-clear">Esborrar els plans</button></div>
+  <div class="notice soft" style="margin-top:18px"><strong>5. Revisa com ha anat</strong>Després de provar-ho, apunta-ho al pla. Si no ha funcionat, no has fallat: torna a la llista de solucions i prova'n una altra. Si el problema és gran, com un deute, un desnonament o violència, busca suport: <a href="ajuda.html">Trobar ajuda</a>.</div>
+</div>
+
 <div class="notice soft"><strong>Porta-ho a la consulta</strong>Pots <a href="meves-dades.html">imprimir o descarregar</a> aquests registres per ensenyar-los al teu metge o psicòleg.</div>
 </div></section>"""
-write("eines-tcc.html", with_scripts(page("eines-tcc.html", f"Eines de TCC: activació conductual, son i pànic | {NAME}", "Activació conductual per a la depressió, diari de son i registre de pànic. Eines de TCC que es guarden només al teu dispositiu.", body, "eines.html"), ["js/tcc.js"]))
+write("eines-tcc.html", with_scripts(page("eines-tcc.html", f"Eines de TCC: ànim, son, pànic i preocupacions | {NAME}", "Activació conductual, diari de son, registre de pànic, temps de preocupació i resolució de problemes. Eines de TCC que es guarden només al teu dispositiu.", body, "eines.html"), ["js/tcc.js"]))
+
+# ---------- Mindfulness i autocompassió: pràctiques guiades (js/practiques.js) ----------
+# Cada pràctica és una llista de passos (segons, text). El text és a l'HTML perquè es tradueixi com la resta i es pugui llegir sense JavaScript.
+PRACTICES = [
+    ("p-resp", "🌬️", "Respiració conscient",
+     "La pràctica bàsica: portar l'atenció a la respiració i tornar-hi cada cop que la ment se'n va.",
+     [(20, "Seu en una postura còmoda, amb l'esquena recta però sense tensió. Pots tancar els ulls o mirar un punt a terra."),
+      (25, "Nota el contacte del cos amb la cadira i dels peus amb el terra. No cal canviar res."),
+      (30, "Porta l'atenció a la respiració. Busca on la notes més: al nas, al pit o a la panxa."),
+      (45, "No cal respirar de cap manera especial. Només observa l'aire que entra i l'aire que surt."),
+      (40, "Si la ment se'n va a pensaments, sons o plans, és normal. Quan te n'adonis, torna amablement a la respiració."),
+      (50, "Cada cop que te n'adones i tornes, estàs fent la pràctica. No és cap error."),
+      (50, "Continua observant cada inspiració i cada expiració, com si fos la primera."),
+      (20, "Ara amplia l'atenció a tot el cos, aquí, respirant."),
+      (20, "Quan vulguis, obre els ulls i mou-te a poc a poc.")]),
+    ("p-espai", "⏱️", "Espai de respiració de 3 minuts",
+     "Una pausa curta en tres passos per fer en qualsevol moment del dia. Ve de la teràpia cognitiva basada en mindfulness (MBCT).",
+     [(15, "Atura't on siguis. Seu o queda't dret, amb l'esquena recta. Si pots, tanca els ulls."),
+      (45, "Primer pas: adona't de què passa ara. Quins pensaments hi ha? Quines emocions? Què notes al cos? Només observa-ho, sense canviar res."),
+      (60, "Segon pas: recull l'atenció i porta-la a la respiració, a la panxa. Segueix cada inspiració i cada expiració. Si la ment se'n va, torna a la respiració."),
+      (50, "Tercer pas: amplia l'atenció a tot el cos, amb la respiració. La postura, la cara, les mans. Si notes una zona tensa o incòmoda, respira cap allà."),
+      (10, "Quan vulguis, obre els ulls i continua el dia.")]),
+    ("p-cos", "🧘", "Exploració del cos",
+     "Recórrer el cos amb l'atenció, dels peus al cap, notant el que hi hagi. També pot ajudar a l'hora d'anar a dormir.",
+     [(25, "Estira't d'esquena o seu còmodament. Tanca els ulls si et va bé. Durant uns minuts, recorreràs el cos amb l'atenció."),
+      (30, "Fes un parell de respiracions una mica més profundes i nota el pes del cos sobre el llit, el terra o la cadira."),
+      (60, "Porta l'atenció als peus: els dits, les plantes, els talons. Nota el que hi hagi: calor, fred, formigueig, pressió, o res en especial."),
+      (65, "Puja a les cames: els turmells, els panxells, els genolls i les cuixes. Si notes tensió, no cal que la treguis. Només la reconeixes."),
+      (60, "Ara la part baixa de l'esquena i la panxa, que puja i baixa amb la respiració."),
+      (60, "Puja per l'esquena i el pit. Nota com es mouen quan respires."),
+      (65, "Porta l'atenció a les mans: els dits, els palmells, els canells. Després, als braços, fins a les espatlles."),
+      (65, "Ara el coll i la cara: la mandíbula, la boca, les galtes, els ulls i el front. Si alguna zona està tensa, deixa-la estar com està."),
+      (45, "Si la ment se n'ha anat, és normal. Torna a la part del cos on eres."),
+      (90, "Ara nota el cos sencer, de cap a peus, respirant. Tot el cos, aquí i ara."),
+      (35, "Per acabar, mou a poc a poc els dits de les mans i dels peus. Quan vulguis, obre els ulls.")]),
+    ("p-auto", "💗", "Pausa d'autocompassió",
+     "Per a un moment difícil: reconèixer el que sents, recordar que no ets l'única persona que hi passa i tractar-te amb amabilitat. Si et ve molta emoció, és normal; pots parar quan vulguis.",
+     [(20, "Pensa en una situació que ara et fa patir una mica. Millor que no sigui la més difícil: tria'n una de mitjana per començar."),
+      (30, "Imagina-la i nota què sents al cos: on hi ha tensió, pes o malestar."),
+      (40, "Ara digues-te, en silenci: «Això és un moment difícil. Em fa mal.» Reconèixer-ho ja és una manera de cuidar-te."),
+      (40, "Recorda que el patiment forma part de la vida. Moltes persones, ara mateix, se senten com tu. No ets l'única persona que passa per això."),
+      (45, "Si et va bé, posa una mà al pit o on et doni calma. Nota la calor i el contacte de la mà."),
+      (50, "Ara digues-te alguna cosa amable, com ho faries amb un bon amic. Per exemple: «Que em pugui tractar amb amabilitat.» «Que em pugui donar el que necessito.»"),
+      (45, "Si et costa trobar les paraules, pensa què diries a una persona que estimes si estigués com tu ara. Prova de dir-t'ho a tu."),
+      (30, "Queda't uns moments amb la mà al pit i la respiració. Quan vulguis, obre els ulls.")]),
+    ("p-fulles", "🍃", "Fulles al riu",
+     "Un exercici de la teràpia d'acceptació i compromís (ACT). No es tracta de fer fora els pensaments, sinó de veure'ls passar sense que t'arrosseguin.",
+     [(25, "Seu còmodament i tanca els ulls, o mira un punt fix."),
+      (35, "Imagina que ets a la vora d'un riu tranquil. L'aigua baixa lentament, i hi suren fulles."),
+      (45, "Cada vegada que et vingui un pensament, sigui quin sigui, posa'l sobre una fulla i deixa que se l'emporti el corrent."),
+      (45, "Si el pensament és una imatge, posa-hi la imatge. Si és una paraula, posa-hi la paraula. També els pensaments agradables."),
+      (45, "No cal empènyer les fulles ni fer-les anar més de pressa. Només observa com arriben i se'n van."),
+      (55, "Si t'enganxes a un pensament i el riu desapareix, és normal. Quan te n'adonis, torna a la vora del riu i continua."),
+      (50, "Si et ve el pensament «això no funciona» o «ho faig malament», posa'l també en una fulla."),
+      (40, "Continua observant, sense pressa, fulla rere fulla."),
+      (20, "Deixa anar la imatge del riu. Nota on ets, els sons, el cos. Quan vulguis, obre els ulls.")]),
+]
+
+
+def pr_opts(p):
+    return (f'<div class="c-opts" role="group" aria-label="Opcions de la pràctica">'
+            f'<label class="chk" hidden><input type="checkbox" class="veu-v" id="{p}-voice"> <span>Guia per veu (per fer-ho amb els ulls tancats)</span></label>'
+            f'<label class="chk"><input type="checkbox" class="pr-bell" id="{p}-bell" checked> <span>Campana al principi i al final</span></label></div>')
+
+
+def pr_tool(id_, icon, name, mins, desc, steps, field=""):
+    lis = "".join(f'<li data-s="{s}"{" data-fill" if s == 0 else ""}>{t}</li>' for s, t in steps)
+    return f'''<div class="tool practica" id="{id_}">
+  <h3><span aria-hidden="true">{icon}</span> {name} <span class="badge">{mins}</span></h3>
+  <p class="muted">{desc}</p>
+  {field}<div class="progress"><i class="pr-bar"></i></div>
+  <div class="step-box" aria-live="polite"><p class="pr-now">Prem «Començar» quan estiguis a punt.</p><p class="muted pr-left"></p></div>
+  <div class="btn-row"><button class="btn btn-primary btn-sm pr-btn" type="button">Començar</button><button class="btn btn-outline btn-sm pr-stop" type="button" hidden>Acabar</button></div>
+  {pr_opts(id_)}
+  <details class="pr-text"><summary>Llegir tot el text</summary><ol class="pr-steps">{lis}</ol></details>
+  <p class="pr-end" hidden>Has acabat. Abans de continuar, nota com et sents ara.</p>
+</div>'''
+
+
+pr_html = "".join(pr_tool(i, ic, n, f"{sum(s for s, _ in st) // 60} min", d, st) for i, ic, n, d, st in PRACTICES)
+pr_html += pr_tool("p-temps", "🔔", "Temporitzador amb campana", "5-20 min",
+                   "Per quan ja coneixes les pràctiques i vols fer-ne una pel teu compte, en silenci.",
+                   [(0, "Practica en silenci: la respiració, els sons o el cos. Si la ment se'n va, torna-hi. La campana sonarà al final.")],
+                   '<div class="field"><label for="p-temps-min">Durada</label><select id="p-temps-min" class="pr-min">'
+                   '<option value="5">5 minuts</option><option value="10" selected>10 minuts</option><option value="15">15 minuts</option><option value="20">20 minuts</option></select></div>\n  ')
+MIND_SOURCES = [
+    ("NHS: Mindfulness", "https://www.nhs.uk/mental-health/self-help/tips-and-support/mindfulness/", "en"),
+    ("NICE: Depression in adults: treatment and management (NG222)", "https://www.nice.org.uk/guidance/ng222/chapter/Recommendations", "en"),
+    ("Kuyken W. et al. (2016). Efficacy of Mindfulness-Based Cognitive Therapy in Prevention of Depressive Relapse: An Individual Patient Data Meta-analysis From Randomized Trials. JAMA Psychiatry, 73(6), 565-574", "https://doi.org/10.1001/jamapsychiatry.2016.0076", "en"),
+    ("Goldberg S. B. et al. (2018). Mindfulness-based interventions for psychiatric disorders: A systematic review and meta-analysis. Clinical Psychology Review, 59, 52-60", "https://doi.org/10.1016/j.cpr.2017.10.011", "en"),
+    ("Farias M. et al. (2020). Adverse events in meditation practices and meditation-based therapies: a systematic review. Acta Psychiatrica Scandinavica, 142(5), 374-393", "https://doi.org/10.1111/acps.13225", "en"),
+    ("OMS: Doing What Matters in Times of Stress: An Illustrated Guide (2020)", "https://www.who.int/publications/i/item/9789240003927", "en"),
+]
+body = f'''
+<section class="page-hero"><div class="container narrow">
+  <p class="crumbs"><a href="eines.html">← Totes les eines</a></p>
+  <span class="eyebrow">Pràctiques guiades</span><h1>Mindfulness i autocompassió</h1>
+  <p class="lead muted">Pràctiques de 3 a 10 minuts per entrenar l'atenció al moment present i tractar-te amb més amabilitat. Les pots seguir amb el text o amb guia per veu.</p>
+  <div class="notice"><strong>Un entrenament, no un tractament</strong>Si una pràctica et fa sentir pitjor, para. Si estàs en un moment de crisi, vés a <a href="calma.html">Calma't ara</a> o truca al <a href="tel:024">024</a>.</div>
+</div></section>
+<section style="padding-top:10px"><div class="container narrow">
+  <nav class="toc" aria-label="En aquesta pàgina"><strong>En aquesta pàgina</strong><ul><li><a href="#que-es">Què és</a></li><li><a href="#recerca">Què diu la recerca</a></li><li><a href="#abans">Abans de començar</a></li><li><a href="#practiques">Pràctiques guiades</a></li><li><a href="#dia-a-dia">Pràctiques del dia a dia</a></li><li><a href="#mes">Per anar més enllà</a></li><li><a href="#fonts">Fonts</a></li></ul></nav>
+  <div class="article">
+  <h2 id="que-es">Què és</h2>
+  <p>El mindfulness (en català, <em>atenció plena</em>) és entrenar l'atenció per adonar-te del que passa ara mateix: la respiració, el cos, els sons, els pensaments i les emocions. Es fa amb curiositat i sense jutjar el que notes.</p>
+  <p>No es tracta de deixar la ment en blanc ni de relaxar-te a la força. La ment se n'anirà sovint a altres coses. Adonar-te'n i tornar és, precisament, l'entrenament.</p>
+  <p>L'<strong>autocompassió</strong> és tractar-te amb la mateixa amabilitat que tindries amb un bon amic que ho passa malament. No és compadir-te ni deixar-ho tot córrer: és cuidar-te per poder afrontar les coses.</p>
+
+  <h2 id="recerca">Què diu la recerca</h2>
+  <ul>
+    <li>Els programes de <strong>vuit setmanes en grup</strong> són els que tenen més estudis: la reducció de l'estrès basada en mindfulness (MBSR) i la teràpia cognitiva basada en mindfulness (MBCT).</li>
+    <li>Les guies clíniques del NICE (Regne Unit) inclouen el mindfulness i la meditació en grup entre les opcions per a la <a href="trastorns/depressio.html">depressió</a> menys greu. També proposen la MBCT per prevenir recaigudes.</li>
+    <li>Una metanàlisi de 2016 amb dades de nou assajos va trobar que la MBCT reduïa el risc de tornar a tenir una depressió en persones que n'havien tingut diverses.</li>
+    <li>Una revisió de 2018 va trobar que els programes basats en mindfulness funcionaven millor que no fer res i de manera semblant a altres tractaments amb evidència. Els resultats més clars eren en la depressió, el dolor, el tabac i les addiccions.</li>
+    <li>Les pràctiques breus que fas pel teu compte, com les d'aquesta pàgina, tenen menys estudis. Són una bona manera de començar, però no substitueixen un programa amb un instructor format ni un tractament.</li>
+  </ul>
+
+  <h2 id="abans">Abans de començar</h2>
+  <ul>
+    <li>Comença amb pràctiques curtes. Si pots, fes-les cada dia a la mateixa hora.</li>
+    <li><strong>No va bé a tothom.</strong> Algunes persones noten més ansietat, tristesa o records dolorosos, o una sensació estranya de desconnexió. Una revisió de 2020 va trobar efectes no desitjats en una part petita dels participants, també en persones sense problemes de salut mental previs.</li>
+    <li>Si et passa, obre els ulls, posa l'atenció en una cosa de fora (els sons, els peus a terra), fes la pràctica més curta o para. No cal forçar-te.</li>
+    <li>Si ara estàs en una depressió greu, has viscut un trauma o has tingut episodis psicòtics, és millor que ho facis amb l'acompanyament d'un professional.</li>
+  </ul>
+  </div>
+
+  <h2 id="practiques">Pràctiques guiades</h2>
+  <p class="muted">Prem «Començar» i segueix el text. Amb la guia per veu, el navegador et llegeix cada pas i pots tancar els ulls. Mantenim la pantalla encesa mentre dura la pràctica, si el navegador ho permet.</p>
+  {pr_html}
+
+  <div class="article">
+  <h2 id="dia-a-dia">Pràctiques del dia a dia</h2>
+  <p>També pots practicar sense temporitzador, en coses que ja fas:</p>
+  <ul>
+    <li><strong>Una activitat de cada dia:</strong> dutxar-te, rentar-te les dents o fer el cafè fixant-te en el que notes: l'aigua, les olors, els sons.</li>
+    <li><strong>Menjar amb atenció:</strong> els primers mossos d'un àpat, sense pantalles. Mira el menjar i nota'n l'olor, la textura i el gust.</li>
+    <li><strong>Caminar amb atenció:</strong> uns minuts notant com el peu toca a terra, el pes del cos i l'aire a la cara.</li>
+    <li><strong>Tres respiracions:</strong> abans d'obrir el correu o d'entrar en una reunió, para i fes tres respiracions lentes notant l'aire.</li>
+  </ul>
+
+  <h2 id="mes">Per anar més enllà</h2>
+  <ul>
+    <li><a href="https://www.uclahealth.org/uclamindful/guided-meditations" rel="noopener">UCLA Mindful</a>: meditacions guiades gratuïtes de la Universitat de Califòrnia, en castellà, en anglès i en moltes altres llengües, amb el text de cada una.</li>
+    <li><a href="https://palousemindfulness.com/" rel="noopener">Palouse Mindfulness</a>: un curs MBSR complet de vuit setmanes, gratuït i en línia, en anglès i amb traduccions a altres llengües, com el castellà.</li>
+    <li><a href="https://self-compassion.org/self-compassion-practices/" rel="noopener">Self-Compassion</a>: pràctiques guiades d'autocompassió de la investigadora Kristin Neff, en anglès.</li>
+    <li><a href="https://www.who.int/publications/i/item/9789240003927" rel="noopener">OMS: «En temps d'estrès, fes el que importa»</a>: una guia il·lustrada d'autoajuda basada en la teràpia d'acceptació i compromís, en castellà, en anglès i en altres llengües.</li>
+    <li>Els <strong>programes de vuit setmanes en grup</strong> (MBSR o MBCT) els fan instructors formats. Si tens depressió o n'has tingut, pregunta al teu psicòleg o al teu metge si la MBCT et pot anar bé.</li>
+  </ul>
+  <p>Més materials gratuïts a <a href="recursos-autoajuda.html">Guies i cursos d'autoajuda gratuïts</a>.</p>
+  </div>
+  {sources_block(MIND_SOURCES, "Aquesta pàgina és una síntesi divulgativa feta amb ajuda d'IA a partir d'aquestes fonts. Els textos de les pràctiques són propis, basats en exercicis habituals del mindfulness, la MBCT i l'ACT.")}
+  {review_note()}
+</div></section>'''
+write("mindfulness.html", with_scripts(page("mindfulness.html", f"Mindfulness i autocompassió: pràctiques guiades | {NAME}", "Pràctiques guiades de mindfulness i autocompassió de 3 a 10 minuts, amb guia per veu: respiració, exploració del cos, fulles al riu i més.", body, "eines.html"), ["js/veu.js", "js/practiques.js"]))
+
+# ---------- Guies i cursos d'autoajuda gratuïts ----------
+SELFHELP_SOURCES = [
+    ("NICE: Depression in adults: treatment and management (NG222)", "https://www.nice.org.uk/guidance/ng222/chapter/Recommendations", "en"),
+    ("Servicio Andaluz de Salud: Guía de autoayuda para la depresión y los trastornos de ansiedad", "https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/el-sas/servicios-y-centros/salud-mental/guia-de-autoayuda-para-la-depresion-y-los-trastornos-de-ansiedad", "es"),
+    ("Centre for Clinical Interventions: Looking After Yourself", "https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself", "en"),
+]
+body = f'''
+<section class="page-hero"><div class="container narrow">
+  <p class="crumbs"><a href="eines.html">← Totes les eines</a></p>
+  <span class="eyebrow">Autoajuda</span><h1>Guies i cursos d'autoajuda gratuïts</h1>
+  <p class="lead muted">Materials gratuïts de serveis públics de salut i universitats, basats en tractaments amb evidència. Són en castellà o en anglès.</p>
+  <div class="notice"><strong>Abans de començar</strong>L'autoajuda va millor per a problemes lleus o moderats, i encara més si un professional te'n fa el seguiment: és el que les guies clíniques anomenen <em>autoajuda guiada</em>. Si fa setmanes que estàs malament, parla-ho amb el teu metge o un psicòleg. <a href="ajuda.html">Trobar ajuda</a></div>
+</div></section>
+<section style="padding-top:10px"><div class="container narrow article">
+  <h2 id="castella">En castellà</h2>
+  <div class="card res-card"><h3><a href="https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/el-sas/servicios-y-centros/salud-mental/guia-de-autoayuda-para-la-depresion-y-los-trastornos-de-ansiedad" rel="noopener">Guies d'autoajuda per a la depressió i els trastorns d'ansietat</a></h3>
+    <p class="muted">Servei Andalús de Salut · PDF</p>
+    <p>Les van fer professionals de salut mental de l'Hospital Regional de Màlaga. Hi ha guies per entendre l'ansietat, la depressió, el pànic o el TOC, i guies amb exercicis per resoldre problemes, dormir millor, relaxar-se, organitzar les activitats, afrontar les preocupacions, millorar l'ànim amb activitat física i millorar l'autoestima.</p></div>
+  <div class="card res-card"><h3><a href="https://www.who.int/publications/i/item/9789240003927" rel="noopener">En temps d'estrès, fes el que importa</a></h3>
+    <p class="muted">Organització Mundial de la Salut · guia il·lustrada en PDF, també en anglès i altres llengües</p>
+    <p>Una guia breu per gestionar l'estrès amb tècniques de la teràpia d'acceptació i compromís (ACT). N'hi ha prou amb uns minuts al dia.</p></div>
+  <div class="card res-card"><h3><a href="https://www.uclahealth.org/uclamindful/guided-meditations" rel="noopener">Meditacions guiades UCLA Mindful</a></h3>
+    <p class="muted">Universitat de Califòrnia a Los Angeles · àudio i text</p>
+    <p>Meditacions curtes gratuïtes en castellà, en anglès i en moltes altres llengües.</p></div>
+
+  <h2 id="angles">En anglès</h2>
+  <div class="card res-card"><h3><a href="https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself" rel="noopener">Centre for Clinical Interventions</a></h3>
+    <p class="muted">Servei públic de salut d'Austràlia Occidental · quaderns en PDF</p>
+    <p>Quaderns de TCC per mòduls sobre l'ansietat, la depressió, la preocupació, el pànic, l'ansietat social, el son, l'autoestima, el perfeccionisme, l'autocompassió i més, amb fulls de treball.</p></div>
+  <div class="card res-card"><h3><a href="https://www.nhs.uk/every-mind-matters/" rel="noopener">Every Mind Matters</a></h3>
+    <p class="muted">Servei Nacional de Salut del Regne Unit (NHS)</p>
+    <p>Consells pràctics per a l'ansietat, l'estrès, el son i l'ànim, i un pla personalitzat.</p></div>
+  <div class="card res-card"><h3><a href="https://palousemindfulness.com/" rel="noopener">Palouse Mindfulness</a></h3>
+    <p class="muted">Curs en línia · també traduït a altres llengües, com el castellà</p>
+    <p>Un curs complet de reducció de l'estrès basada en mindfulness (MBSR) de vuit setmanes, gratuït.</p></div>
+
+  <h2 id="com-triar">Com saber si un material és fiable</h2>
+  <ul>
+    <li><strong>Qui l'ha fet:</strong> un servei públic de salut, una universitat o professionals identificats.</li>
+    <li><strong>En què es basa:</strong> un tractament amb evidència, com la TCC, i cita fonts.</li>
+    <li><strong>Què promet:</strong> desconfia de qui promet curar-te o resultats ràpids.</li>
+    <li><strong>Què et demana:</strong> no hauria de demanar-te diners per sorpresa ni dades que no calen.</li>
+    <li><strong>Quan diu que busquis ajuda:</strong> un bon material t'explica quan cal parlar amb un professional.</li>
+  </ul>
+  <p>A aquest web també tens <a href="eines.html">eines d'autoajuda</a>, <a href="eines-tcc.html">eines de TCC</a> i <a href="mindfulness.html">pràctiques de mindfulness</a>.</p>
+  {sources_block(SELFHELP_SOURCES, "Hem triat aquests materials perquè són gratuïts, els fan serveis públics de salut o universitats i es basen en tractaments amb evidència. No en tenim cap relació.")}
+</div></section>'''
+write("recursos-autoajuda.html", with_scripts(page("recursos-autoajuda.html", f"Guies i cursos d'autoajuda gratuïts | {NAME}", "Guies d'autoajuda, quaderns de TCC i cursos de mindfulness gratuïts de serveis públics de salut i universitats, en castellà i en anglès.", body, "eines.html")))
 
 # ---------- Guia: com parlar-ne ----------
 body = """
@@ -905,6 +1146,8 @@ body = """
         <option value="activitat">Activitat planificada (activació conductual)</option>
         <option value="pensaments">Diari de pensaments</option>
         <option value="exposicio">Pas d'exposició (ansietat social)</option>
+        <option value="preocupacio">Temps de preocupació</option>
+        <option value="mindfulness">Pràctica de mindfulness</option>
       </select></div>
     <div class="field"><label for="r-time">Hora</label><input type="time" id="r-time" value="21:00"></div>
     <div class="field"><label for="r-freq">Freqüència</label>
@@ -1630,7 +1873,7 @@ body = '''
 <section style="padding-top:10px"><div class="container narrow article" data-read>
   <div class="notice soft"><strong>En resum</strong>Aquest web no recull dades personals, no té comptes d'usuari, no fa servir cookies ni analítica de tercers.</div>
   <h2>Dades que es guarden</h2>
-  <p>Les eines (registre d'ànim, diari de pensaments, activació conductual, diari de son, registre de pànic, eines d'ansietat social i el pla personal) i les preferències (mode fosc, mida del text) es guarden <strong>únicament al teu navegador</strong> mitjançant el seu emmagatzematge local (localStorage). No s'envien a cap servidor. Pots esborrar-les en qualsevol moment des de les mateixes eines o esborrant les dades del lloc al navegador.</p>
+  <p>Les eines (registre d'ànim, diari de pensaments, activació conductual, diari de son, registre de pànic, temps de preocupació, resolució de problemes, eines d'ansietat social i el pla personal) i les preferències (mode fosc, mida del text) es guarden <strong>únicament al teu navegador</strong> mitjançant el seu emmagatzematge local (localStorage). No s'envien a cap servidor. Pots esborrar-les en qualsevol moment des de les mateixes eines o esborrant les dades del lloc al navegador.</p>
   <p>Els resultats dels cribratges es calculen al teu dispositiu i no es desen, tret que premis «Desar el resultat al meu navegador». En aquest cas es guarda només la puntuació (mai les respostes), també únicament al teu navegador, i la pots esborrar des de la mateixa pàgina o des de «Les meves dades».</p>
   <p>Les còpies de seguretat, els resums per imprimir i els recordatoris (.ics) es generen al teu navegador i es descarreguen al teu dispositiu; mai passen per cap servidor. Si comparteixes aquests fitxers, ets tu qui en decideix el destí.</p>
   <h2>Cookies i tercers</h2>
@@ -1790,7 +2033,7 @@ write("404.html", with_scripts(page("404.html", f"Pàgina no trobada · Página 
 # El web no s'ha d'indexar: cada pàgina duu <meta name="robots" content="noindex…"> (vegeu page()).
 # NO hi ha sitemap.xml (convida a indexar) ni robots.txt amb «Disallow» (si Google no pot
 # rastrejar la pàgina, no veu el noindex i pot acabar llistant-la igualment per l'URL).
-urls = ["index.html", "trastorns.html", "eines.html", "calma.html", "professional.html", "eines-tcc.html", "ansietat-social-eines.html", "ansietat-social-assistent.html", "cribratges.html", "ajuda.html", "familiars.html", "parlar-ne.html", "joves.html", "pla.html", "cerca.html", "meves-dades.html", "fonts-i-revisio.html", "avis-legal.html", "privacitat.html", "accessibilitat.html", "pla-seguretat.html", "situacions.html", "trobar-centres.html"] + [f"{g['slug']}.html" for g in GUIDES] + [f"{x['slug']}.html" for x in SITUATIONS] + [f"trastorns/{c['slug']}.html" for c in CONDITIONS]
+urls = ["index.html", "trastorns.html", "eines.html", "calma.html", "professional.html", "eines-tcc.html", "ansietat-social-eines.html", "ansietat-social-assistent.html", "cribratges.html", "ajuda.html", "familiars.html", "parlar-ne.html", "joves.html", "pla.html", "cerca.html", "meves-dades.html", "fonts-i-revisio.html", "avis-legal.html", "privacitat.html", "accessibilitat.html", "pla-seguretat.html", "situacions.html", "trobar-centres.html", "mindfulness.html", "recursos-autoajuda.html"] + [f"{g['slug']}.html" for g in GUIDES] + [f"{x['slug']}.html" for x in SITUATIONS] + [f"trastorns/{c['slug']}.html" for c in CONDITIONS]
 
 
 write("img/favicon.svg", LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))

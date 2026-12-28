@@ -224,7 +224,8 @@ GUIDES = [
     <li><strong>Exposició gradual:</strong> apropar-se pas a pas al que fa por, sense fugir-ne. En tens un exemple a les <a href="ansietat-social-eines.html">eines per a l'ansietat social</a>.</li>
     <li><strong>Experiments conductuals:</strong> posar a prova una predicció («si dic que no, s'enfadarà») i veure què passa de veritat.</li>
     <li><strong>Respiració i relaxació:</strong> per baixar l'activació del cos. Tens <a href="eines.html#respiracio">respiració guiada</a> i <a href="eines.html#relaxacio">relaxació muscular</a>.</li>
-    <li><strong>Resolució de problemes</strong> i <strong>hàbits de son</strong>, amb el <a href="eines-tcc.html#son">diari de son</a>.</li>
+    <li><strong>Resolució de problemes</strong> i <strong>temps de preocupació</strong>: tens les eines de <a href="eines-tcc.html#problemes">resolució de problemes</a> i de <a href="eines-tcc.html#preocupacio">temps de preocupació</a>.</li>
+    <li><strong>Hàbits de son</strong>, amb el <a href="eines-tcc.html#son">diari de son</a>.</li>
   </ul>
   <div class="notice soft"><strong>Les eines no substitueixen la teràpia</strong>T'ajuden a practicar, però un professional adapta el tractament al que et passa a tu.</div>
 
@@ -234,7 +235,8 @@ GUIDES = [
   <div class="myth"><b>Mite:</b> És una teràpia freda, de fitxes.<br><b style="color:var(--ok)">Realitat:</b> La relació amb el terapeuta també és important a la TCC. Els registres només són una eina.</div>
 
   <h2 id="altres-terapies">Altres teràpies amb evidència</h2>
-  <p>La TCC no és l'única teràpia que funciona. Segons el problema, les guies també recomanen altres opcions, com la teràpia interpersonal per a la depressió, l'EMDR per a l'estrès posttraumàtic, la teràpia dialèctica conductual en el trastorn límit de la personalitat o la teràpia familiar en els trastorns alimentaris de joves. El professional t'ha d'explicar per què et proposa un tractament.</p>""",
+  <p>La TCC no és l'única teràpia que funciona. Segons el problema, les guies també recomanen altres opcions, com la teràpia interpersonal per a la depressió, l'EMDR per a l'estrès posttraumàtic, la teràpia dialèctica conductual en el trastorn límit de la personalitat o la teràpia familiar en els trastorns alimentaris de joves. El professional t'ha d'explicar per què et proposa un tractament.</p>
+  <p>Algunes teràpies combinen la TCC amb el mindfulness, com la teràpia cognitiva basada en mindfulness (MBCT), que les guies del NICE proposen per prevenir recaigudes de la depressió. En pots provar algunes pràctiques a <a href="mindfulness.html">Mindfulness i autocompassió</a>. També hi ha professionals que fan servir la <a href="hipnosi.html">hipnosi clínica</a> com a complement.</p>""",
         sources=[
             ("NHS: Cognitive behavioural therapy (CBT)", "https://www.nhs.uk/tests-and-treatments/cognitive-behavioural-therapy-cbt/", "en"),
             ("NIMH: Psychotherapies", "https://www.nimh.nih.gov/health/topics/psychotherapies", "en"),
@@ -245,6 +247,69 @@ GUIDES = [
             ("NICE: Post-traumatic stress disorder (NG116)", "https://www.nice.org.uk/guidance/ng116", "en"),
             ("NICE: Eating disorders: recognition and treatment (NG69)", "https://www.nice.org.uk/guidance/ng69", "en"),
             ("NICE: Borderline personality disorder: recognition and management (CG78)", "https://www.nice.org.uk/guidance/cg78", "en"),
+        ],
+    ),
+    dict(
+        slug="hipnosi",
+        icon="🌀",
+        h1="La hipnosi clínica: què és i quan pot ajudar",
+        title="Hipnosi clínica: què és, per a què serveix i riscos",
+        desc="Què és la hipnosi clínica, per a què hi ha proves que ajuda, quins mites cal descartar, quins riscos té i com triar un professional.",
+        lead="Alguns professionals sanitaris la fan servir com a complement d'altres tractaments. No té res a veure amb els espectacles de la televisió.",
+        toc=[("que-es", "Què és"), ("mites", "Mites"), ("evidencia", "Per a què hi ha més proves"),
+             ("no-serveix", "Per a què no hi ha prou proves"), ("riscos", "Riscos i quan no és recomanable"), ("triar", "Com triar un professional")],
+        body="""
+  <h2 id="que-es">Què és</h2>
+  <p>La Societat de Psicologia de la Hipnosi (divisió 30 de l'Associació Americana de Psicologia) la defineix com un estat de consciència amb l'atenció molt concentrada i menys atenció al que passa al voltant, en què la persona respon més fàcilment a les suggestions.</p>
+  <p>A la consulta, el professional sol començar amb unes instruccions per relaxar-te i concentrar-te. Després et fa suggestions relacionades amb l'objectiu: per exemple, notar menys el dolor o sentir més calma davant d'una prova mèdica. Sovint t'ensenya a fer autohipnosi perquè ho puguis practicar a casa.</p>
+  <p>No és dormir. Estàs despert/a, t'adones del que t'envolta i no perds el control.</p>
+  <div class="notice soft"><strong>És una tècnica, no una teràpia sencera</strong>La hipnosi clínica es fa servir dins d'un tractament, juntament amb altres tècniques. Per exemple, es pot combinar amb la <a href="que-es-la-tcc.html">TCC</a>.</div>
+
+  <h2 id="mites">Mites</h2>
+  <div class="myth"><b>Mite:</b> La persona que hipnotitza et controla i et pot fer fer qualsevol cosa.<br><b style="color:var(--ok)">Realitat:</b> No perds el control. La hipnosi clínica, precisament, busca que aprenguis a regular-te tu.</div>
+  <div class="myth"><b>Mite:</b> La hipnosi és el que surt a la televisió.<br><b style="color:var(--ok)">Realitat:</b> Els espectacles la fan servir com a teatre. La Divisió de Psicoteràpia del Consell General de la Psicologia d'Espanya ha criticat aquests programes perquè en donen una imatge falsa. A més, fer servir com a espectacle una tècnica sanitària pot afavorir l'intrusisme.</div>
+  <div class="myth"><b>Mite:</b> Amb hipnosi pots recuperar amb exactitud records oblidats.<br><b style="color:var(--ok)">Realitat:</b> La hipnosi pot crear records falsos. Per això no s'ha de fer servir per «descobrir» traumes o fets del passat.</div>
+
+  <h2 id="evidencia">Per a què hi ha més proves</h2>
+  <p>Una revisió de 2024 va reunir 49 metanàlisis publicades en els últims 20 anys. Les proves més sòlides eren per a:</p>
+  <ul>
+    <li><strong>Procediments mèdics:</strong> per reduir el dolor i el malestar durant intervencions, proves o cirurgies.</li>
+    <li><strong>El dolor:</strong> com a part del tractament.</li>
+  </ul>
+  <p>També hi ha resultats en infants i adolescents. Però només 9 de les 49 metanàlisis eren de bona qualitat, i encara cal comparar millor la hipnosi amb els tractaments que ja funcionen.</p>
+  <p>En la <strong>síndrome del còlon irritable</strong>, les guies del NICE (Regne Unit) proposen valorar una teràpia psicològica (TCC, hipnoteràpia o una altra) quan els símptomes continuen després de 12 mesos de tractament amb medicaments.</p>
+
+  <h2 id="no-serveix">Per a què no hi ha prou proves</h2>
+  <ul>
+    <li><strong>Deixar de fumar:</strong> una revisió Cochrane de 2019 no va trobar proves fiables que la hipnoteràpia ajudi més que altres tipus de suport. Si vols deixar de fumar, parla amb el teu CAP: hi ha tractaments que sí que funcionen.</li>
+    <li><strong>Recuperar records:</strong> pel risc de records falsos.</li>
+    <li><strong>Com a tractament únic</strong> de problemes com la depressió greu o la psicosi.</li>
+  </ul>
+  <p>Desconfia de qui promet resultats ràpids o garantits, en una sola sessió o per a qualsevol problema.</p>
+
+  <h2 id="riscos">Riscos i quan no és recomanable</h2>
+  <p>Amb un professional qualificat i amb experiència, la hipnosi es considera segura. De vegades pot provocar mareig, mal de cap, ansietat, mal de panxa o records falsos.</p>
+  <p>No és recomanable si tens:</p>
+  <ul>
+    <li>una depressió greu;</li>
+    <li>psicosi;</li>
+    <li>un problema amb l'alcohol o altres drogues;</li>
+    <li>un dolor crònic que encara no ha valorat un metge.</li>
+  </ul>
+
+  <h2 id="triar">Com triar un professional</h2>
+  <ul>
+    <li><strong>Que sigui un professional sanitari:</strong> un psicòleg o psicòloga sanitari/ària o un metge o metgessa col·legiat/da, amb formació en hipnosi. Pots comprovar la col·legiació, com t'expliquem a <a href="professional.html#confianca">com triar un psicòleg</a>.</li>
+    <li><strong>Que t'expliqui per què</strong> te la proposa, què en pots esperar i amb quines altres tècniques la combinarà.</li>
+    <li><strong>Desconfia</strong> de la «regressió» per trobar records oblidats o vides passades, de les promeses de curació i de qui no és professional sanitari.</li>
+  </ul>""",
+        sources=[
+            ("Elkins G. R. et al. (2015). Advancing Research and Practice: The Revised APA Division 30 Definition of Hypnosis. International Journal of Clinical and Experimental Hypnosis, 63(1), 1-9", "https://doi.org/10.1080/00207144.2014.961870", "en"),
+            ("Rosendahl J., Alldredge C. T., Haddenhorst A. (2024). Meta-analytic evidence on the efficacy of hypnosis for mental and somatic health issues: a 20-year perspective. Frontiers in Psychology, 14", "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1330238/full", "en"),
+            ("NICE: Irritable bowel syndrome in adults: diagnosis and management (CG61)", "https://www.nice.org.uk/guidance/cg61/chapter/Recommendations", "en"),
+            ("Barnes J. et al. (2019). Hypnotherapy for smoking cessation. Cochrane Database of Systematic Reviews", "https://doi.org/10.1002/14651858.CD001008.pub3", "en"),
+            ("Better Health Channel (Govern de Victòria, Austràlia): Hypnosis", "https://www.betterhealth.vic.gov.au/health/ConditionsAndTreatments/hypnosis", "en"),
+            ("Infocop (Consejo General de la Psicología): El uso de la hipnosis en los espectáculos de televisión", "https://www.infocop.es/el-uso-de-la-hipnosis-en-los-espectaculos-de-television/", "es"),
         ],
     ),
 ]

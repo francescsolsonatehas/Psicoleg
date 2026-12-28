@@ -227,6 +227,19 @@ Resultat
 Après
 Qüestionaris (PHQ-9, GAD-7 i CBI)
 Qüestionari
+Temps de preocupació
+Hi puc fer alguna cosa
+No depèn de mi: la deixo anar
+Ja no em preocupa
+Preocupació
+Revisió
+Resolució de problemes
+Problema
+Solucions pensades
+Solució triada
+Pla
+Quan
+Com ha anat
 <p class="muted">No hi ha dades per mostrar.</p>
 <h2>Resum de registres</h2><p class="muted">Generat el 
  des del web Psicòleg. Dades escrites per la mateixa persona: no constitueixen un diagnòstic.</p>
@@ -253,6 +266,10 @@ Un pas petit per a avui: fes l'activitat que has planificat.
 Si avui t'ha vingut un pensament que pesa, mira'l amb distància.
 Un pas d'exposició
 Un pas petit amb la situació que et costa.
+La meva estona per a les preocupacions
+Repassa les preocupacions que has ajornat avui.
+Una pausa de mindfulness
+Uns minuts de pràctica guiada.
 Aguanta
 Mans i avantbraços
 Braços i bíceps
@@ -318,6 +335,8 @@ Apunta com et sents al registre d'ànim.
 Fes una passejada curta i fixa't en què veus i sents.
 Dedica uns minuts a alguna cosa que t'agradi, només pel plaer de fer-la.
 Posa't un recordatori suau a l'agenda.
+Queden {0}
+Pausa
 Els meus senyals d'alerta
 Coses que puc fer jo sol/a per calmar-me
 Persones a qui puc demanar ajuda
@@ -385,6 +404,16 @@ Vols esborrar el diari de son?
 Últims 30 dies: {0} atacs · durada mitjana {1} min · intensitat mitjana {2}/100.
 Últims 30 dies: {0} atac · durada mitjana {1} min · intensitat mitjana {2}/100.
 Vols esborrar el registre de pànic?
+Fer-ne un pla
+No tens cap preocupació apuntada.
+Preocupacions revisades: {0} de {1}. Ja no et preocupaven quan les has revisat: {2}.
+Escriu la preocupació en poques paraules.
+Vols esborrar la llista de preocupacions?
+Com ha anat?
+Desar la revisió
+Encara no has desat cap pla.
+Escriu primer quin és el problema.
+Vols esborrar tots els plans?
 Carregant la llibreria...
 El teu navegador no admet WebGPU (prova Chrome o Edge d'escriptori recents). Pots usar Ollama local.
 El navegador té WebGPU però no ha trobat cap targeta gràfica compatible. Prova Chrome o Edge d'escriptori actualitzats, o usa Ollama local.

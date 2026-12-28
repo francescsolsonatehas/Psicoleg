@@ -21,6 +21,7 @@ b54fb4	Canviar entre mode clar i fosc
 f048d5	<span#0>Ansietat i relacionats</span>
 74ea04	🌊 Trastorn d'ansietat generalitzada
 935c0f	<strong>Si ara tens un atac de pànic o t'estàs angoixant</strong><a#0>Segueix els passos de «Calma't ara» →</a>
+d4c1e9	<strong>Per a les preocupacions</strong>Prova el <a#0>temps de preocupació</a> i la <a#1>resolució de problemes</a>, dues tècniques de TCC.
 f92070	<strong>Informació, no diagnòstic</strong>Aquesta fitxa és informativa. Només un professional pot valorar la teva situació.
 ed0e53	En aquesta pàgina
 8b9e4b	<strong>En aquesta pàgina</strong>
@@ -172,6 +173,7 @@ ff1afd	Tristesa persistent o pèrdua d'interès que afecta la vida diària.
 8f63f4	<span#0>Estat d'ànim</span>
 8a7077	🌧️ Depressió
 baf518	<strong>Si estàs en perill ara</strong>Truca al <a#0>112</a> o al <a#1>024</a> (gratuït, 24 h). No cal que estiguis sol/a amb això.
+c27583	<strong>Pràctiques de mindfulness</strong>Les guies del NICE proposen la teràpia cognitiva basada en mindfulness (MBCT) per prevenir recaigudes. En pots provar algunes pràctiques a <a#0>Mindfulness i autocompassió</a>.
 78bfe0	La depressió és més que estar trist uns dies. És un trastorn de l'estat d'ànim que afecta la forma de sentir, pensar i actuar, i que dura setmanes o mesos.
 f3a648	<strong>Font principal:</strong> <a#0>Canal Salut: Depressió</a> (en català)
 c94d2e	Tristesa o buit la major part del dia
@@ -627,10 +629,10 @@ b96301	Respon cinc preguntes i rep un pla de petits passos pensat per a tu.
 6a8a64	Cuidar-me cada dia
 641d00	Registre d'ànim
 a7cd0d	Apunta com et sents. Es guarda només al teu dispositiu.
-407857	Diari de pensaments
-48c6cb	Una eina de teràpia cognitiva per mirar els pensaments amb distància.
+8563c8	Mindfulness i autocompassió
+f86e23	Pràctiques guiades de 3 a 10 minuts, amb guia per veu.
 7ef4fc	Eines de TCC
-18ad75	Activació conductual, diari de son i registre de pànic.
+f92ae6	Activació conductual, son, pànic, preocupacions i resolució de problemes.
 1f33f4	Parlar-ne i acompanyar
 910a5e	Com parlar-ne
 3c5240	Frases i consells per dir-ho a la família, al metge i a la feina.
@@ -648,11 +650,17 @@ a040a6	<span#0>Dia a dia</span>
 02b0b6	Exercicis breus basats en tècniques conegudes. Són un suport, no un tractament.
 7b11de	<strong>Atenció</strong>Si algun exercici t'incomoda o et fa sentir pitjor, atura'l. Si estàs en crisi, vés a <a#0>ajuda urgent</a>.
 86a2ad	🌱 Eines de TCC
-87f4ff	Activació conductual per a la depressió, diari de son i registre de pànic.
+2e4715	Activació conductual, diari de son, registre de pànic, temps de preocupació i resolució de problemes.
 8edc61	<a#0>Obrir les eines de TCC</a>
 30cda6	🫥 Ansietat social
 1341d8	Eines específiques de TCC: jerarquia d'exposició, registre de pensaments socials i experiments conductuals.
 55635d	<a#0>Obrir les eines d'ansietat social</a>
+ee6ffe	🧘 Mindfulness i autocompassió
+4f93a4	Pràctiques guiades de 3 a 10 minuts, amb guia per veu: respiració, exploració del cos, fulles al riu i més.
+c91468	<a#0>Obrir les pràctiques</a>
+63e26b	📚 Guies i cursos gratuïts
+35b5f3	Materials d'autoajuda de serveis públics de salut i universitats, en castellà i en anglès.
+7d67d4	<a#0>Veure els materials</a>
 1c90a3	🫁 Respiració guiada
 7baa69	Segueix el cercle. Escull un patró i respira pel nas si pots.
 a8ac49	Patró
@@ -781,11 +789,11 @@ f71056	Els teus experiments
 bf0f11	Practica converses socials i reformula pensaments amb un model que s'executa al teu dispositiu.
 521ee7	<a#0>Provar l'assistent</a>
 dc0d1f	<strong>I si em costa massa?</strong>És normal. Fes passos més petits o parla-ho amb un psicòleg: la TCC amb exposició és el tractament amb més evidència per a l'ansietat social. <a#0>Llegeix la fitxa</a> · <a#1>Trobar ajuda</a>
-bf862d	Eines de TCC: activació conductual, son i pànic | Psicòleg
-e5ac3d	Activació conductual per a la depressió, diari de son i registre de pànic. Eines de TCC que es guarden només al teu dispositiu.
+499be8	Eines de TCC: ànim, son, pànic i preocupacions | Psicòleg
+169ce1	Activació conductual, diari de son, registre de pànic, temps de preocupació i resolució de problemes. Eines de TCC que es guarden només al teu dispositiu.
 129c8a	<span#0>TCC · autoajuda</span>
-394f52	Activació conductual, diari de son i registre de pànic
-61c301	Tres eines de teràpia cognitivo-conductual per a la depressió, l'insomni i l'ansietat. Es guarden només al teu navegador.
+2f59d8	Eines de TCC: ànim, son, pànic i preocupacions
+684296	Cinc eines de teràpia cognitivoconductual: activació conductual, diari de son, registre de pànic, temps de preocupació i resolució de problemes. Es guarden només al teu navegador.
 4ac308	<strong>Un suport, no un tractament</strong>Si fa setmanes que et sents malament, t'han passat atacs de pànic repetits o no dorms des de fa mesos, parla-ho amb el teu metge o un psicòleg. <a#0>Trobar ajuda</a>
 e3df2a	🌱 Activació conductual (depressió)
 4940cc	Quan estàs decaigut/da, l'impuls és fer menys, i això empitjora l'ànim. La idea és al revés: <strong>fer primer, i la motivació ja vindrà</strong>. Planifica activitats petites, i anota després quin plaer i domini t'han donat de veritat.
@@ -850,7 +858,181 @@ a64230	Què vaig fer (i va passar?)
 cdde1c	Ex.: vaig sortir; després va baixar
 75e115	Esborrar registre
 0177cb	<strong>Per saber-ne més</strong>Llegeix la fitxa de <a#0>trastorn de pànic</a> i prova la <a#1>respiració guiada</a>.
+dd4eeb	⏳ Temps de preocupació
+d6fa29	Quan les preocupacions t'acompanyen tot el dia, pot ajudar ajornar-les a una estona fixa. No es tracta de prohibir-te pensar-hi, sinó de decidir quan.
+c71b7f	<strong>Tria una estona</strong> de 15 o 20 minuts cada dia, a la mateixa hora i al mateix lloc. Millor que no sigui just abans d'anar a dormir.
+1859f7	<strong>Durant el dia, quan et vingui una preocupació,</strong> apunta-la aquí en poques paraules i digues-te: «Hi pensaré a la meva estona.» Després torna al que feies.
+301f56	<strong>A la teva estona,</strong> repassa la llista i, per a cada preocupació, pregunta't si hi pots fer alguna cosa.
+aae6c1	Què em preocupa
+d7c964	Ex.: i si no acabo la feina a temps?
+02417d	Apuntar i ajornar
+e8bc22	Per a la meva estona
+9043cb	Esborrar la llista
+19a8e0	<strong>A l'hora de revisar-les</strong>Si <strong>hi pots fer alguna cosa</strong>, fes-ne un pla amb la <a#0>resolució de problemes</a>. Si <strong>no depèn de tu</strong>, o és un «i si...?» que potser no passarà, prova de deixar-la anar amb l'exercici <a#1>Fulles al riu</a>. Sovint, quan arriba l'hora, algunes preocupacions ja no semblen tan importants. Pots crear un <a#2>recordatori</a> per a la teva estona.
+fedab4	🧩 Resolució de problemes
+574e1e	Quan un problema et bloqueja, ajuda dividir-lo en passos. Fes-ho amb calma i, si pots, amb una persona de confiança.
+ed1b45	1. Quin és el problema? Descriu-lo de manera concreta, en una frase.
+33ed3d	Ex.: aquest mes no m'arriba per pagar el lloguer
+fb848f	2. Escriu totes les solucions que se t'acudeixin, una per línia, sense jutjar-les.
+1b6c7e	Ex.: parlar amb el propietari, demanar informació a serveis socials...
+c364b9	3. Pensa els pros i els contres de cada una. Quina sembla més útil i possible?
+c57925	4. Pla: quins passos petits i concrets faràs?
+85f33e	Què faràs primer? Què necessites? Qui et pot ajudar?
+7b2718	Quan començaràs?
+158ff0	Ex.: dilluns a les 10
+be80e6	Desar el pla
+b984a5	Els teus plans
+36ef1f	Esborrar els plans
+351e76	<strong>5. Revisa com ha anat</strong>Després de provar-ho, apunta-ho al pla. Si no ha funcionat, no has fallat: torna a la llista de solucions i prova'n una altra. Si el problema és gran, com un deute, un desnonament o violència, busca suport: <a#0>Trobar ajuda</a>.
 9c4b67	<strong>Porta-ho a la consulta</strong>Pots <a#0>imprimir o descarregar</a> aquests registres per ensenyar-los al teu metge o psicòleg.
+1937f0	Mindfulness i autocompassió: pràctiques guiades | Psicòleg
+a79295	Pràctiques guiades de mindfulness i autocompassió de 3 a 10 minuts, amb guia per veu: respiració, exploració del cos, fulles al riu i més.
+31a537	<span#0>Pràctiques guiades</span>
+c79a6b	Pràctiques de 3 a 10 minuts per entrenar l'atenció al moment present i tractar-te amb més amabilitat. Les pots seguir amb el text o amb guia per veu.
+e3d122	<strong>Un entrenament, no un tractament</strong>Si una pràctica et fa sentir pitjor, para. Si estàs en un moment de crisi, vés a <a#0>Calma't ara</a> o truca al <a#1>024</a>.
+0fd73b	<a#0>Què diu la recerca</a>
+44503d	<a#0>Abans de començar</a>
+33a418	<a#0>Pràctiques guiades</a>
+25116b	<a#0>Pràctiques del dia a dia</a>
+a233c6	<a#0>Per anar més enllà</a>
+ff6958	El mindfulness (en català, <em>atenció plena</em>) és entrenar l'atenció per adonar-te del que passa ara mateix: la respiració, el cos, els sons, els pensaments i les emocions. Es fa amb curiositat i sense jutjar el que notes.
+cc4faf	No es tracta de deixar la ment en blanc ni de relaxar-te a la força. La ment se n'anirà sovint a altres coses. Adonar-te'n i tornar és, precisament, l'entrenament.
+247f22	L'<strong>autocompassió</strong> és tractar-te amb la mateixa amabilitat que tindries amb un bon amic que ho passa malament. No és compadir-te ni deixar-ho tot córrer: és cuidar-te per poder afrontar les coses.
+de8229	Què diu la recerca
+30a075	Els programes de <strong>vuit setmanes en grup</strong> són els que tenen més estudis: la reducció de l'estrès basada en mindfulness (MBSR) i la teràpia cognitiva basada en mindfulness (MBCT).
+b8666d	Les guies clíniques del NICE (Regne Unit) inclouen el mindfulness i la meditació en grup entre les opcions per a la <a#0>depressió</a> menys greu. També proposen la MBCT per prevenir recaigudes.
+9fa9bd	Una metanàlisi de 2016 amb dades de nou assajos va trobar que la MBCT reduïa el risc de tornar a tenir una depressió en persones que n'havien tingut diverses.
+4943c9	Una revisió de 2018 va trobar que els programes basats en mindfulness funcionaven millor que no fer res i de manera semblant a altres tractaments amb evidència. Els resultats més clars eren en la depressió, el dolor, el tabac i les addiccions.
+3ca27a	Les pràctiques breus que fas pel teu compte, com les d'aquesta pàgina, tenen menys estudis. Són una bona manera de començar, però no substitueixen un programa amb un instructor format ni un tractament.
+c916fb	Abans de començar
+01faef	Comença amb pràctiques curtes. Si pots, fes-les cada dia a la mateixa hora.
+8b2c86	<strong>No va bé a tothom.</strong> Algunes persones noten més ansietat, tristesa o records dolorosos, o una sensació estranya de desconnexió. Una revisió de 2020 va trobar efectes no desitjats en una part petita dels participants, també en persones sense problemes de salut mental previs.
+782db3	Si et passa, obre els ulls, posa l'atenció en una cosa de fora (els sons, els peus a terra), fes la pràctica més curta o para. No cal forçar-te.
+0591cf	Si ara estàs en una depressió greu, has viscut un trauma o has tingut episodis psicòtics, és millor que ho facis amb l'acompanyament d'un professional.
+4163c8	Pràctiques guiades
+5cc39d	Prem «Començar» i segueix el text. Amb la guia per veu, el navegador et llegeix cada pas i pots tancar els ulls. Mantenim la pantalla encesa mentre dura la pràctica, si el navegador ho permet.
+7e247a	Respiració conscient <span#0>5 min</span>
+8d1b73	La pràctica bàsica: portar l'atenció a la respiració i tornar-hi cada cop que la ment se'n va.
+69da79	Prem «Començar» quan estiguis a punt.
+1eb751	Acabar
+beaa93	Opcions de la pràctica
+92e05d	<span>Campana al principi i al final</span>
+50736f	Llegir tot el text
+e3b24b	Seu en una postura còmoda, amb l'esquena recta però sense tensió. Pots tancar els ulls o mirar un punt a terra.
+ecd344	Nota el contacte del cos amb la cadira i dels peus amb el terra. No cal canviar res.
+7dfd00	Porta l'atenció a la respiració. Busca on la notes més: al nas, al pit o a la panxa.
+ddb23c	No cal respirar de cap manera especial. Només observa l'aire que entra i l'aire que surt.
+837011	Si la ment se'n va a pensaments, sons o plans, és normal. Quan te n'adonis, torna amablement a la respiració.
+44d570	Cada cop que te n'adones i tornes, estàs fent la pràctica. No és cap error.
+a70d99	Continua observant cada inspiració i cada expiració, com si fos la primera.
+ad42fa	Ara amplia l'atenció a tot el cos, aquí, respirant.
+c6b836	Quan vulguis, obre els ulls i mou-te a poc a poc.
+517afb	Has acabat. Abans de continuar, nota com et sents ara.
+f12c21	Espai de respiració de 3 minuts <span#0>3 min</span>
+b89259	Una pausa curta en tres passos per fer en qualsevol moment del dia. Ve de la teràpia cognitiva basada en mindfulness (MBCT).
+754620	Atura't on siguis. Seu o queda't dret, amb l'esquena recta. Si pots, tanca els ulls.
+f4a473	Primer pas: adona't de què passa ara. Quins pensaments hi ha? Quines emocions? Què notes al cos? Només observa-ho, sense canviar res.
+994a18	Segon pas: recull l'atenció i porta-la a la respiració, a la panxa. Segueix cada inspiració i cada expiració. Si la ment se'n va, torna a la respiració.
+56aa1a	Tercer pas: amplia l'atenció a tot el cos, amb la respiració. La postura, la cara, les mans. Si notes una zona tensa o incòmoda, respira cap allà.
+d38491	Quan vulguis, obre els ulls i continua el dia.
+4ddee0	Exploració del cos <span#0>10 min</span>
+e37f32	Recórrer el cos amb l'atenció, dels peus al cap, notant el que hi hagi. També pot ajudar a l'hora d'anar a dormir.
+38c5a8	Estira't d'esquena o seu còmodament. Tanca els ulls si et va bé. Durant uns minuts, recorreràs el cos amb l'atenció.
+d10b74	Fes un parell de respiracions una mica més profundes i nota el pes del cos sobre el llit, el terra o la cadira.
+6c0b0a	Porta l'atenció als peus: els dits, les plantes, els talons. Nota el que hi hagi: calor, fred, formigueig, pressió, o res en especial.
+bc5531	Puja a les cames: els turmells, els panxells, els genolls i les cuixes. Si notes tensió, no cal que la treguis. Només la reconeixes.
+9cc55c	Ara la part baixa de l'esquena i la panxa, que puja i baixa amb la respiració.
+e7b17f	Puja per l'esquena i el pit. Nota com es mouen quan respires.
+c77dbf	Porta l'atenció a les mans: els dits, els palmells, els canells. Després, als braços, fins a les espatlles.
+7ce6de	Ara el coll i la cara: la mandíbula, la boca, les galtes, els ulls i el front. Si alguna zona està tensa, deixa-la estar com està.
+510655	Si la ment se n'ha anat, és normal. Torna a la part del cos on eres.
+bb0a97	Ara nota el cos sencer, de cap a peus, respirant. Tot el cos, aquí i ara.
+8392d8	Per acabar, mou a poc a poc els dits de les mans i dels peus. Quan vulguis, obre els ulls.
+03633e	Pausa d'autocompassió <span#0>5 min</span>
+9e17a0	Per a un moment difícil: reconèixer el que sents, recordar que no ets l'única persona que hi passa i tractar-te amb amabilitat. Si et ve molta emoció, és normal; pots parar quan vulguis.
+06e435	Pensa en una situació que ara et fa patir una mica. Millor que no sigui la més difícil: tria'n una de mitjana per començar.
+9b8718	Imagina-la i nota què sents al cos: on hi ha tensió, pes o malestar.
+a87c15	Ara digues-te, en silenci: «Això és un moment difícil. Em fa mal.» Reconèixer-ho ja és una manera de cuidar-te.
+a0127f	Recorda que el patiment forma part de la vida. Moltes persones, ara mateix, se senten com tu. No ets l'única persona que passa per això.
+f0d29e	Si et va bé, posa una mà al pit o on et doni calma. Nota la calor i el contacte de la mà.
+35ccdc	Ara digues-te alguna cosa amable, com ho faries amb un bon amic. Per exemple: «Que em pugui tractar amb amabilitat.» «Que em pugui donar el que necessito.»
+a95796	Si et costa trobar les paraules, pensa què diries a una persona que estimes si estigués com tu ara. Prova de dir-t'ho a tu.
+da0807	Queda't uns moments amb la mà al pit i la respiració. Quan vulguis, obre els ulls.
+2d6a76	Fulles al riu <span#0>6 min</span>
+a9bfcc	Un exercici de la teràpia d'acceptació i compromís (ACT). No es tracta de fer fora els pensaments, sinó de veure'ls passar sense que t'arrosseguin.
+eba759	Seu còmodament i tanca els ulls, o mira un punt fix.
+67e413	Imagina que ets a la vora d'un riu tranquil. L'aigua baixa lentament, i hi suren fulles.
+9373f0	Cada vegada que et vingui un pensament, sigui quin sigui, posa'l sobre una fulla i deixa que se l'emporti el corrent.
+686a2f	Si el pensament és una imatge, posa-hi la imatge. Si és una paraula, posa-hi la paraula. També els pensaments agradables.
+d3dd87	No cal empènyer les fulles ni fer-les anar més de pressa. Només observa com arriben i se'n van.
+b82ebc	Si t'enganxes a un pensament i el riu desapareix, és normal. Quan te n'adonis, torna a la vora del riu i continua.
+e481b2	Si et ve el pensament «això no funciona» o «ho faig malament», posa'l també en una fulla.
+ca3733	Continua observant, sense pressa, fulla rere fulla.
+818b7a	Deixa anar la imatge del riu. Nota on ets, els sons, el cos. Quan vulguis, obre els ulls.
+8511d0	Temporitzador amb campana <span#0>5-20 min</span>
+cf0672	Per quan ja coneixes les pràctiques i vols fer-ne una pel teu compte, en silenci.
+ca235c	Durada
+e7810a	5 minuts
+3bda6d	10 minuts
+033136	15 minuts
+022516	20 minuts
+a54d51	Practica en silenci: la respiració, els sons o el cos. Si la ment se'n va, torna-hi. La campana sonarà al final.
+0aa37e	Pràctiques del dia a dia
+d1e2da	També pots practicar sense temporitzador, en coses que ja fas:
+90d4c2	<strong>Una activitat de cada dia:</strong> dutxar-te, rentar-te les dents o fer el cafè fixant-te en el que notes: l'aigua, les olors, els sons.
+b7c224	<strong>Menjar amb atenció:</strong> els primers mossos d'un àpat, sense pantalles. Mira el menjar i nota'n l'olor, la textura i el gust.
+888938	<strong>Caminar amb atenció:</strong> uns minuts notant com el peu toca a terra, el pes del cos i l'aire a la cara.
+568a1e	<strong>Tres respiracions:</strong> abans d'obrir el correu o d'entrar en una reunió, para i fes tres respiracions lentes notant l'aire.
+dadf6d	Per anar més enllà
+c21474	<a#0>UCLA Mindful</a>: meditacions guiades gratuïtes de la Universitat de Califòrnia, en castellà, en anglès i en moltes altres llengües, amb el text de cada una.
+2f9172	<a#0>Palouse Mindfulness</a>: un curs MBSR complet de vuit setmanes, gratuït i en línia, en anglès i amb traduccions a altres llengües, com el castellà.
+cd1301	<a#0>Self-Compassion</a>: pràctiques guiades d'autocompassió de la investigadora Kristin Neff, en anglès.
+3df4a5	<a#0>OMS: «En temps d'estrès, fes el que importa»</a>: una guia il·lustrada d'autoajuda basada en la teràpia d'acceptació i compromís, en castellà, en anglès i en altres llengües.
+463a5e	Els <strong>programes de vuit setmanes en grup</strong> (MBSR o MBCT) els fan instructors formats. Si tens depressió o n'has tingut, pregunta al teu psicòleg o al teu metge si la MBCT et pot anar bé.
+d52dcb	Més materials gratuïts a <a#0>Guies i cursos d'autoajuda gratuïts</a>.
+b8feb6	<strong>Fonts</strong>
+cd1de7	Aquesta pàgina és una síntesi divulgativa feta amb ajuda d'IA a partir d'aquestes fonts. Els textos de les pràctiques són propis, basats en exercicis habituals del mindfulness, la MBCT i l'ACT.
+4f7eb9	<a#0>NHS: Mindfulness</a> <span#1>(en anglès)</span>
+6fdf61	<a#0>Kuyken W. et al. (2016). Efficacy of Mindfulness-Based Cognitive Therapy in Prevention of Depressive Relapse: An Individual Patient Data Meta-analysis From Randomized Trials. JAMA Psychiatry, 73(6), 565-574</a> <span#1>(en anglès)</span>
+e4ddfb	<a#0>Goldberg S. B. et al. (2018). Mindfulness-based interventions for psychiatric disorders: A systematic review and meta-analysis. Clinical Psychology Review, 59, 52-60</a> <span#1>(en anglès)</span>
+d5b751	<a#0>Farias M. et al. (2020). Adverse events in meditation practices and meditation-based therapies: a systematic review. Acta Psychiatrica Scandinavica, 142(5), 374-393</a> <span#1>(en anglès)</span>
+6496cf	<a#0>OMS: Doing What Matters in Times of Stress: An Illustrated Guide (2020)</a> <span#1>(en anglès)</span>
+9c654a	Guies i cursos d'autoajuda gratuïts | Psicòleg
+2131cf	Guies d'autoajuda, quaderns de TCC i cursos de mindfulness gratuïts de serveis públics de salut i universitats, en castellà i en anglès.
+6dcbac	<span#0>Autoajuda</span>
+9fc808	Guies i cursos d'autoajuda gratuïts
+b266b2	Materials gratuïts de serveis públics de salut i universitats, basats en tractaments amb evidència. Són en castellà o en anglès.
+6a9db7	<strong>Abans de començar</strong>L'autoajuda va millor per a problemes lleus o moderats, i encara més si un professional te'n fa el seguiment: és el que les guies clíniques anomenen <em>autoajuda guiada</em>. Si fa setmanes que estàs malament, parla-ho amb el teu metge o un psicòleg. <a#0>Trobar ajuda</a>
+1fb13d	En castellà
+df9ccf	<a#0>Guies d'autoajuda per a la depressió i els trastorns d'ansietat</a>
+087458	Servei Andalús de Salut · PDF
+aaba5b	Les van fer professionals de salut mental de l'Hospital Regional de Màlaga. Hi ha guies per entendre l'ansietat, la depressió, el pànic o el TOC, i guies amb exercicis per resoldre problemes, dormir millor, relaxar-se, organitzar les activitats, afrontar les preocupacions, millorar l'ànim amb activitat física i millorar l'autoestima.
+0e1516	<a#0>En temps d'estrès, fes el que importa</a>
+fd7c11	Organització Mundial de la Salut · guia il·lustrada en PDF, també en anglès i altres llengües
+b4ecbd	Una guia breu per gestionar l'estrès amb tècniques de la teràpia d'acceptació i compromís (ACT). N'hi ha prou amb uns minuts al dia.
+26a783	<a#0>Meditacions guiades UCLA Mindful</a>
+0a5d35	Universitat de Califòrnia a Los Angeles · àudio i text
+0205ba	Meditacions curtes gratuïtes en castellà, en anglès i en moltes altres llengües.
+1744b8	En anglès
+07f891	<a#0>Centre for Clinical Interventions</a>
+e1011b	Servei públic de salut d'Austràlia Occidental · quaderns en PDF
+73e1bd	Quaderns de TCC per mòduls sobre l'ansietat, la depressió, la preocupació, el pànic, l'ansietat social, el son, l'autoestima, el perfeccionisme, l'autocompassió i més, amb fulls de treball.
+88015e	<a#0>Every Mind Matters</a>
+010415	Servei Nacional de Salut del Regne Unit (NHS)
+9acf3f	Consells pràctics per a l'ansietat, l'estrès, el son i l'ànim, i un pla personalitzat.
+e883df	<a#0>Palouse Mindfulness</a>
+5a0f74	Curs en línia · també traduït a altres llengües, com el castellà
+171c48	Un curs complet de reducció de l'estrès basada en mindfulness (MBSR) de vuit setmanes, gratuït.
+625705	Com saber si un material és fiable
+136b68	<strong>Qui l'ha fet:</strong> un servei públic de salut, una universitat o professionals identificats.
+9d8c0e	<strong>En què es basa:</strong> un tractament amb evidència, com la TCC, i cita fonts.
+73e9f5	<strong>Què promet:</strong> desconfia de qui promet curar-te o resultats ràpids.
+fdfe84	<strong>Què et demana:</strong> no hauria de demanar-te diners per sorpresa ni dades que no calen.
+00b6f3	<strong>Quan diu que busquis ajuda:</strong> un bon material t'explica quan cal parlar amb un professional.
+fa13ac	A aquest web també tens <a#0>eines d'autoajuda</a>, <a#1>eines de TCC</a> i <a#2>pràctiques de mindfulness</a>.
+63e198	Hem triat aquests materials perquè són gratuïts, els fan serveis públics de salut o universitats i es basen en tractaments amb evidència. No en tenim cap relació.
+e1b4cf	<a#0>Servicio Andaluz de Salud: Guía de autoayuda para la depresión y los trastornos de ansiedad</a> <span#1>(en castellà)</span>
+236b63	<a#0>Centre for Clinical Interventions: Looking After Yourself</a> <span#1>(en anglès)</span>
 44bb76	Com parlar-ne: família, metge i feina | Psicòleg
 758da5	Guia pràctica amb frases i consells per parlar de salut mental amb la família, el metge de capçalera i a la feina.
 fcbe82	<span#0>Guia pràctica</span>
@@ -858,7 +1040,6 @@ f8c74f	Posar paraules al que et passa és un pas gran. Aquí tens idees i frases
 eba3f5	<strong>No cal fer-ho perfecte</strong>No necessites tenir-ho tot clar ni les paraules exactes. Pots començar només dient «no m'estic trobant bé».
 4f2312	<a#0>Amb la família i amics</a><a#1>Amb el metge</a><a#2>A la feina</a>
 1d01c2	Amb un familiar o amic
-c916fb	Abans de començar
 b1e98c	Tria una persona en qui confiïs, no necessàriament la primera que et vingui al cap.
 6d680c	Busca un moment tranquil, sense presses ni distraccions. Pot ser caminant o per missatge, si et costa de cara a cara.
 00b553	Decideix què vols demanar: <em>escolta</em>, <em>companyia</em>, <em>ajuda a buscar un professional</em>…
@@ -982,7 +1163,10 @@ a3cd88	Recordatori
 0d53b1	Respiració guiada
 a9ba8f	Diari de son
 1c0fea	Activitat planificada (activació conductual)
+407857	Diari de pensaments
 75b428	Pas d'exposició (ansietat social)
+5e0be3	Temps de preocupació
+79d704	Pràctica de mindfulness
 f07dc2	Hora
 95dbbd	Freqüència
 0d4758	Cada dia
@@ -1147,6 +1331,8 @@ aa4ee7	Dubtes freqüents
 74233f	Què diu la recerca sobre la teràpia en línia, els avantatges de cada opció, quan és millor anar en persona i com fer-la amb seguretat.
 cd1b27	Què és la teràpia cognitivoconductual (TCC)?
 f92d51	Com funciona la TCC, per a quins problemes la recomanen les guies clíniques, com és una sessió i quant dura.
+66afdd	La hipnosi clínica: què és i quan pot ajudar
+7f6805	Què és la hipnosi clínica, per a què hi ha proves que ajuda, quins mites cal descartar, quins riscos té i com triar un professional.
 049523	Com saber si és un professional de confiança
 201f84	<strong>Està col·legiat/da.</strong> Demana-li el número de col·legiat i comprova'l al <a#0>Col·legi Oficial de Psicologia de Catalunya</a>.
 f7e962	<strong>Té la titulació sanitària.</strong> Per fer psicoteràpia en l'àmbit sanitari cal ser psicòleg/òloga general sanitari/ària o especialista en psicologia clínica.
@@ -1228,8 +1414,8 @@ f31aca	Més preguntes
 8c118f	<a#0>Quan cal anar al psicòleg?</a>
 d41f9c	<a#0>Teràpia en línia o presencial?</a>
 c45798	<a#0>Què és la teràpia cognitivoconductual (TCC)?</a>
+90d8bc	<a#0>La hipnosi clínica: què és i quan pot ajudar</a>
 d39908	<a#0>Com triar un psicòleg i què passa a la primera visita</a>
-b8feb6	<strong>Fonts</strong>
 b50912	Aquesta guia és una síntesi divulgativa feta amb ajuda d'IA a partir d'aquestes fonts. No les substitueix: consulta-les per ampliar o contrastar la informació.
 a28898	<a#0>Llei 33/2011, General de Salut Pública: disposició addicional setena (psicòleg general sanitari)</a> <span#1>(en castellà)</span>
 d7e525	<a#0>Llei 44/2003, d'ordenació de les professions sanitàries</a> <span#1>(en castellà)</span>
@@ -1280,12 +1466,10 @@ bf7e7a	<a#0>NHS: Cognitive behavioural therapy (CBT)</a> <span#1>(en anglès)</s
 3ee1c9	Teràpia psicològica en línia o presencial: quina triar | Psicòleg
 804816	💻 Teràpia en línia o presencial?
 7441df	Les dues poden funcionar. La millor és la que pots mantenir, amb un professional amb qui et sentis còmode/a.
-0fd73b	<a#0>Què diu la recerca</a>
 3a2a69	<a#0>Avantatges de cada opció</a>
 854100	<a#0>Quan és millor en persona</a>
 aa821f	<a#0>En línia, amb seguretat</a>
 093858	<a#0>Apps i intel·ligència artificial</a>
-de8229	Què diu la recerca
 211403	Una revisió de 20 estudis va trobar que la TCC per internet, amb el suport d'un terapeuta, té efectes semblants als de la TCC presencial en problemes com la depressió, el pànic o l'ansietat social (Carlbring i col., 2018).
 b7a7cf	Avui moltes teràpies es fan per videotrucada o per telèfon. Serveis públics com l'NHS britànic les ofereixen en persona, per telèfon, per videotrucada o amb cursos en línia guiats per un terapeuta.
 2720a9	Avantatges de cada opció
@@ -1353,7 +1537,8 @@ f0e8da	Tècniques habituals
 fac520	<strong>Exposició gradual:</strong> apropar-se pas a pas al que fa por, sense fugir-ne. En tens un exemple a les <a#0>eines per a l'ansietat social</a>.
 b9c887	<strong>Experiments conductuals:</strong> posar a prova una predicció («si dic que no, s'enfadarà») i veure què passa de veritat.
 2ef591	<strong>Respiració i relaxació:</strong> per baixar l'activació del cos. Tens <a#0>respiració guiada</a> i <a#1>relaxació muscular</a>.
-dfc4ff	<strong>Resolució de problemes</strong> i <strong>hàbits de son</strong>, amb el <a#0>diari de son</a>.
+802803	<strong>Resolució de problemes</strong> i <strong>temps de preocupació</strong>: tens les eines de <a#0>resolució de problemes</a> i de <a#1>temps de preocupació</a>.
+03437f	<strong>Hàbits de son</strong>, amb el <a#0>diari de son</a>.
 4e22ef	<strong>Les eines no substitueixen la teràpia</strong>T'ajuden a practicar, però un professional adapta el tractament al que et passa a tu.
 02c18f	Mites
 bdf245	<b>Mite:</b> La TCC és pensar en positiu.<br><b#0>Realitat:</b> Es tracta de pensar de manera més realista, no de convèncer-te que tot va bé.
@@ -1361,7 +1546,50 @@ bdf245	<b>Mite:</b> La TCC és pensar en positiu.<br><b#0>Realitat:</b> Es tract
 93d09f	<b>Mite:</b> És una teràpia freda, de fitxes.<br><b#0>Realitat:</b> La relació amb el terapeuta també és important a la TCC. Els registres només són una eina.
 0d0bbf	Altres teràpies amb evidència
 ba0698	La TCC no és l'única teràpia que funciona. Segons el problema, les guies també recomanen altres opcions, com la teràpia interpersonal per a la depressió, l'EMDR per a l'estrès posttraumàtic, la teràpia dialèctica conductual en el trastorn límit de la personalitat o la teràpia familiar en els trastorns alimentaris de joves. El professional t'ha d'explicar per què et proposa un tractament.
+90f6e6	Algunes teràpies combinen la TCC amb el mindfulness, com la teràpia cognitiva basada en mindfulness (MBCT), que les guies del NICE proposen per prevenir recaigudes de la depressió. En pots provar algunes pràctiques a <a#0>Mindfulness i autocompassió</a>. També hi ha professionals que fan servir la <a#1>hipnosi clínica</a> com a complement.
 9aec56	<a#0>NIMH: Psychotherapies</a> <span#1>(en anglès)</span>
+528435	Hipnosi clínica: què és, per a què serveix i riscos | Psicòleg
+3262bf	🌀 La hipnosi clínica: què és i quan pot ajudar
+7f20af	Alguns professionals sanitaris la fan servir com a complement d'altres tractaments. No té res a veure amb els espectacles de la televisió.
+4c63d1	<a#0>Per a què hi ha més proves</a>
+6828af	<a#0>Per a què no hi ha prou proves</a>
+65b999	<a#0>Riscos i quan no és recomanable</a>
+d880c2	<a#0>Com triar un professional</a>
+8e5686	La Societat de Psicologia de la Hipnosi (divisió 30 de l'Associació Americana de Psicologia) la defineix com un estat de consciència amb l'atenció molt concentrada i menys atenció al que passa al voltant, en què la persona respon més fàcilment a les suggestions.
+dd8c9f	A la consulta, el professional sol començar amb unes instruccions per relaxar-te i concentrar-te. Després et fa suggestions relacionades amb l'objectiu: per exemple, notar menys el dolor o sentir més calma davant d'una prova mèdica. Sovint t'ensenya a fer autohipnosi perquè ho puguis practicar a casa.
+d2b108	No és dormir. Estàs despert/a, t'adones del que t'envolta i no perds el control.
+f74936	<strong>És una tècnica, no una teràpia sencera</strong>La hipnosi clínica es fa servir dins d'un tractament, juntament amb altres tècniques. Per exemple, es pot combinar amb la <a#0>TCC</a>.
+308290	<b>Mite:</b> La persona que hipnotitza et controla i et pot fer fer qualsevol cosa.<br><b#0>Realitat:</b> No perds el control. La hipnosi clínica, precisament, busca que aprenguis a regular-te tu.
+b73029	<b>Mite:</b> La hipnosi és el que surt a la televisió.<br><b#0>Realitat:</b> Els espectacles la fan servir com a teatre. La Divisió de Psicoteràpia del Consell General de la Psicologia d'Espanya ha criticat aquests programes perquè en donen una imatge falsa. A més, fer servir com a espectacle una tècnica sanitària pot afavorir l'intrusisme.
+f43e99	<b>Mite:</b> Amb hipnosi pots recuperar amb exactitud records oblidats.<br><b#0>Realitat:</b> La hipnosi pot crear records falsos. Per això no s'ha de fer servir per «descobrir» traumes o fets del passat.
+2331f0	Per a què hi ha més proves
+e2e643	Una revisió de 2024 va reunir 49 metanàlisis publicades en els últims 20 anys. Les proves més sòlides eren per a:
+3f9ef8	<strong>Procediments mèdics:</strong> per reduir el dolor i el malestar durant intervencions, proves o cirurgies.
+16598e	<strong>El dolor:</strong> com a part del tractament.
+5f0e37	També hi ha resultats en infants i adolescents. Però només 9 de les 49 metanàlisis eren de bona qualitat, i encara cal comparar millor la hipnosi amb els tractaments que ja funcionen.
+6c8544	En la <strong>síndrome del còlon irritable</strong>, les guies del NICE (Regne Unit) proposen valorar una teràpia psicològica (TCC, hipnoteràpia o una altra) quan els símptomes continuen després de 12 mesos de tractament amb medicaments.
+fcba2b	Per a què no hi ha prou proves
+3d8131	<strong>Deixar de fumar:</strong> una revisió Cochrane de 2019 no va trobar proves fiables que la hipnoteràpia ajudi més que altres tipus de suport. Si vols deixar de fumar, parla amb el teu CAP: hi ha tractaments que sí que funcionen.
+45cdf8	<strong>Recuperar records:</strong> pel risc de records falsos.
+f9da24	<strong>Com a tractament únic</strong> de problemes com la depressió greu o la psicosi.
+93161a	Desconfia de qui promet resultats ràpids o garantits, en una sola sessió o per a qualsevol problema.
+4d7e01	Riscos i quan no és recomanable
+6a5ca0	Amb un professional qualificat i amb experiència, la hipnosi es considera segura. De vegades pot provocar mareig, mal de cap, ansietat, mal de panxa o records falsos.
+394e80	No és recomanable si tens:
+31bc47	una depressió greu;
+c71f2f	psicosi;
+1373b2	un problema amb l'alcohol o altres drogues;
+fe06bf	un dolor crònic que encara no ha valorat un metge.
+b292a4	Com triar un professional
+334560	<strong>Que sigui un professional sanitari:</strong> un psicòleg o psicòloga sanitari/ària o un metge o metgessa col·legiat/da, amb formació en hipnosi. Pots comprovar la col·legiació, com t'expliquem a <a#0>com triar un psicòleg</a>.
+e3b110	<strong>Que t'expliqui per què</strong> te la proposa, què en pots esperar i amb quines altres tècniques la combinarà.
+adbbf2	<strong>Desconfia</strong> de la «regressió» per trobar records oblidats o vides passades, de les promeses de curació i de qui no és professional sanitari.
+b5d684	<a#0>Elkins G. R. et al. (2015). Advancing Research and Practice: The Revised APA Division 30 Definition of Hypnosis. International Journal of Clinical and Experimental Hypnosis, 63(1), 1-9</a> <span#1>(en anglès)</span>
+2be0dd	<a#0>Rosendahl J., Alldredge C. T., Haddenhorst A. (2024). Meta-analytic evidence on the efficacy of hypnosis for mental and somatic health issues: a 20-year perspective. Frontiers in Psychology, 14</a> <span#1>(en anglès)</span>
+eb599e	<a#0>NICE: Irritable bowel syndrome in adults: diagnosis and management (CG61)</a> <span#1>(en anglès)</span>
+2af686	<a#0>Barnes J. et al. (2019). Hypnotherapy for smoking cessation. Cochrane Database of Systematic Reviews</a> <span#1>(en anglès)</span>
+761fe9	<a#0>Better Health Channel (Govern de Victòria, Austràlia): Hypnosis</a> <span#1>(en anglès)</span>
+ae3f4c	<a#0>Infocop (Consejo General de la Psicología): El uso de la hipnosis en los espectáculos de televisión</a> <span#1>(en castellà)</span>
 af4150	Una ruptura de parella: com fer-hi front | Psicòleg
 a45f84	Què és normal sentir després d'una ruptura, què t'ajuda a passar-la i quan convé demanar ajuda.
 c67a46	<a#0>← Situacions de la vida</a>
@@ -2082,7 +2310,7 @@ c84bb1	Privacitat i cookies | Psicòleg
 7422ed	Privacitat i cookies
 5c045e	<strong>En resum</strong>Aquest web no recull dades personals, no té comptes d'usuari, no fa servir cookies ni analítica de tercers.
 eaebcb	Dades que es guarden
-80f64a	Les eines (registre d'ànim, diari de pensaments, activació conductual, diari de son, registre de pànic, eines d'ansietat social i el pla personal) i les preferències (mode fosc, mida del text) es guarden <strong>únicament al teu navegador</strong> mitjançant el seu emmagatzematge local (localStorage). No s'envien a cap servidor. Pots esborrar-les en qualsevol moment des de les mateixes eines o esborrant les dades del lloc al navegador.
+520d8e	Les eines (registre d'ànim, diari de pensaments, activació conductual, diari de son, registre de pànic, temps de preocupació, resolució de problemes, eines d'ansietat social i el pla personal) i les preferències (mode fosc, mida del text) es guarden <strong>únicament al teu navegador</strong> mitjançant el seu emmagatzematge local (localStorage). No s'envien a cap servidor. Pots esborrar-les en qualsevol moment des de les mateixes eines o esborrant les dades del lloc al navegador.
 fff99c	Els resultats dels cribratges es calculen al teu dispositiu i no es desen, tret que premis «Desar el resultat al meu navegador». En aquest cas es guarda només la puntuació (mai les respostes), també únicament al teu navegador, i la pots esborrar des de la mateixa pàgina o des de «Les meves dades».
 45fdf3	Les còpies de seguretat, els resums per imprimir i els recordatoris (.ics) es generen al teu navegador i es descarreguen al teu dispositiu; mai passen per cap servidor. Si comparteixes aquests fitxers, ets tu qui en decideix el destí.
 f5db6a	Cookies i tercers
@@ -2094,7 +2322,6 @@ e2df3b	Només si actives l'assistent de la pàgina d'<a#0>ansietat social</a>, e
 3f0bc3	Dispositiu compartit? Esborra els registres des de l'apartat <a#0>Eines</a> quan hagis acabat.
 ce7900	El meu pla: petits passos per cuidar-te | Psicòleg
 e4c211	Respon cinc preguntes i rep un pla personal de petits passos amb enllaços a les eines. Es guarda només al teu dispositiu.
-6dcbac	<span#0>Autoajuda</span>
 181e04	Respon cinc preguntes sobre les últimes dues setmanes i rebràs una proposta de petits passos, amb enllaços a les eines d'aquest web. Pots canviar els passos que no t'encaixin.
 affc27	<strong>Una guia, no un diagnòstic</strong>El pla és orientatiu i no substitueix un professional. Les respostes i el pla es guarden només al teu navegador.
 eefb18	📝 Les últimes dues setmanes

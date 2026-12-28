@@ -36,7 +36,12 @@
     {k:'psi-screen',t:__('Qüestionaris (PHQ-9, GAD-7 i CBI)'),ts:function(x){return x.t},f:function(x){
       var C=window.PSI_CRIB,N={phq:'PHQ-9',gad:'GAD-7',cbi:'CBI'};
       if(x.k==='cbi')return [[__('Qüestionari'),N.cbi],[__('Resultat'),C?C.CBI.filter(function(sc){return x.s&&x.s[sc.id]!=null}).map(function(sc){return sc.name+': '+x.s[sc.id]+'/100'}).join(' · '):'']];
-      var b=C&&C.TESTS[x.k]&&C.TESTS[x.k].bands[x.b];return [[__('Qüestionari'),N[x.k]||x.k],[__('Resultat'),x.s+(b?' · '+b[1]:'')]]}}
+      var b=C&&C.TESTS[x.k]&&C.TESTS[x.k].bands[x.b];return [[__('Qüestionari'),N[x.k]||x.k],[__('Resultat'),x.s+(b?' · '+b[1]:'')]]}},
+    {k:'psi-worry',t:__('Temps de preocupació'),ts:function(x){return x.t},f:function(x){
+      var W={act:__('Hi puc fer alguna cosa'),let:__('No depèn de mi: la deixo anar'),gone:__('Ja no em preocupa')};
+      return [[__('Preocupació'),x.w],[__('Revisió'),W[x.s]||__('pendent')]]}},
+    {k:'psi-problems',t:__('Resolució de problemes'),ts:function(x){return x.t},f:function(x){
+      return [[__('Problema'),x.p],[__('Solucions pensades'),(x.i||[]).join('; ')],[__('Solució triada'),x.k],[__('Pla'),x.pl],[__('Quan'),x.w],[__('Com ha anat'),x.d?x.r:__('pendent')]]}}
   ];
   var KEYS=SRC.map(function(s){return s.k});
 
@@ -127,7 +132,9 @@
     son:[__('Diari de son'),__('Apunta com has dormit.'),'eines-tcc.html#son'],
     activitat:[__('Activitat planificada'),__('Un pas petit per a avui: fes l\'activitat que has planificat.'),'eines-tcc.html#activacio'],
     pensaments:[__('Diari de pensaments'),__('Si avui t\'ha vingut un pensament que pesa, mira\'l amb distància.'),'eines.html#pensaments'],
-    exposicio:[__('Un pas d\'exposició'),__('Un pas petit amb la situació que et costa.'),'ansietat-social-eines.html']
+    exposicio:[__('Un pas d\'exposició'),__('Un pas petit amb la situació que et costa.'),'ansietat-social-eines.html'],
+    preocupacio:[__('La meva estona per a les preocupacions'),__('Repassa les preocupacions que has ajornat avui.'),'eines-tcc.html#preocupacio'],
+    mindfulness:[__('Una pausa de mindfulness'),__('Uns minuts de pràctica guiada.'),'mindfulness.html']
   };
   function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
   function fold(l){var o=[];while(l.length>73){o.push(l.slice(0,73));l=' '+l.slice(73)}o.push(l);return o.join('\r\n')}
