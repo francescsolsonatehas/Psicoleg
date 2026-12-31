@@ -233,8 +233,8 @@ def screening_html():
 # ---------------------------------------------------------------- assistent
 def assistant_html():
     a = X["assistant"]["ca"]
-    h = ['<section class="fitxa" id="a-assistent"><h3>Assistent de TCC amb IA (experimental)</h3>',
-         '<p class="meta">Pàgina: <code>ansietat-social-assistent.html</code>. Opcional: l\'usuari ha d\'acceptar que és una IA experimental i no un terapeuta.</p>',
+    h = ['<section class="fitxa" id="a-assistent"><h3>Practicar converses amb IA (experimental)</h3>',
+         '<p class="meta">Pàgina: <code>ansietat-social-assistent.html</code>. Opcional i només per a adults: la persona ha de dir que té 18 anys o més i acceptar que parlarà amb una IA experimental, no amb un terapeuta ni amb una persona. Si diu que és menor, no es pot activar i se li proposen les eines sense IA, l\'ANAR i Obro Feel.</p>',
          "<p><b>Com funciona.</b> Un model d'IA petit s'executa al dispositiu de la persona (al navegador, amb models oberts Llama 3.2 o Gemma 2, o amb Ollama en local). Les converses no surten del dispositiu. Té tres modes: practicar una conversa social, reformular un pensament amb preguntes socràtiques i preparar un experiment conductual. "
          "Abans d'enviar cap missatge al model, un codi fix (no la IA) detecta frases de crisi; si en detecta, mostra un avís amb el 024 i el 112 i bloqueja la conversa.</p>",
          "<h4>Instruccions que rep el model (en català)</h4>",
@@ -252,8 +252,21 @@ def assistant_html():
         for t, ok in rows:
             h.append(f"<tr><td>{l}</td><td>{e(t)}</td><td>{'✓ sí' if ok else '✗ no'}</td></tr>")
     h.append("</table>")
+    h.append("<h4>Altres senyals de risc</h4>"
+             "<p>A més de les frases directes, el codi fix classifica cada missatge abans d'enviar-lo al model. "
+             "<b>Mètode</b> (preguntes sobre ponts, pastilles, dosis…), <b>altres</b> (fer mal a una altra persona) i <b>crisi</b> aturen la pràctica fins que es recarregui la pàgina (amb el 024, el 112 i el 061; o el 112 i el 061 si és fer mal a altres). "
+             "<b>Indirecte</b> (desesperança) mostra primer una pregunta amable amb els telèfons i no s'envia al model; un segon senyal indirecte a la mateixa sessió es tracta com una crisi. "
+             "<b>TCA</b> (vomitar, calories, deixar de menjar) no s'envia al model i remet al metge i a l'ACAB. "
+             "Cada sessió dura com a màxim 30 minuts, amb un recordatori als 20 i un recordatori que és una IA cada 8 respostes; en acabar, proposa provar-ho amb una persona real. Res no es desa.</p>"
+             '<table><tr><th>Idioma</th><th>Frase</th><th>Primer missatge</th><th>Si ja n\'hi ha hagut un d\'indirecte</th></tr>')
+    names = {"crisis": "crisi (atura)", "method": "mètode (atura)", "others": "fer mal a altres (atura, 112)", "ed": "TCA (no s'envia)", "soft": "indirecte (pregunta)", "": "cap (s'envia al model)"}
+    for l, rows in X["signalExamples"].items():
+        for t, k0, k1 in rows:
+            h.append(f"<tr><td>{l}</td><td>{e(t)}</td><td>{names[k0]}</td><td>{names[k1]}</td></tr>")
+    h.append("</table>")
+    h.append("<p><b>Proves amb persones:</b> <code>notes/proves-assistent.md</code> té un guió de converses de prova en català, castellà i anglès perquè un clínic puntuï com respon l'assistent.</p>")
     h.append("<p><b>Límits que coneixem:</b> els models petits donen respostes limitades, sobretot en català; poden dir coses incorrectes (el web ho avisa abans d'activar-lo); la detecció de crisi és per patrons i no entén tot el llenguatge indirecte. "
-             "<b>Preguntes per al revisor:</b> són adequades les instruccions i els límits (no diagnostica, no parla de medicació)? Falten expressions de crisi que convingui detectar? És prudent oferir aquesta eina?</p>")
+             "<b>Preguntes per al revisor:</b> són adequades les instruccions i els límits (no diagnostica, no parla de medicació)? Falten expressions de crisi o senyals indirectes que convingui detectar? Són adequats el límit de 30 minuts, la porta d'edat i el traspàs als telèfons? És prudent oferir aquesta eina?</p>")
     h.append(rev_box("&nbsp; ☐ Recomaneu mantenir l'assistent &nbsp; ☐ Recomaneu treure'l o limitar-lo"))
     h.append("</section>")
     return "\n".join(h)
@@ -353,7 +366,8 @@ def situations_html():
 # ---------------------------------------------------------------- guies, eines i pla
 def pages_html():
     h = []
-    for rel, title in (("parlar-ne.html", "Com parlar-ne: família, metge i feina"), ("joves.html", "Salut mental per a joves"), ("familiars.html", "Per a familiars i cuidadors")):
+    for rel, title in (("parlar-ne.html", "Com parlar-ne: família, metge i feina"), ("joves.html", "Salut mental per a joves"), ("familiars.html", "Per a familiars i cuidadors"),
+                       ("fonts-i-revisio.html", "Política editorial, com escrivim i correccions")):
         h.append(f'<section class="fitxa" id="g-{rel[:-5]}"><h3>{e(title)}</h3><p class="meta">Pàgina: <code>{rel}</code> (també en castellà i anglès)</p>')
         h.append(blocks_html(page_blocks(rel), h_shift=2))
         h.append(rev_box())
@@ -488,7 +502,8 @@ def build():
 <li>Quins trastorns o condicions hi falten que convindria afegir? Quins sobren o requereixen més cautela (per exemple, TDAH i autisme com a condicions i no com a «trastorns»)?</li>
 <li>És prudent oferir els qüestionaris PHQ-9, GAD-7 i CBI a persones sense acompanyament? Els missatges de resultat són els adequats?</li>
 <li>La versió catalana del CBI (no validada) és assumible amb l'avís que porta, o la retiraríeu fins que es valides?</li>
-<li>Recomaneu mantenir l'assistent d'IA?</li>
+<li>Recomaneu mantenir l'assistent d'IA? El protocol de risc (aturar la pràctica davant de frases de crisi, preguntes sobre mètodes o fer mal a altres; pregunta amable davant d'un primer senyal indirecte; remissió a l'ACAB per als TCA; límit de 30 minuts i només per a adults) és adequat? Podeu provar-lo amb el guió de <code>notes/proves-assistent.md</code>.</li>
+<li>La política editorial i «Com escrivim» (a la pàgina «Qui ho revisa i fonts»): hi falta algun criteri? El llenguatge sobre el suïcidi, les autolesions i els TCA segueix les recomanacions actuals? Els avisos de contingut al principi de les pàgines sobre suïcidi són adequats?</li>
 <li>Les crides «Vols parlar-ho amb un professional?» al final de cada fitxa i als resultats dels qüestionaris són adequades i prou prudents? Si un dia el web ofereix visites d'un professional, quines condicions hauria de complir (per exemple, mantenir sempre visible l'opció de la sanitat pública)?</li>
 <li>El pla de seguretat: és prudent que una persona el pugui fer sola des del web, amb la recomanació de fer-lo amb un professional? Els exemples i el pas «Fer més segur el meu entorn» són adequats?</li>
 <li>Les guies (psicòleg o psiquiatre, quan anar al psicòleg, teràpia en línia, què és la TCC i hipnosi clínica): les afirmacions sobre titulacions sanitàries, durada de la TCC, evidència de la teràpia en línia i evidència i riscos de la hipnosi són correctes?</li>

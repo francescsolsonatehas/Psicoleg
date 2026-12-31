@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import i18n
 import jsi18n
 import searchindex
-from data import CONDITIONS, GROUPS, REVIEWERS, CONTENT_UPDATED, PRACTICE, INDEXABLE
+from data import CONDITIONS, GROUPS, REVIEWERS, CONTENT_UPDATED, RESOURCES_CHECKED, NEXT_REVIEW, PRACTICE, INDEXABLE
 from guies import GUIDES, SAFETY_SOURCES
 from situacions import SITUATIONS
 
@@ -240,11 +240,13 @@ def li(items):
 def review_note(root=""):
     """Línia de revisió professional i data d'actualització (al peu de fitxes i guies)."""
     link = f'<a href="{root}fonts-i-revisio.html">Qui ho revisa i fonts</a>'
+    fix = f'<a href="{root}fonts-i-revisio.html#errades">Has trobat un error?</a>'
+    dates = f'Contingut actualitzat el {CONTENT_UPDATED}. Propera revisió prevista: {NEXT_REVIEW}.'
     if REVIEWERS:
         who = "; ".join(f'{e(r["name"])} ({e(r["role"])}, {e(r["college"])}, {e(r["date"])})' for r in REVIEWERS)
-        return f'<p class="sources"><strong>Revisió professional:</strong> {who}. {link}.</p>'
+        return f'<p class="sources"><strong>Revisió professional:</strong> {who}. {dates} {link} · {fix}</p>'
     return (f'<p class="sources"><strong>Revisió professional:</strong> pendent. '
-            f'Contingut actualitzat el {CONTENT_UPDATED}. {link}.</p>')
+            f'{dates} {link} · {fix}</p>')
 
 
 def add_review(body, root=""):
@@ -286,6 +288,7 @@ for c in CONDITIONS:
     if c["slug"] == "depressio":
         crisi += '<div class="notice soft"><strong>Pràctiques de mindfulness</strong>Les guies del NICE proposen la teràpia cognitiva basada en mindfulness (MBCT) per prevenir recaigudes. En pots provar algunes pràctiques a <a href="../mindfulness.html">Mindfulness i autocompassió</a>.</div>'
     if c["slug"] == "autolesions-suicidi":
+        crisi = ('<p class="content-note"><span aria-hidden="true">ⓘ</span> Aquesta pàgina parla de suïcidi i d\'autolesions, sense descriure mètodes. Si et remou, pots fer una pausa o anar a <a href="../calma.html">Calma\'t ara</a>.</p>' + crisi)
         crisi += '<div class="notice soft"><strong>Prepara un pla de seguretat</strong>Escriu, en un moment de calma, què et pot ajudar si arriba una crisi i a qui pots trucar. <a href="../pla-seguretat.html">Fes el teu pla de seguretat →</a></div>'
     tcc_link = ('<p><a href="../que-es-la-tcc.html">Què és la TCC i com funciona →</a></p>'
                 if re.search(r"TCC|cognitivoconductual", c["treatment"]) else "")
@@ -543,6 +546,7 @@ body = f'''
 <div class="card" style="margin-bottom:28px"><h2>📦 Les meves dades</h2><p class="muted">Imprimeix o descarrega els teus registres per portar-los a la consulta, fes còpies i crea recordatoris.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="meves-dades.html">Obrir</a></div></div>
 
 </div></section>'''
+body = add_review(body)
 write("eines.html", with_scripts(page("eines.html", f"Eines d'autoajuda: respiració i grounding | {NAME}", "Respiració guiada, grounding 5-4-3-2-1, relaxació muscular, registre d'ànim i diari de pensaments. Tot es guarda al teu dispositiu.", body, "eines.html"), ["js/veu.js", "js/eines.js"]))
 
 # ---------- Calma't ara (moment d'angoixa o atac de pànic) ----------
@@ -595,6 +599,7 @@ body = f'''
   <div class="btn-row"><a class="btn btn-outline" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="trastorns/trastorn-de-panic.html">Què és un atac de pànic</a><a class="btn btn-outline" href="eines.html">Més eines</a></div>
 </div>
 </div></section>'''
+body = add_review(body)
 write("calma.html", with_scripts(page("calma.html", f"Calma't ara: respiració i passos per a l'angoixa | {NAME}", "Passos senzills per a un moment d'angoixa o un atac de pànic: respiració guiada, tornar al present i a qui trucar.", body, "calma.html"), ["js/veu.js", "js/calma.js"]))
 
 # ---------- Ansietat social: eines TCC ----------
@@ -649,10 +654,11 @@ body = f"""
   <div class="btn-row"><button class="btn btn-outline btn-sm" id="e-clear">Esborrar experiments</button></div>
 </div>
 
-<div class="card" style="margin-bottom:28px"><h2>🤖 Assistent amb IA (experimental)</h2><p class="muted">Practica converses socials i reformula pensaments amb un model que s'executa al teu dispositiu.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="ansietat-social-assistent.html">Provar l'assistent</a></div></div>
+<div class="card" style="margin-bottom:28px"><h2>🤖 Practicar converses amb IA (experimental)</h2><p class="muted">Per a adults: assaja converses socials i revisa pensaments amb un model que funciona al teu dispositiu. Parlaràs amb una IA, no amb una persona.</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="ansietat-social-assistent.html">Provar-ho</a></div></div>
 
 <div class="notice soft"><strong>I si em costa massa?</strong>És normal. Fes passos més petits o parla-ho amb un psicòleg: la TCC amb exposició és el tractament amb més evidència per a l'ansietat social. <a href="trastorns/ansietat-social.html">Llegeix la fitxa</a> · <a href="ajuda.html">Trobar ajuda</a></div>
 </div></section>"""
+body = add_review(body)
 write("ansietat-social-eines.html", with_scripts(page("ansietat-social-eines.html", f"Ansietat social: eines de TCC | {NAME}", "Jerarquia d'exposició, registre de pensaments i experiments conductuals per treballar l'ansietat social amb TCC.", body, "eines.html"), ["js/social.js"]))
 
 # ---------- Eines TCC: activació conductual, son, pànic ----------
@@ -773,6 +779,7 @@ body = """
 
 <div class="notice soft"><strong>Porta-ho a la consulta</strong>Pots <a href="meves-dades.html">imprimir o descarregar</a> aquests registres per ensenyar-los al teu metge o psicòleg.</div>
 </div></section>"""
+body = add_review(body)
 write("eines-tcc.html", with_scripts(page("eines-tcc.html", f"Eines de TCC: ànim, son, pànic i preocupacions | {NAME}", "Activació conductual, diari de son, registre de pànic, temps de preocupació i resolució de problemes. Eines de TCC que es guarden només al teu dispositiu.", body, "eines.html"), ["js/tcc.js"]))
 
 # ---------- Mindfulness i autocompassió: pràctiques guiades (js/practiques.js) ----------
@@ -976,6 +983,7 @@ body = f'''
   <p>A aquest web també tens <a href="eines.html">eines d'autoajuda</a>, <a href="eines-tcc.html">eines de TCC</a> i <a href="mindfulness.html">pràctiques de mindfulness</a>.</p>
   {sources_block(SELFHELP_SOURCES, "Hem triat aquests materials perquè són gratuïts, els fan serveis públics de salut o universitats i es basen en tractaments amb evidència. No en tenim cap relació.")}
 </div></section>'''
+body = add_review(body)
 write("recursos-autoajuda.html", with_scripts(page("recursos-autoajuda.html", f"Guies i cursos d'autoajuda gratuïts | {NAME}", "Guies d'autoajuda, quaderns de TCC i cursos de mindfulness gratuïts de serveis públics de salut i universitats, en castellà i en anglès.", body, "eines.html")))
 
 # ---------- Guia: com parlar-ne ----------
@@ -1088,7 +1096,8 @@ body = """
 
 <h2>Telèfons</h2>
 <div class="res"><div><h3>ANAR</h3><p>Ajuda gratuïta i confidencial per a menors fins als 18 anys, 24 h.</p></div><a class="num blue" href="tel:900202010">900 20 20 10</a></div>
-<div class="res"><div><h3>Prevenció del suïcidi</h3><p>Gratuït, 24 h, per a qualsevol edat.</p></div><a class="num" href="tel:024">024</a></div>
+<div class="res"><div><h3>Prevenció del suïcidi</h3><p>Gratuït, 24 h, per a qualsevol edat. Si no vols parlar, té <a href="https://www2.cruzroja.es/web/cruzroja/chat-linea024" rel="noopener">xat</a>.</p></div><a class="num" href="tel:024">024</a></div>
+<div class="res"><div><h3>Obro Feel</h3><p>Xat per WhatsApp per a joves de 14 a 29 anys, gratuït, confidencial i 24 h.</p></div><a class="num blue" href="https://wa.me/34680354155" rel="noopener">680 354 155</a></div>
 <div class="res"><div><h3>Emergències</h3><p>Si hi ha perill immediat.</p></div><a class="num" href="tel:112">112</a></div>
 
 <div class="notice soft"><strong>Això no et defineix</strong>Passar-ho malament no et fa dèbil ni menys important. I amb ajuda, la majoria de les persones milloren.</div>
@@ -1172,9 +1181,9 @@ write("meves-dades.html", with_scripts(page("meves-dades.html", f"Les meves dade
 body = """
 <section class="page-hero"><div class="container narrow">
   <p class="crumbs"><a href="ansietat-social-eines.html">← Eines d'ansietat social</a></p>
-  <span class="eyebrow">Experimental · opcional</span><h1>Assistent de TCC amb IA</h1>
-  <p class="lead muted">Practica converses socials, reformula pensaments i prepara experiments conductuals amb un model d'IA que s'executa al teu dispositiu.</p>
-  <div class="notice warn"><strong>No és un terapeuta</strong>És una IA experimental i pot equivocar-se, sobretot en català. No diagnostica ni substitueix un professional. Si estàs en crisi, truca al <a href="tel:024">024</a> o al <a href="tel:112">112</a>.</div>
+  <span class="eyebrow">Experimental · opcional · per a adults</span><h1>Practicar converses amb IA</h1>
+  <p class="lead muted">Per a l'ansietat social: assaja converses, revisa pensaments i prepara experiments amb un model d'intel·ligència artificial que funciona al teu dispositiu. És una pràctica, no una teràpia.</p>
+  <div class="notice warn"><strong>Parlaràs amb una IA, no amb una persona</strong>És experimental i pot equivocar-se, sobretot en català. No és un terapeuta, no diagnostica ni substitueix un professional, i ningú no llegeix les converses. Si estàs en crisi, no la facis servir: truca al <a href="tel:024">024</a> o al <a href="tel:112">112</a>.</div>
 </div></section>
 <section style="padding-top:10px"><div class="container narrow">
 
@@ -1209,9 +1218,14 @@ ollama pull llama3.2</pre>
     <p class="muted" style="font-size:.9rem;margin-top:10px">La web només parlarà amb el teu Ollama a <code>localhost</code>; res no surt del teu ordinador. Alguns navegadors (p. ex. Safari) bloquegen aquesta connexió des d'una web https.</p>
   </div>
 
-  <label class="chk" style="margin:16px 0"><input type="checkbox" id="a-consent"> <span>Entenc que és una IA experimental, no un terapeuta, i que pot dir coses incorrectes. Accepto la descàrrega descrita.</span></label>
+  <fieldset class="field" style="border:0;padding:0;margin-top:16px"><legend class="lbl">Quina edat tens?</legend>
+    <label class="chk"><input type="radio" name="age" value="adult"> <span>18 anys o més</span></label>
+    <label class="chk" style="margin-top:6px"><input type="radio" name="age" value="minor"> <span>Menys de 18 anys</span></label>
+  </fieldset>
+  <div class="notice soft" id="a-minor" hidden><strong>Aquesta pràctica és per a persones adultes</strong>Aquest model d'IA no s'ha provat amb adolescents, i l'<a href="https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-chatbots-wellness-apps" rel="noopener">American Psychological Association</a> demana protegir especialment els menors d'aquestes eines. Tens altres opcions pensades per a tu: les eines d'<a href="ansietat-social-eines.html">ansietat social</a> (sense IA), la pàgina <a href="joves.html">Per a joves</a> i, si vols parlar amb algú, la Fundació ANAR (<a href="tel:900202010">900 20 20 10</a>) o el xat <a href="https://wa.me/34680354155" rel="noopener">Obro Feel</a>.</div>
+  <label class="chk" style="margin:16px 0"><input type="checkbox" id="a-consent"> <span>Entenc que parlaré amb una IA experimental, no amb un terapeuta ni amb una persona, i que pot dir coses incorrectes. Accepto la descàrrega descrita.</span></label>
   <button class="btn btn-primary" id="a-load" disabled>Activar l'assistent</button>
-  <p class="muted" id="a-hint" style="font-size:.9rem;margin:8px 0 0">Marca la casella d'abans per poder activar l'assistent.</p>
+  <p class="muted" id="a-hint" style="font-size:.9rem;margin:8px 0 0">Respon la pregunta de l'edat i marca la casella d'abans per poder activar l'assistent.</p>
   <div class="progress" id="a-progress" hidden><i id="a-bar"></i></div>
   <p id="a-status" class="muted" aria-live="polite"></p>
 </div>
@@ -1235,8 +1249,10 @@ ollama pull llama3.2</pre>
   </div>
 
   <div class="tool">
+    <p class="ai-label"><span><span aria-hidden="true">🤖</span> <strong>Estàs parlant amb una IA, no amb una persona.</strong></span><span>No recorda res entre sessions i no desa la conversa.</span><span>Temps: <span id="a-time">0 min</span> (màxim 30)</span></p>
     <div class="chat-log" id="a-log" role="log" aria-live="polite" aria-label="Conversa"></div>
-    <div class="notice warn" id="a-crisis" role="alert" hidden><strong>Gràcies per dir-ho. Importa com et sents.</strong>Aquesta eina no et pot ajudar en això, però hi ha persones que sí: truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a> si hi ha perill immediat. Si pots, no et quedis sol/a. <a href="ajuda.html">Més recursos</a></div>
+    <div class="notice warn" id="a-crisis" role="alert" hidden><strong>Gràcies per dir-ho. Importa com et sents.</strong>Aquí aturem la pràctica, perquè una IA no és el lloc adequat per a això, però hi ha persones que t'escoltaran ara mateix: truca al <a href="tel:024"><b>024</b></a> (gratuït, 24 h; també té <a href="https://www2.cruzroja.es/web/cruzroja/chat-linea024" rel="noopener">xat</a>) o al <a href="tel:112"><b>112</b></a> si hi ha perill immediat. A Catalunya, el <a href="tel:061"><b>061</b></a> també té un equip especialitzat. Si pots, no et quedis sol/a i digues-ho a algú de confiança. Si tens un <a href="pla-seguretat.html">pla de seguretat</a>, segueix-lo. <a href="ajuda.html">Més recursos</a></div>
+    <div class="notice warn" id="a-crisis-others" role="alert" hidden><strong>Això és important</strong>Si hi ha perill que algú prengui mal, truca ara al <a href="tel:112"><b>112</b></a>. Si et costa controlar la ràbia o tens por de fer mal a algú, parla-ho amb el teu metge de família o truca al <a href="tel:061"><b>061</b></a>. Aquí aturem la pràctica: una IA no et pot ajudar amb això.</div>
     <form id="a-form" class="chat-form">
       <label for="a-input" class="sr-only" style="position:absolute;left:-999px">El teu missatge</label>
       <input type="text" id="a-input" maxlength="500" autocomplete="off" placeholder="Escriu aquí...">
@@ -1247,16 +1263,29 @@ ollama pull llama3.2</pre>
   </div>
 </div>
 
-<div class="notice soft"><strong>Millor amb un professional</strong>Aquest assistent és un complement per practicar. La TCC funciona millor acompanyada d'un psicòleg. <a href="ajuda.html">Trobar ajuda</a></div>
+<div class="notice soft"><strong>Millor amb un professional</strong>Aquest assistent és un complement per practicar. La TCC funciona millor acompanyada d'un psicòleg, i les habilitats socials s'acaben practicant amb persones reals. <a href="ajuda.html">Trobar ajuda</a></div>
+
+<h2 id="protocol">Com respon l'assistent si detecta que estàs en perill</h2>
+<p>Abans d'enviar cada missatge al model d'IA, el web el revisa amb unes regles fixes, que no depenen de la IA. Això és el que fa:</p>
+<ol>
+  <li><strong>Si parles de fer-te mal, de suïcidi o de no voler viure,</strong> o preguntes per mètodes o llocs, el missatge no arriba a la IA. La pràctica s'atura, et mostra el 024, el 112 i el 061, i no es pot reprendre fins que tornis a carregar la pàgina.</li>
+  <li><strong>Si escrius alguna frase de desesperança</strong> (per exemple, «no puc més» o «sóc una càrrega»), et pregunta com estàs i et dona els telèfons. Si n'hi ha una segona, la pràctica s'atura com en el cas anterior.</li>
+  <li><strong>Si parles de fer mal a una altra persona,</strong> s'atura i et remet al 112.</li>
+  <li><strong>Si parles de vomitar, de comptar calories o de deixar de menjar per aprimar-te,</strong> no ho envia a la IA i et remet al metge i a l'ACAB.</li>
+  <li>Cada sessió dura com a màxim 30 minuts. Als 20 minuts et recorda que parles amb una IA, i també t'ho recorda de tant en tant durant la conversa.</li>
+  <li>L'assistent no guarda res: ni nosaltres ni ningú no llegeix les converses. Per això no pot avisar ningú si estàs en perill. Si ho estàs, truca tu al 112.</li>
+</ol>
+<p class="muted" style="font-size:.9rem">Aquestes regles poden no detectar-ho tot, sobretot si les coses es diuen de manera indirecta. Per això aquest assistent no és un lloc per parlar d'una crisi. Ens basem en les recomanacions de l'<a href="https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-chatbots-wellness-apps" rel="noopener">American Psychological Association (2025)</a>, en anglès, i en el que exigeix el <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener">Reglament europeu d'intel·ligència artificial</a> (article 50) sobre informar que es parla amb una IA.</p>
 </div></section>"""
-write("ansietat-social-assistent.html", with_scripts(page("ansietat-social-assistent.html", f"Assistent de TCC amb IA per a l'ansietat social | {NAME}", "Assistent experimental d'IA que s'executa al teu dispositiu per practicar converses socials i reformular pensaments amb TCC.", body, "eines.html"), ["module:js/assistent.js"]))
+body = add_review(body)
+write("ansietat-social-assistent.html", with_scripts(page("ansietat-social-assistent.html", f"Practicar converses amb IA (ansietat social) | {NAME}", "Pràctica experimental amb un model d'IA que funciona al teu dispositiu: assajar converses socials, revisar pensaments i preparar experiments. Per a adults; no és una teràpia.", body, "eines.html"), ["module:js/assistent.js"]))
 
 # ---------- Cribratges ----------
 body = '''
 <section class="page-hero"><div class="container narrow">
   <span class="eyebrow">Orientatiu</span><h1>Cribratges: PHQ-9, GAD-7 i burnout (CBI)</h1>
   <p class="lead muted">Qüestionaris breus sobre símptomes de depressió i d'ansietat (les últimes dues setmanes) i sobre l'esgotament o burnout.</p>
-  <div class="notice warn"><strong>No és un diagnòstic</strong>Els resultats no substitueixen una valoració clínica. Les respostes no s'envien enlloc: es calculen al teu dispositiu.</div>
+  <div class="notice warn"><strong>No és un diagnòstic</strong>Els resultats no substitueixen una valoració clínica. Les respostes no s'envien enlloc: es calculen al teu dispositiu. Per això ningú no les veurà ni en farà cap seguiment: si et preocupa el resultat, parla-ho amb el teu metge o <a href="ajuda.html">truca a una línia d'ajuda</a>.</div>
 </div></section>
 <section style="padding-top:10px"><div class="container narrow">
   <div class="filters" role="group" aria-label="Escull el qüestionari">
@@ -1273,12 +1302,16 @@ body = '''
   <div class="btn-row"><button class="btn btn-primary" id="s-calc">Veure resultat</button><button class="btn btn-outline" id="s-reset" type="button">Esborrar respostes</button></div>
   <div class="result" id="s-result" aria-live="polite"></div>
   <div id="s-hist" class="tool" hidden style="margin-top:28px"></div>
-  <p class="muted" style="margin-top:28px;font-size:.88rem">Els ítems són una adaptació al català de les escales PHQ-9 i GAD-7 (Pfizer Inc., d'ús lliure). Han de ser interpretats per un professional.</p>
+  <p class="muted" style="margin-top:28px;font-size:.88rem">El PHQ-9 i el GAD-7 els van crear Robert L. Spitzer, Janet B. W. Williams, Kurt Kroenke i col·laboradors, amb una beca de Pfizer Inc. Els autors permeten reproduir-los, traduir-los i difondre'ls sense demanar permís. <strong>La versió catalana és una traducció feta per aquest web i no està validada</strong>: no hem trobat cap validació catalana publicada d'aquests dos qüestionaris. Fes servir el resultat només com a orientació; l'ha d'interpretar un professional.</p>
+  <p class="muted" style="font-size:.88rem">PHQ-9: Kroenke K, Spitzer RL, Williams JBW. <em>J Gen Intern Med</em>. 2001;16(9):606-613. GAD-7: Spitzer RL, Kroenke K, Williams JBW, Löwe B. <em>Arch Intern Med</em>. 2006;166(10):1092-1097 (<a href="https://doi.org/10.1001/archinte.166.10.1092" rel="noopener">article</a>, en anglès). Punt de tall de 8 al PHQ-9 a l'atenció primària espanyola: Gómez-Gómez I et al. <em>Psychol Med</em>. 2023;53(12):5625-5635 (<a href="https://doi.org/10.1017/S0033291722002835" rel="noopener">article</a>, en anglès).</p>
   <p class="muted" style="font-size:.88rem">El CBI (Copenhagen Burnout Inventory) és un qüestionari de domini públic: Kristensen TS, Borritz M, Villadsen E, Christensen KB. <em>Work &amp; Stress</em>. 2005;19(3):192-207 (<a href="https://nfa.dk/media/hl5nbers/cbi-first-edition.pdf" rel="noopener">document dels autors</a>, en anglès). La versió en castellà és la validada per Molinero Ruiz E, Basart Gómez-Quintero H, Moncada Lluis S. <em>Rev Esp Salud Pública</em>. 2013;87(2):165-179 (<a href="https://doi.org/10.4321/S1135-57272013000200006" rel="noopener">article</a>, en castellà). Les puntuacions es calculen com ho fan els autors: de 0 a 100, amb la mitjana dels ítems de cada part.</p>
 </div></section>'''
+body = add_review(body)
 write("cribratges.html", with_scripts(page("cribratges.html", f"Cribratges PHQ-9, GAD-7 i CBI (burnout) en català | {NAME}", "Qüestionaris orientatius sobre símptomes de depressió, ansietat i burnout, amb recomanacions i derivació a professionals.", body, "cribratges.html"), ["js/cribratges-logica.js", "js/cribratges.js"]))
 
 # ---------- Ajuda ----------
+ESTARB_TEL = '<a href="tel:932563560">932 563 560</a>'
+
 def res(t, d, num, href, blue=False):
     rel = ' rel="noopener"' if href.startswith("http") else ""
     return f'<div class="res"><div><h3>{t}</h3><p>{d}</p></div><a class="num{" blue" if blue else ""}" href="{href}"{rel}>{num}</a></div>'
@@ -1296,6 +1329,8 @@ body = f'''
   <p class="muted">Si hi ha risc per a la vida o la integritat de qualsevol persona, no esperis.</p>
   {res("Emergències", "Risc immediat per a la vida o la integritat.", "112", "tel:112")}
   {res("Línia de prevenció de la conducta suïcida", "Gratuïta, confidencial i oberta 24 h tots els dies. Per a qui pensa a fer-se mal i per a familiars.", "024", "tel:024")}
+  <p>Si no pots o no vols parlar, el 024 també té <a href="https://www2.cruzroja.es/web/cruzroja/chat-linea024" rel="noopener">xat</a> i atenció en <a href="https://linea024.svisual.org/" rel="noopener">llengua de signes per videotrucada</a>.</p>
+  <p>A Catalunya, si truques al <a href="tel:061">061</a> perquè tens pensaments de suïcidi o et preocupa algú, et passen amb un equip especialitzat d'infermeria, psicologia i psiquiatria (<a href="https://canalsalut.gencat.cat/ca/vida-saludable/salut-mental/061-veu-contra-suicidi/" rel="noopener">«061. Una veu contra el suïcidi»</a>).</p>
   <p>Quan estiguis més tranquil/l·la, prepara el teu <a href="pla-seguretat.html">pla de seguretat</a>: què fer i a qui trucar si torna a passar.</p>
 
   <h2 id="parlar" style="margin-top:2em">Vull parlar amb algú</h2>
@@ -1304,12 +1339,14 @@ body = f'''
   {res("Prevenció del suïcidi de Barcelona", "Telèfon gratuït i confidencial, 24 h tots els dies, de l'Ajuntament de Barcelona amb la Fundació Ajuda i Esperança. Per a qui té pensaments de fer-se mal.", "900 92 55 55", "tel:900925555", True)}
   {res("Creu Roja Te Escucha", "Suport psicosocial i emocional gratuït, anònim i confidencial, atès per voluntariat. Cada dia, de 10 a 14 h i de 16 a 20 h.", "900 107 917", "tel:900107917", True)}
   {res("Samaritans (en anglès)", "Suport emocional gratuït per a persones que parlen anglès.", "900 525 100", "tel:900525100", True)}
-  {res("Salut Respon (Catalunya)", "Atenció sanitària telefònica 24 h; orienta cap als serveis de salut.", "061", "tel:061", True)}
+  {res("Salut Respon (Catalunya)", "Atenció sanitària telefònica 24 h, amb professionals de psiquiatria, psicologia i infermeria de salut mental. Orienta cap als serveis de salut.", "061", "tel:061", True)}
 
   <h2 id="joves" style="margin-top:2em">Joves i famílies</h2>
   <p class="muted">Serveis pensats per a menors, adolescents i joves, i per a les seves famílies.</p>
   {res("ANAR – infants i adolescents", "Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. Familiars i centres escolars: 600 50 51 52.", "900 20 20 10", "tel:900202010", True)}
   {res("Infància Respon (Catalunya)", "Telèfon de la Generalitat, gratuït i 24 h tots els dies, per a infants i adolescents que pateixen maltractament o violència, també assetjament. Hi pot trucar qualsevol persona que en sàpiga o en sospiti un cas.", "116 111", "tel:116111", True)}
+  {res("Obro Feel (Catalunya)", "Xat de suport emocional per WhatsApp per a joves de 14 a 29 anys, 24 h, gratuït i confidencial. L'atén voluntariat format de la Fundació Ajuda i Esperança.", "680 354 155", "https://wa.me/34680354155", True)}
+  {res("EstarB (Barcelona)", "Suport psicològic i emocional gratuït i confidencial per a joves de 12 a 25 anys, amb punts d'atenció a tots els districtes, amb cita o sense. També atén famílies amb fills i filles de 12 a 20 anys. Telèfon: " + ESTARB_TEL + ".", "619 006 974", "https://wa.me/34619006974", True)}
   {res("Xat Joves de Barcelona", "Xat de suport emocional per WhatsApp, gratuït i confidencial, 24 h, per a joves de 14 a 25 anys. Servei de l'Ajuntament de Barcelona.", "679 33 33 63", "https://wa.me/34679333363", True)}
   {res("FAD Joventut", "Orientació gratuïta sobre benestar emocional, conductes de risc i addiccions, per a joves i famílies. De dilluns a divendres, de 9 a 21 h.", "900 16 15 15", "tel:900161515", True)}
 
@@ -1326,6 +1363,7 @@ body = f'''
     <li><strong>CAS:</strong> Centres d'Atenció i Seguiment a les drogodependències.</li>
     <li><strong>Urgències hospitalàries:</strong> si hi ha risc greu i immediat.</li>
   </ul>
+  <p><strong>Grups de benestar emocional i prescripció social.</strong> Pregunta al teu CAP quins grups ofereix: molts tenen referents de benestar emocional comunitari que fan grups sobre ansietat, son, dol o cura de persones cuidadores (<a href="https://ics.gencat.cat/ca/Ciutadania/ap/barcelona-ciutat/detall/article/activitats-benestar-emocional-00001" rel="noopener">ICS</a>). El metge o la infermera també et poden proposar activitats del barri que t'ajudin a sentir-te millor: és el que s'anomena <a href="https://canalsalut.gencat.cat/ca/vida-saludable/salut-mental/quan-com-demanar-ajuda/" rel="noopener">prescripció social</a>.</p>
   <h2>Atenció privada i associacions</h2>
   <p><a href="professional.html">Com triar un psicòleg i què passa a la primera visita →</a></p>
   <ul>
@@ -1334,8 +1372,9 @@ body = f'''
     <li><a href="https://canalsalut.gencat.cat" rel="noopener">Canal Salut</a>: portal oficial de la Generalitat.</li>
   </ul>
   <div class="notice soft"><strong>Fora de Catalunya</strong>A la resta d'Espanya, el 024 és gratuït i funciona a tot l'Estat. Fora d'Espanya, consulta el servei d'emergències local.</div>
-  <p class="muted" style="font-size:.88rem">Els telèfons i serveis poden canviar. Comprova'ls en les webs oficials abans de dependre d'un número.</p>
+  <p class="muted" style="font-size:.88rem">Telèfons i serveis comprovats a les seves webs oficials el {RESOURCES_CHECKED}. Poden canviar: comprova'ls abans de dependre d'un número.</p>
 </div></section>'''
+body = add_review(body)
 write("ajuda.html", with_scripts(page("ajuda.html", f"Trobar ajuda: telèfons i serveis de salut mental | {NAME}", "Telèfons d'emergència i recursos de salut mental a Catalunya: 112, 024, CAP, CSMA i associacions.", body, "ajuda.html")))
 
 # ---------- Parlar amb un professional (i demanar visita, si hi ha una consulta configurada) ----------
@@ -1443,6 +1482,7 @@ body = f'''
     <li>A <a href="parlar-ne.html">Com parlar-ne</a> trobaràs frases per començar la conversa.</li>
   </ul>
 </div></section>'''
+body = add_review(body)
 write("professional.html", with_scripts(page("professional.html", f"Com triar un psicòleg i què passa a la primera visita | {NAME}", "Com trobar un psicòleg a la sanitat pública o privada, com comprovar que és de confiança, què preguntar i què passa a la primera visita.", body, "ajuda.html")))
 
 # ---------- Guies: preguntes freqüents abans de demanar una visita (build/guies.py) ----------
@@ -1937,6 +1977,7 @@ body = f'''
 </div>
 
 </div></section>'''
+body = add_review(body)
 write("pla.html", with_scripts(page("pla.html", f"El meu pla: petits passos per cuidar-te | {NAME}", "Respon cinc preguntes i rep un pla personal de petits passos amb enllaços a les eines. Es guarda només al teu dispositiu.", body, "eines.html"), ["js/plan-cat.js", "js/pla.js"]))
 
 # ---------- Cerca i índex ----------
@@ -1962,6 +2003,11 @@ body = '''
 write("cerca.html", with_scripts(page("cerca.html", f"Cerca i índex alfabètic | {NAME}", "Cerca per paraules a tot el web i índex alfabètic de fitxes, eines i guies.", body, "cerca.html"), ["js/cerca.js"]))
 
 # ---------- Qui ho revisa i fonts ----------
+EDITORIAL_MONEY = ("El web no té publicitat ni patrocinadors, no rep diners de cap empresa i ara mateix no ofereix cap servei de pagament. "
+                   "Si algun dia n'ofereix, ho direm clarament aquí, i les pàgines de crisi no en faran mai publicitat.")
+if PRACTICE:
+    EDITORIAL_MONEY = (f"El web no té publicitat ni patrocinadors i no rep diners de cap empresa. {e(PRACTICE['name'])} ofereix visites professionals de pagament, "
+                       "que s'anuncien a «Parlar amb un professional»: és un interès que declarem. Les pàgines de crisi no en fan mai publicitat i sempre mostren la sanitat pública.")
 if REVIEWERS:
     rev_items = "".join(
         f'<li><strong>{e(r["name"])}</strong> – {e(r["role"])}, {e(r["college"])}. Revisió: {e(r["date"])}. Àmbit: {e(r["scope"])}.</li>' for r in REVIEWERS)
@@ -1985,10 +2031,34 @@ body = f'''
     <li>Els textos s'han redactat amb l'ajuda d'una eina d'intel·ligència artificial, a partir de les fonts públiques que s'indiquen més avall. Són una síntesi divulgativa: no contenen recerca original ni experiència clínica.</li>
     <li>Les versions en castellà i en anglès són traduccions fetes amb la mateixa eina, sense revisió d'un traductor ni d'un professional.</li>
     <li>Cada fitxa de trastorn llista al final les fonts concretes que s'han consultat, amb enllaç, i en destaca la principal sota «Què és». Són fonts oficials o d'organismes de referència (OMS, Canal Salut, NHS, NICE, NIMH, MedlinePlus i altres). La fitxa és una síntesi: pot contenir errors o quedar desactualitzada, i cal contrastar-la amb aquestes fonts.</li>
-    <li>Els qüestionaris PHQ-9 i GAD-7 són adaptacions de les escales originals, d'ús lliure, i no són versions validades oficialment en cap de les tres llengües.</li>
+    <li>Els qüestionaris PHQ-9 i GAD-7 són d'ús lliure. La versió en anglès fa servir el text original dels autors. Les versions en català i en castellà són traduccions fetes per aquest web, no validades: no hem trobat cap validació catalana publicada, i les versions castellanes validades (per exemple, la del GAD-7 de García-Campayo i col·laboradors, 2010) tenen una redacció que pot ser diferent.</li>
     <li>El qüestionari de burnout CBI és de domini públic. La versió en castellà és la validada a Espanya (2013). La versió en català és una traducció feta amb l'eina d'intel·ligència artificial a partir d'aquella, sense revisió ni validació. La versió en anglès és el text original publicat pels autors, validat amb mostres daneses.</li>
     <li>Les eines d'autoajuda es basen en tècniques conegudes de la teràpia cognitivo-conductual. Són un suport, no un tractament.</li>
   </ul>
+
+  <h2 id="politica-editorial">Política editorial</h2>
+  <ul>
+    <li><strong>Qui ho escriu.</strong> Els textos els redacten els editors del web. Fins que no els revisi un professional sanitari, cada pàgina ho diu al peu. Quan algú els revisi, hi constarà el nom, la col·legiació i la data.</li>
+    <li><strong>D'on surt la informació.</strong> Per ordre de preferència: guies de pràctica clínica (NICE, GuíaSalud, OMS), revisions sistemàtiques i metanàlisis, organismes públics de salut (Canal Salut, Ministerio de Sanidad, NHS, NIMH, MedlinePlus) i, per als recursos, les webs oficials de cada servei o entitat. No fem servir blogs, fòrums ni empreses com a font.</li>
+    <li><strong>Ús d'intel·ligència artificial.</strong> Ens ajudem d'eines d'IA per redactar i traduir. Cada afirmació es contrasta amb les fonts citades abans de publicar-la, i les dades concretes (xifres, telèfons, criteris) es comproven a la font original.</li>
+    <li><strong>Independència.</strong> {EDITORIAL_MONEY}</li>
+    <li><strong>Revisió periòdica.</strong> Revisem el contingut com a mínim un cop l'any, i els telèfons i serveis cada sis mesos. Cada pàgina indica quan es va actualitzar i quan toca la propera revisió.</li>
+    <li><strong>Persones amb experiència pròpia.</strong> Encara no hem pogut fer revisar el web per persones que han viscut problemes de salut mental ni pels seus familiars. Ho volem fer, perquè és la millor manera de saber si s'entén i si ajuda.</li>
+    <li><strong>Sense testimonis ni comentaris.</strong> No publiquem testimonis ni obrim comentaris, i no fem promeses de resultats.</li>
+  </ul>
+
+  <h2 id="com-escrivim">Com escrivim</h2>
+  <p>Seguim les recomanacions sobre com parlar de salut mental i de suïcidi de l'OMS, de Samaritans, del Consell de la Informació de Catalunya, de Beat i de les guies d'estil contra l'estigma:</p>
+  <ul>
+    <li>Parlem de la persona abans que del diagnòstic: «persona amb esquizofrènia», no «un esquizofrènic». Evitem paraules com «boig» o «psicòpata», i no associem els problemes de salut mental amb la violència.</li>
+    <li>Respectem com es descriu cadascú. Per exemple, moltes persones autistes adultes prefereixen dir «persona autista».</li>
+    <li>Del suïcidi en diem «morir per suïcidi» o «treure's la vida», mai «cometre». No descrivim mètodes ni llocs, no el presentem com una solució ni l'atribuïm a una sola causa, i recordem sempre que es pot prevenir i on demanar ajuda.</li>
+    <li>Presentem les autolesions com el que són: un senyal de patiment emocional greu que cal prendre seriosament.</li>
+    <li>Sobre els trastorns de la conducta alimentària, no donem xifres de pes, d'IMC ni de calories, ni fem servir imatges de cossos. La majoria de persones amb un TCA tenen un pes que es considera «normal», i la recuperació és possible.</li>
+    <li>Les pàgines més sensibles comencen amb un avís de contingut, i totes tenen a la vista el 112 i el 024.</li>
+    <li>Escrivim en un llenguatge planer i fem servir formes que inclouen tots els gèneres (per exemple, «sol/a»).</li>
+  </ul>
+  <p class="muted" style="font-size:.88rem">Fonts: <a href="https://www.who.int/publications/i/item/9789240076846" rel="noopener">OMS: Preventing suicide: a resource for media professionals (2023)</a>, en anglès; <a href="https://media.samaritans.org/documents/Media_Guidelines_2026_DIGITAL.pdf" rel="noopener">Samaritans: Media guidelines for reporting suicide (2026)</a>, en anglès; <a href="https://cic.periodistes.cat/wp-content/uploads/2025/09/CICinformar_suicidi_Cat_FINAL.pdf" rel="noopener">Consell de la Informació de Catalunya: Com informar sobre el suïcidi? (2025)</a>; <a href="https://beat.contentfiles.net/media/documents/Beat_Media_Guidelines_6Ib7ObA.pdf" rel="noopener">Beat: Media guidelines for reporting on eating disorders</a>, en anglès; <a href="https://www.sanidad.gob.es/ciudadanos/saludMental/hojaGuiaEstilo.htm" rel="noopener">Ministerio de Sanidad: Guía de estilo sobre salud mental</a>, en castellà; <a href="https://doi.org/10.1002/aur.2864" rel="noopener">Keating et al., Autism Research (2023)</a>, en anglès.</p>
 
   <h2>Fonts de referència</h2>
   <ul>
@@ -2003,8 +2073,9 @@ body = f'''
     <li>Molinero Ruiz E, Basart Gómez-Quintero H, Moncada Lluis S. Fiabilidad y validez del Copenhagen Burnout Inventory para su uso en España. <em>Rev Esp Salud Pública</em>. 2013;87(2):165-179.</li>
   </ul>
 
-  <h2>Actualitzacions i errades</h2>
-  <p>Última actualització del contingut: {CONTENT_UPDATED}. Els telèfons i els serveis poden canviar: comprova'ls sempre en les webs oficials. Si detectes una errada o una informació que cal actualitzar, consulta les dades de contacte de l'<a href="avis-legal.html">avís legal</a>.</p>
+  <h2 id="errades">Actualitzacions i errades</h2>
+  <p>Última actualització del contingut: {CONTENT_UPDATED}. Propera revisió prevista: {NEXT_REVIEW}. Telèfons i serveis comprovats el {RESOURCES_CHECKED}; poden canviar, així que comprova'ls sempre a les webs oficials.</p>
+  <p>Si trobes una errada, una informació desactualitzada o una frase que et sembla que fa mal, digues-nos-ho: escriu a l'adreça de contacte de l'<a href="avis-legal.html">avís legal</a> o obre una incidència al <a href="https://github.com/francescsolsonatehas/Psicoleg/issues" rel="noopener">repositori públic del web</a> (cal un compte gratuït de GitHub). Indica a quina pàgina és i què passa. Corregim les errades tan aviat com podem i, si són importants, n'actualitzem la data.</p>
 
   <h2>Què no fa aquest web</h2>
   <ul>

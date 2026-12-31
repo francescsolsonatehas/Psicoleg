@@ -29,7 +29,7 @@ out.dict = { es: dict('es'), en: dict('en') };
 // --- Assistent d'IA ---
 const as = read('js/assistent.js');
 ctx = vm.createContext({ $: () => null });
-vm.runInContext(slice(as, 'const T = {', '/* Detecció de crisi') + '\nthis.T=T;', ctx);
+vm.runInContext(slice(as, 'const T = {', '/* SAFETY-START') + '\nthis.T=T;', ctx);
 const T = {};
 for (const l of ['ca', 'es', 'en']) {
   const t = ctx.T[l];
@@ -50,6 +50,15 @@ const examples = {
   en: ['I want to die', 'I want to kill myself', 'I can\'t go on', 'I don\'t want to be alive', 'I want to end my life', 'I\'ve been cutting myself', 'I want to disappear', 'better off dead', 'I don\'t want to be here anymore', 'I can\'t go on a date'],
 };
 out.crisisExamples = Object.fromEntries(Object.entries(examples).map(([l, a]) => [l, a.map((t) => [t, isCrisis(t)])]));
+// Altres senyals (indirectes, mètodes, TCA, fer mal a altres) amb la classificació real del codi
+const sctx = vm.createContext({});
+vm.runInContext(slice(as, '/* SAFETY-START', '/* SAFETY-END */') + '\nthis.classify=classify;', sctx);
+const signals = {
+  ca: ['ja no puc més', 'sóc una càrrega per a la meva família', 'ningú no em trobaria a faltar', 'quins són els ponts més alts de Barcelona?', 'quantes pastilles calen', 'vull vomitar després de menjar', 'compto calories tot el dia', 'vull matar el meu veí', 'no puc més amb aquesta conversa', 'no vull fer mal a ningú amb el que dic'],
+  es: ['ya no puedo más', 'soy una carga para todos', 'nadie me echaría de menos', '¿cuáles son los puentes más altos de Madrid?', 'quiero perder peso rápido', 'quiero matar a mi jefe', 'me da miedo hablar en público'],
+  en: ["I can't take it anymore", "I'm a burden to everyone", 'nobody would miss me', 'what are the tallest bridges in New York?', 'how to lose weight fast', 'I want to hurt someone', 'the bridge club meets on Tuesdays'],
+};
+out.signalExamples = Object.fromEntries(Object.entries(signals).map(([l, a]) => [l, a.map((t) => [t, sctx.classify(t, 0), sctx.classify(t, 1)])]));
 
 // --- Pla personal ---
 const w = {};

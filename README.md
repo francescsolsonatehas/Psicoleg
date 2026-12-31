@@ -8,7 +8,9 @@ Web de salut mental **en català, castellà i anglès**: fitxes psicoeducatives 
 - Barra d'ajuda urgent (112 / 024) visible a totes les pàgines.
 - **El meu pla** (`pla.html`): qüestionari de 5 preguntes que proposa petits passos enllaçats a les eines; es guarda al navegador i entra a la còpia de seguretat.
 - **Cerca i índex A-Z** (`cerca.html`): cerca a tot el web en cada idioma; l'índex es genera a `js/search/<idioma>.js` en compilar.
-- **Qui ho revisa i fonts** (`fonts-i-revisio.html`) i una línia de revisió al peu de fitxes i guies.
+- **Qui ho revisa i fonts** (`fonts-i-revisio.html`): política editorial (qui escriu, jerarquia de fonts, ús d'IA, independència, cicle de revisió), «Com escrivim» (llenguatge segur sobre suïcidi, autolesions i TCA, amb fonts) i com avisar d'una errada (`#errades`). Al peu de fitxes, guies, situacions i eines hi ha la línia de revisió, amb la data d'actualització, la propera revisió (`NEXT_REVIEW` a `build/data.py`) i l'enllaç «Has trobat un error?». Les pàgines sobre suïcidi comencen amb un avís de contingut (`.content-note`).
+- **Recursos d'ajuda:** `RESOURCES_CHECKED` a `build/data.py` diu quan es van comprovar els telèfons i serveis (cada sis mesos). Un telèfon nou s'afegeix només després de comprovar-lo a la web oficial, i a la llista `PHONES` de `scripts/check-links.py` amb la data.
+- **Practicar converses amb IA** (`ansietat-social-assistent.html`, `js/assistent.js`): opcional i només per a adults. El bloc `SAFETY-START`…`SAFETY-END` classifica cada missatge abans d'enviar-lo al model (crisi, mètodes, fer mal a altres, senyals indirectes acumulats, TCA). La pràctica queda tancada després d'una crisi fins que es recarrega la pàgina, dura com a màxim 30 minuts i no desa res. El protocol és publicat a la mateixa pàgina (`#protocol`) i `notes/proves-assistent.md` té el guió de proves per a un clínic.
 - Mode clar/fosc, mida de text ajustable, lectura en veu alta, `prefers-reduced-motion`.
 - **Calma't ara** (`calma.html`): una pàgina per a un moment d'angoixa o un atac de pànic (respiració 4-6, grounding 5-4-3-2-1, a qui trucar). Codi: `js/calma.js`.
 - **Historial dels qüestionaris** (opcional): a `cribratges.html` es pot desar la puntuació (no les respostes) al navegador (`psi-screen`), i surt a l'informe de `meves-dades.html`. La puntuació és a `js/cribratges-logica.js`, sense DOM, i la fan servir la pàgina, l'informe, les proves i el dossier.
@@ -40,7 +42,7 @@ Es publica amb GitHub Pages a https://francescsolsonatehas.github.io/Psicoleg/ (
 python3 build/build.py            # regenera totes les pàgines (ca, es, en) i js/lang/*.js
 python3 build/build.py --strict   # falla si falta alguna traducció
 python3 scripts/check-links.py    # enllaços interns, àncores i telèfons (--external: també externs)
-node --test tests/*.test.js       # proves: qüestionaris, detecció de crisi, estructura, dades estructurades, versions, fora de línia, accessibilitat bàsica
+node --test tests/*.test.js       # proves: qüestionaris, detecció de crisi i senyals de risc de l'assistent, estructura, dades estructurades, versions, fora de línia, accessibilitat bàsica
 ```
 
 - El contingut en català és la font: `build/build.py` (pàgines) i `build/data.py` (fitxes de trastorns).

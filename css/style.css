@@ -351,3 +351,9 @@ table.cmp tbody th{font-weight:600;width:28%}
 .res-card{margin-bottom:16px}
 .res-card h3{margin:0 0 4px;font-size:1.1rem}
 .res-card p{margin:6px 0 0}
+/* Avís de contingut a les pàgines sensibles (suïcidi, autolesions) */
+.content-note{font-size:.92rem;color:var(--muted);border-left:3px solid var(--border);padding:4px 0 4px 12px;margin:0 0 14px}
+/* Assistent d'IA: etiqueta fixa que recorda que és una IA, comptador de temps i tancament */
+.ai-label{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.88rem;color:var(--muted);margin:0 0 10px}
+.ai-label strong{color:var(--text, inherit)}
+.ai-close{margin-top:14px}

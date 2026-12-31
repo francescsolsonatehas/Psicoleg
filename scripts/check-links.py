@@ -26,6 +26,8 @@ PHONES = {
     "900923098", "017",
     # afegits el 2026-12-26: 900 900 120 (Interior, Generalitat) i Línia Verda 900 900 540 (Canal Salut)
     "900900120", "900900540",
+    # afegit el 2026-12-31: telèfon d'EstarB, 932 563 560 (barcelona.cat/joves/ca/estarb)
+    "932563560",
 }
 
 # El telèfon de la consulta (si n'hi ha una a build/data.py, PRACTICE) també és vàlid.

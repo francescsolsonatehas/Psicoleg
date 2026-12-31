@@ -371,7 +371,7 @@ SITUATIONS = [
               "Les imatges o els records et desperten a la nit o t'envaeixen durant el dia.",
               "No pots fer la feina, estudiar o cuidar-te, o beus més per aguantar.",
               "Tu també penses en morir o en fer-te mal. Pot passar després d'un suïcidi, i té ajuda."],
-        urgent='<div class="notice warn"><strong>Si tu també penses en el suïcidi</strong>Truca al <a href="tel:024">024</a>: és gratuït, funciona 24 h i també atén familiars i persones properes. Si hi ha perill ara, truca al <a href="tel:112">112</a>.</div>',
+        urgent='<p class="content-note"><span aria-hidden="true">ⓘ</span> Aquesta pàgina parla de la mort per suïcidi d\'una persona estimada, sense descriure mètodes. Si et remou, pots fer una pausa o anar a <a href="calma.html">Calma\'t ara</a>.</p><div class="notice warn"><strong>Si tu també penses en el suïcidi</strong>Truca al <a href="tel:024">024</a>: és gratuït, funciona 24 h i també atén familiars i persones properes. Si hi ha perill ara, truca al <a href="tel:112">112</a>.</div>',
         resources="""<ul>
     <li><strong>Línia 024:</strong> per a qualsevol persona amb pensaments de suïcidi, i també per als seus familiars i persones properes. Gratuïta, 24 h.</li>
     <li><strong>Després del Suïcidi – Associació de Supervivents (DSAS):</strong> entitat feta per supervivents, amb grups de suport conduïts per persones que ja han fet aquest dol. Informació a <a href="https://dsas.org/ca/" rel="noopener">dsas.org</a>.</li>
@@ -438,7 +438,8 @@ SITUATIONS = [
     <li>Truca al 900 900 120 o al 016 per informar-te, encara que no sàpigues què vols fer. Són gratuïts i confidencials.</li>
     <li>Guarda en un lloc segur, o amb algú de confiança, els documents importants, una mica de diners, unes claus i els telèfons que necessitis.</li>
     <li>Si ho pots fer sense risc, guarda'n proves: missatges, fotos de les lesions, informes mèdics i dates.</li>
-    <li>Protegeix el mòbil: canvia les contrasenyes, revisa quines aplicacions comparteixen la teva ubicació i esborra les trucades i les pàgines que no vulguis que es vegin.</li>
+    <li>Protegeix el mòbil si ho pots fer sense risc: canvia les contrasenyes, revisa quines aplicacions comparteixen la teva ubicació i esborra les trucades i les pàgines que no vulguis que es vegin. Tingues en compte que l'agressor podria notar els canvis i que, en canviar coses, també es poden perdre proves.</li>
+    <li>Esborrar l'historial ajuda, però si creus que algú et vigila el mòbil o els comptes, és més segur buscar informació des d'un altre dispositiu, com un ordinador de la biblioteca o el mòbil d'una persona de confiança.</li>
     <li>Si algú pot veure la pantalla, fes servir el botó «Sortida ràpida» d'aquesta pàgina, o prem Esc dues vegades.</li>
   </ul>""",
         when=["Tens por de la teva parella o exparella, o de com reaccionarà.",
@@ -457,7 +458,8 @@ SITUATIONS = [
         sources=[("Interior: Serveis i recursos d'atenció en violència masclista", "https://interior.gencat.cat/ca/arees_dactuacio/seguretat/violencia_masclista/que_puc_fer_si_pateixo_violencia_masclista/serveis_i_recursos_atencio_en_violencia_masclista/", "ca"),
                  ("Departament d'Igualtat i Feminisme: Davant les violències masclistes, actuem", "https://igualtat.gencat.cat/ca/actualitat/campanyes/davant-les-violencies-masclistes-actuem/", "ca"),
                  ("Ministeri d'Igualtat: 016, atenció a les víctimes de violència contra les dones", "https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/", "es"),
-                 ("OMS: Violence against women (fitxa informativa)", "https://www.who.int/news-room/fact-sheets/detail/violence-against-women", "en")],
+                 ("OMS: Violence against women (fitxa informativa)", "https://www.who.int/news-room/fact-sheets/detail/violence-against-women", "en"),
+                 ("NNEDV Safety Net: Herramientas para una navegación más segura", "https://www.techsafety.org/s/NNEDV_Tools-for-Safer-Browsing-SP.pdf", "es")],
     ),
     dict(
         slug="situacio-lgbti",

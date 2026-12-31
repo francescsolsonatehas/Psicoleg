@@ -33,6 +33,17 @@ function isCrisis() {
   return ctx.isCrisis;
 }
 
+/** Bloc de seguretat de l'assistent (entre SAFETY-START i SAFETY-END): classify, isCrisis i les llistes. */
+function safety() {
+  const src = read('js/assistent.js');
+  const a = src.indexOf('/* SAFETY-START');
+  const b = src.indexOf('/* SAFETY-END */');
+  if (a < 0 || b < 0) throw new Error("No trobo SAFETY-START / SAFETY-END a js/assistent.js");
+  const ctx = vm.createContext({});
+  vm.runInContext(src.slice(a, b) + '\nthis.classify = classify; this.isCrisis = isCrisis;', ctx);
+  return { classify: ctx.classify, isCrisis: ctx.isCrisis };
+}
+
 /** Totes les pàgines HTML generades (ca, es, en). */
 function pages() {
   const out = [];
@@ -47,4 +58,4 @@ function pages() {
   return out.sort();
 }
 
-module.exports = { ROOT, read, dict, cribratges, isCrisis, pages };
+module.exports = { ROOT, read, dict, cribratges, isCrisis, safety, pages };

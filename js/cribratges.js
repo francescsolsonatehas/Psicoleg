@@ -95,10 +95,14 @@
     if(cur==='cbi'){calcCbi();return}
     var t=TESTS[cur],vals=t.items.map(function(_,i){var c=form.querySelector('input[name="q'+i+'"]:checked');return c?c.value:null});
     var r=C.scoreQ(cur,vals),sum=r.sum,miss=r.missing,risk=r.risk;
-    if(miss){res.className='result show';res.innerHTML='<div class="notice">'+_f('Falten {0} pregunta(es) per respondre.',[miss])+'</div>';return}
+    /* L'avís de l'ítem 9 surt sempre que s'hi respongui més que «Gens», encara que faltin respostes o la puntuació total sigui baixa. */
+    var riskBox=risk?__('<div class="notice warn" role="alert"><strong>Gràcies per ser sincer/a</strong>Has indicat que has tingut pensaments de fer-te mal o de no voler viure. No estàs sol/a, i això es pot tractar. Truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a> si hi ha perill immediat, i parla-ho amb una persona de confiança o amb el teu metge. També et pot ajudar preparar el teu <a href="pla-seguretat.html">pla de seguretat</a>: què fer i a qui trucar si tornes a estar malament.</div>'):'';
+    if(miss){res.className='result show';res.innerHTML=riskBox+'<div class="notice">'+_f('Falten {0} pregunta(es) per respondre.',[miss])+'</div>';if(risk)res.scrollIntoView({behavior:'smooth',block:'start'});return}
     var band=r.band;
-    var h='<div class="card"><h2>'+_f('Puntuació: {0}',[sum])+' · '+band[1]+'</h2><p>'+band[2]+'</p><p class="muted">'+__('Aquest resultat és orientatiu i no és un diagnòstic.')+'</p></div>';
-    if(risk)h=__('<div class="notice warn" role="alert"><strong>Gràcies per ser sincer/a</strong>Has indicat que has tingut pensaments de fer-te mal o de no voler viure. No estàs sol/a, i això es pot tractar. Truca ara al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a> si hi ha perill immediat, i parla-ho amb una persona de confiança o amb el teu metge. També et pot ajudar preparar el teu <a href="pla-seguretat.html">pla de seguretat</a>: què fer i a qui trucar si tornes a estar malament.</div>')+h;
+    /* PHQ-9: a l'atenció primària espanyola, el millor punt de tall per detectar una depressió major va ser 8 (Gómez-Gómez et al., 2023). */
+    var pc=(cur==='phq'&&sum>=8&&sum<=9)?'<p>'+__('Un estudi amb 2.579 pacients d\'atenció primària a Espanya va trobar que 8 punts era el millor punt de tall per detectar una depressió. Per això, amb 8 o 9 punts et recomanem parlar-ne amb el teu metge de família.')+'</p>':'';
+    var h='<div class="card"><h2>'+_f('Puntuació: {0}',[sum])+' · '+band[1]+'</h2><p>'+band[2]+'</p>'+pc+'<p class="muted">'+__('Aquest resultat és orientatiu i no és un diagnòstic. Ningú no veurà les teves respostes ni en farà cap seguiment.')+'</p></div>';
+    h=riskBox+h;
     h+=__('<div class="btn-row"><a class="btn btn-primary" href="ajuda.html">Trobar ajuda</a><a class="btn btn-outline" href="professional.html">Parlar amb un professional</a><a class="btn btn-outline" href="eines.html">Eines d\'autoajuda</a></div>');
     h+=saveBtn();
     res.className='result show';res.innerHTML=h;

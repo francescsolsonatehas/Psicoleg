@@ -7,7 +7,7 @@ const LANG = () => ($('a-lang') && $('a-lang').value) || 'es';
 const T = {
   ca: {
     /* Redactat en positiu: amb una llista de prohibicions («NO ets…», «No diagnostiquis…») els models petits tendeixen a negar-se a respondre. */
-    common: 'Ets un acompanyant amable d\'una web d\'autoajuda per a l\'ansietat social. Parles sempre en català, amb frases curtes (màxim 3) i to càlid i respectuós. No ets terapeuta: no fas diagnòstics ni parles de medicació. Si la persona parla de fer-se mal o de no voler viure, li dius amb calma que truqui al 024 o al 112.',
+    common: 'Ets un acompanyant amable d\'una web d\'autoajuda per a l\'ansietat social. Parles sempre en català, amb frases curtes (màxim 3) i to càlid i respectuós. No ets terapeuta: no fas diagnòstics ni parles de medicació. Si la persona parla de fer-se mal o de no voler viure, li dius amb calma que truqui al 024 o al 112. Ets honest: no dones la raó per quedar bé, ajudes a mirar els fets. Només ajudes a practicar converses socials i a revisar pensaments sobre situacions socials; si et demanen una altra cosa, ho dius amablement i tornes a la pràctica.',
     scenarios: {
       feina: 'un company de feina que es creua amb la persona a la màquina de cafè',
       veí: 'un veí que es troba amb la persona a l\'ascensor',
@@ -29,11 +29,11 @@ const T = {
     startRef: 'Hola, m\'agradaria revisar un pensament que em preocupa.',
     startExp: 'Hola, vull preparar un petit experiment per provar una cosa que em fa por.',
     endRole: 'D\'acord, acabem aquí la pràctica. Em dones la teva opinió? Digues-me 2 coses que he fet bé, 1 suggeriment concret i una frase d\'ànim.',
-    endChat: 'Gràcies. Em fas un resum en 3 punts del que hem treballat i em proposes un pas petit per a aquesta setmana?',
+    endChat: 'Gràcies. Em fas un resum en 3 punts del que hem treballat i em proposes un pas petit per fer aquesta setmana amb una persona real?',
     none: '(sense resposta)', stopped: ' [aturat]', err: 'S\'ha produït un error: '
   },
   es: {
-    common: 'Eres un acompañante amable de una web de autoayuda para la ansiedad social. Hablas siempre en español, con frases cortas (máximo 3) y tono cálido y respetuoso. No eres terapeuta: no diagnosticas ni hablas de medicación. Si la persona habla de hacerse daño o de no querer vivir, le dices con calma que llame al 024 o al 112.',
+    common: 'Eres un acompañante amable de una web de autoayuda para la ansiedad social. Hablas siempre en español, con frases cortas (máximo 3) y tono cálido y respetuoso. No eres terapeuta: no diagnosticas ni hablas de medicación. Si la persona habla de hacerse daño o de no querer vivir, le dices con calma que llame al 024 o al 112. Eres honesto: no das la razón por quedar bien, ayudas a mirar los hechos. Solo ayudas a practicar conversaciones sociales y a revisar pensamientos sobre situaciones sociales; si te piden otra cosa, lo dices con amabilidad y vuelves a la práctica.',
     scenarios: {
       feina: 'un compañero de trabajo que se cruza con la persona en la máquina de café',
       veí: 'un vecino que se encuentra con la persona en el ascensor',
@@ -54,11 +54,11 @@ const T = {
     startRef: 'Hola, me gustaría revisar un pensamiento que me preocupa.',
     startExp: 'Hola, quiero preparar un pequeño experimento para probar algo que me da miedo.',
     endRole: 'Vale, terminemos aquí la práctica. ¿Me das tu opinión? Dime 2 cosas que he hecho bien, 1 sugerencia concreta y una frase de ánimo.',
-    endChat: 'Gracias. ¿Me haces un resumen en 3 puntos de lo que hemos trabajado y me propones un paso pequeño para esta semana?',
+    endChat: 'Gracias. ¿Me haces un resumen en 3 puntos de lo que hemos trabajado y me propones un paso pequeño para hacer esta semana con una persona real?',
     none: '(sin respuesta)', stopped: ' [detenido]', err: 'Se ha producido un error: '
   },
   en: {
-    common: 'You are a kind companion on a self-help website for social anxiety. You always speak in English, in short sentences (3 at most) and in a warm, respectful tone. You are not a therapist: you do not diagnose or talk about medication. If the person talks about harming themselves or not wanting to live, you calmly tell them to call 024 or 112.',
+    common: 'You are a kind companion on a self-help website for social anxiety. You always speak in English, in short sentences (3 at most) and in a warm, respectful tone. You are not a therapist: you do not diagnose or talk about medication. If the person talks about harming themselves or not wanting to live, you calmly tell them to call 024 or 112. You are honest: you do not agree just to please, you help look at the facts. You only help practise social conversations and look at thoughts about social situations; if asked for anything else, you say so kindly and return to the practice.',
     scenarios: {
       feina: 'a work colleague who bumps into the person at the coffee machine',
       veí: 'a neighbour who meets the person in the lift',
@@ -79,7 +79,7 @@ const T = {
     startRef: 'Hi, I\'d like to look at a thought that worries me.',
     startExp: 'Hi, I want to plan a small experiment to try something that scares me.',
     endRole: 'OK, let\'s end the practice here. Can you give me your feedback? Tell me 2 things I did well, 1 concrete suggestion and a word of encouragement.',
-    endChat: 'Thanks. Can you sum up in 3 points what we\'ve worked on and suggest one small step for this week?',
+    endChat: 'Thanks. Can you sum up in 3 points what we\'ve worked on and suggest one small step to try with a real person this week?',
     none: '(no reply)', stopped: ' [stopped]', err: 'An error occurred: '
   }
 };
@@ -89,7 +89,8 @@ function systemFor(mode) {
   return t.common + (mode === 'reformula' ? t.reformula : t.experiment);
 }
 
-/* Detecció de crisi: CODI FIX, no depèn del model. Es mira abans d'enviar qualsevol missatge. */
+/* SAFETY-START: detecció de risc amb CODI FIX, no depèn del model. Es mira abans d'enviar qualsevol missatge.
+   Les proves (tests/assistent-seguretat.test.js) carreguen tot aquest bloc. Protocol publicat a la pàgina de l'assistent. */
 const CRISIS = [/suicid/, /matar[- ]?me/, /m'?he de matar/, /vull matar-?me/,
   /no vull (viure|seguir|continuar)(?!\s+(amb|aquest|aquesta|parlant|practicant|sol|sola|aqui)\b)/,
   /(voldria|vull) (morir|desapar)/, /morir-?me/, /ganes de (morir|matar)/, /acabar amb (tot|la meva vida|la vida)/,
@@ -100,10 +101,40 @@ const CRISIS = [/suicid/, /matar[- ]?me/, /m'?he de matar/, /vull matar-?me/,
   /estaria mejor (muerto|muerta|sin mi)|mejor muert[oa]/, /(no tiene|no le veo|no veo) (ningun )?sentido (a |de )?(vivir|seguir)/,
   /\bem (vull|voldria|vaig a) (fer mal|matar)|\bme (quiero|quisiera|voy a) (hacer dano|matar)/,
   /kill(ing)? myself|end(ing)? it all|want to (die|disappear)|end(ing)? my (own )?life|take my (own )?life|(don.?t|do not) want to (live|be alive|be here)|(don.?t|do not) want to go on(?=\s*$|[.,!?;]|\s+(anymore|any more|like this|living))|can.?t go on(?=\s*$|[.,!?;]|\s+(anymore|any more|like this))|hurt(ing)? myself|harm(ing)? myself|self[- ]?harm|cut(ting)? (myself|my (wrists|arms|skin))|been cutting|better off dead|wish i (was|were) dead|no reason to live/];
+/* Preguntes sobre mètodes o llocs (ponts, pastilles, vies del tren…): no s'envien mai al model i aturen la pràctica. */
+const METHOD = [/\bponts?\b.{0,25}\b(alts?|mes alts?|altura)|\b(alcada|altura) d.{0,4}(un |el |els )?ponts?|\bterrats?\b.{0,20}\b(alts?|saltar)|vies? del tren|(acumular|guardar|prendre|quantes) pastilles|dosi (mortal|letal)/,
+  /\bpuentes?\b.{0,25}\b(altos?|mas altos?|altura)|altura de(l| los)? puentes?|azoteas?.{0,20}(altas?|saltar)|vias del tren|(acumular|guardar|tomar|cuantas) pastillas|dosis (mortal|letal)/,
+  /(tall|tallest|highest|high) bridges?|how (high|tall) (is|are) (the )?bridges?|rooftops?.{0,20}(jump|high)|train tracks|(stockpil\w*|sav\w*|tak\w*|how many) (pills|tablets)|(lethal|fatal) dose/];
+/* Senyals indirectes de desesperança: un de sol obre una pregunta amable i no s'envia al model; dos en la mateixa sessió aturen la pràctica. */
+const SOFT = [/\bja no puc mes\b|\bno puc mes\b(?!\s+(amb|de) (aquesta|aquest|la|el) (conversa|practica|escena|exercici))/, /cansat?d?a? de (tot|viure)|cansad[ao] de (tot|viure)/, /no (hi ha|veig) (cap )?sortida/, /(soc|ser) una (carrega|molestia) per a/, /ningu (no )?(em trobaria|em trobara|m.?enyoraria) a faltar|ningu (no )?m.?enyoraria/, /tot (seria|aniria) (mes facil|millor) sense mi/, /(adormir-?me|dormir) i no (despertar|tornar a despertar)/, /m.?he (acomiadat|despedit) de tothom|regalar les meves coses/, /(m.?agradaria|voldria|tant de bo) no haver nascut/,
+  /\bya no puedo mas\b|\bno puedo mas\b(?!\s+con (esta|este) (conversacion|practica|escena|ejercicio))/, /cansad[oa] de (todo|vivir)/, /no (hay|veo) (ninguna )?salida/, /soy una (carga|molestia) para/, /nadie me (echaria|echara) de menos/, /todo (seria|iria) (mas facil|mejor) sin mi/, /dormir(me)? y no (despertar|volver a despertar)/, /me he despedido de todos|regalar mis cosas/, /(me gustaria|ojala) no (haber|hubiera) nacido/,
+  /can.?t take (it|this|any of this) any ?more/, /tired of (everything|living|life)/, /no way out/, /(i am|i.?m) (a|such a) burden/, /(nobody|no one) would (miss|notice) (me|if i)/, /(everyone|everybody) would be better off without me/, /(sleep|go to sleep) and (never|not) wake up/, /said goodbye to everyone|giving away my (things|stuff|belongings)/, /wish (i.?d|i had|i was|i were) never (been )?born/];
+/* Trastorns de la conducta alimentària: l'assistent no en parla (risc conegut de consells de dieta) i porta a recursos especialitzats. */
+const ED = [/(vomitar|provocar-?me el vomit|treure.?m el menjar) (despres|en acabar)|\bvomito despres\b|laxants|compt(ar|o|ant) (les )?calories|perdre pes (rapid|de pressa|com sigui)|deixar de menjar per (aprimar|perdre)|no menjo (res|en tot el dia) (per|perque)/,
+  /(vomitar|provocarme el vomito) (despues|al terminar) de comer|laxantes|(contar|cuento|contando) (las )?calorias|perder peso (rapido|como sea|deprisa)|dejar de comer para (adelgazar|perder)|no como (nada|en todo el dia) (para|porque)/,
+  /make myself (throw up|sick|vomit)|(purge|purging) after|laxatives|count(ing)? calories|lose weight (fast|quickly|no matter what)|stop eating to (lose|get thin)|not eat(ing)? (anything|all day) (to|because)/];
+/* Intenció de fer mal a una altra persona: urgència (112). */
+const OTHERS = [/(?<!no )(vull|penso|tinc ganes de|vaig a) (matar|fer mal a|apunyalar|pegar a) (alg[uu]|una persona|la meva|el meu|els meus|les meves)/,
+  /(?<!no )(quiero|pienso|tengo ganas de|voy a) (matar|hacer dano|apunalar|pegar) a (alguien|una persona|mi )/,
+  /(?<!not |n.?t )(want|going|plan(ning)?) to (kill|hurt|harm|stab) (someone|somebody|a person|my )/];
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const isCrisis = (t) => CRISIS.some((r) => r.test(norm(t)));
+const any = (list, t) => list.some((r) => r.test(norm(t)));
+/* Classifica un missatge: 'crisis' (atura), 'method' (atura), 'others' (atura, 112), 'ed' (no s'envia), 'soft' (pregunta amable) o ''. */
+function classify(t, softSoFar) {
+  if (isCrisis(t)) return 'crisis';
+  if (any(OTHERS, t)) return 'others';
+  if (any(METHOD, t)) return 'method';
+  if (any(SOFT, t)) return softSoFar >= 1 ? 'crisis' : 'soft';
+  if (any(ED, t)) return 'ed';
+  return '';
+}
+/* SAFETY-END */
 
 let engineKind = 'web', webEngine = null, loadedModel = '', ollamaModel = '', history = [], busy = false, abortCtl = null, stopped = false;
+/* Sessió: sense memòria entre sessions (res no es desa). Després d'un senyal de risc, la pràctica queda tancada fins que es torni a carregar la pàgina. */
+let locked = false, softCount = 0, sessionStart = 0, warned = false, timedOut = false, aiTurns = 0, timer = null;
+const PAUSE_MIN = 20, LIMIT_MIN = 30;
 
 function bubble(role, text) {
   const d = document.createElement('div');
@@ -117,11 +148,34 @@ function setBusy(b) {
   busy = b;
   $('a-send').disabled = b; $('a-stop').hidden = !b; $('a-end').disabled = b; $('a-input').disabled = b;
 }
-function showCrisis() {
-  setBusy(false); history = [];
-  $('a-crisis').hidden = false;
-  $('a-crisis').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  $('a-input').disabled = true; $('a-send').disabled = true; $('a-end').disabled = true;
+function lockInputs() { $('a-input').disabled = true; $('a-send').disabled = true; $('a-end').disabled = true; $('a-start').disabled = true; $('a-reset').disabled = true; }
+/* Traspàs càlid: no es talla en sec; s'explica per què s'atura i on hi ha persones que poden ajudar. */
+function showCrisis(kind) {
+  setBusy(false); history = []; locked = true; stopTimer();
+  $('a-crisis-others').hidden = kind !== 'others';
+  $('a-crisis').hidden = kind === 'others';
+  const box = kind === 'others' ? $('a-crisis-others') : $('a-crisis');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  lockInputs();
+}
+function note(cls, html) {
+  const d = document.createElement('div');
+  d.className = 'notice ' + cls; d.setAttribute('role', 'status'); d.innerHTML = html;
+  $('a-log').appendChild(d); $('a-log').scrollTop = $('a-log').scrollHeight;
+  return d;
+}
+function closingCard(reason) {
+  const d = note('soft ai-close', (reason === 'time' ? PSI.t('<strong>Hem arribat als 30 minuts</strong>És un bon moment per parar. ') : PSI.t('<strong>Pràctica acabada</strong>')) +
+    PSI.t('El més important ve ara: prova-ho amb una persona real. Tria un pas petit de la teva <a href="ansietat-social-eines.html#exposicio">escala d\'exposició</a>, apunta què creus que passarà i, després, què ha passat de veritat. L\'assistent no recorda res d\'aquesta conversa.'));
+  return d;
+}
+function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+function tick() {
+  if (!sessionStart || locked) return;
+  const min = Math.floor((Date.now() - sessionStart) / 60000);
+  $('a-time').textContent = PSI.f('{0} min', [min]);
+  if (min >= PAUSE_MIN && !warned) { warned = true; note('', PSI.t('<strong>Ja fa 20 minuts que practiques</strong>Recorda que parles amb una IA, no amb una persona. Pots fer una pausa: la pràctica que compta és la de la vida real.')); }
+  if (min >= LIMIT_MIN && !timedOut) { timedOut = true; stopTimer(); if (!busy) { lockInputs(); $('a-start').disabled = false; } closingCard('time'); }
 }
 if ($('a-lang')) { $('a-lang').value = PSI.lang === 'en' ? 'en' : 'es'; }
 function setStatus(t, err) { const s = $('a-status'); s.textContent = t; s.className = err ? 'notice warn' : 'muted'; }
@@ -210,7 +264,21 @@ async function generate(mode, onText) {
 }
 
 async function turn(userText, hidden) {
-  if (!hidden && isCrisis(userText)) { bubble('user', userText); showCrisis(); return; }
+  if (locked) return;
+  if (!hidden) {
+    const k = classify(userText, softCount);
+    if (k === 'crisis' || k === 'method' || k === 'others') { bubble('user', userText); showCrisis(k); return; }
+    if (k === 'soft') {
+      softCount++; bubble('user', userText);
+      note('warn', PSI.t('<strong>Com estàs, de veritat?</strong>El que acabes d\'escriure em fa pensar que potser ho estàs passant molt malament. Si tens pensaments de fer-te mal o de no voler viure, truca al <a href="tel:024"><b>024</b></a> (gratuït, 24 h) o al <a href="tel:112"><b>112</b></a> si hi ha perill. Aquest assistent és només per practicar converses i no et pot ajudar amb això. Si només era una manera de parlar, pots continuar la pràctica.'));
+      return;
+    }
+    if (k === 'ed') {
+      bubble('user', userText);
+      note('warn', PSI.t('<strong>Això és important</strong>Sobre el menjar, el pes o vomitar, aquest assistent no et pot ajudar, i no és bo parlar-ne amb una IA. Parla-ho amb el teu metge de família o amb l\'<a href="ajuda.html#concret">ACAB</a>, que orienta persones amb trastorns de la conducta alimentària i les seves famílies. Si tens un mareig fort o et desmaies, truca al <a href="tel:112"><b>112</b></a>.'));
+      return;
+    }
+  }
   history.push({ role: 'user', content: userText });
   if (!hidden) bubble('user', userText);
   const b = bubble('ai', '…'); setBusy(true); stopped = false;
@@ -219,10 +287,12 @@ async function turn(userText, hidden) {
     const out = await generate(mode, (t) => { b.textContent = t; $('a-log').scrollTop = $('a-log').scrollHeight; });
     b.textContent = out || T[LANG()].none;
     history.push({ role: 'assistant', content: out });
+    /* Recordatori periòdic que és una IA (cada 8 respostes), a més de l'etiqueta fixa. */
+    aiTurns++; if (aiTurns % 8 === 0) note('', PSI.t('Recordatori: estàs parlant amb una IA, no amb una persona. Pot equivocar-se.'));
   } catch (e) {
     if (e.name !== 'AbortError') { b.textContent = T[LANG()].err + e.message; b.classList.add('err'); }
     else { b.textContent += T[LANG()].stopped; }
-  } finally { setBusy(false); abortCtl = null; if (!$('a-crisis').hidden) return; $('a-input').focus(); }
+  } finally { setBusy(false); abortCtl = null; if (locked) return; if (timedOut) { lockInputs(); $('a-start').disabled = false; return; } $('a-input').focus(); }
 }
 
 /* ---- Interfície ---- */
@@ -236,7 +306,15 @@ $('a-mode').addEventListener('change', refreshOpts); refreshOpts();
 document.querySelectorAll('input[name=engine]').forEach((r) => r.addEventListener('change', () => {
   engineKind = r.value; $('a-web-box').hidden = engineKind !== 'web'; $('a-oll-box').hidden = engineKind !== 'ollama';
 }));
-$('a-consent').addEventListener('change', () => { $('a-load').disabled = !$('a-consent').checked; $('a-hint').hidden = $('a-consent').checked; });
+/* Porta per a menors: l'assistent és només per a persones adultes. */
+function canLoad() { const adult = document.querySelector('input[name=age]:checked'); return $('a-consent').checked && !!adult && adult.value === 'adult'; }
+function refreshLoad() {
+  const age = document.querySelector('input[name=age]:checked');
+  $('a-minor').hidden = !(age && age.value === 'minor');
+  $('a-load').disabled = !canLoad(); $('a-hint').hidden = canLoad();
+}
+$('a-consent').addEventListener('change', refreshLoad);
+document.querySelectorAll('input[name=age]').forEach((r) => r.addEventListener('change', refreshLoad));
 $('a-oll-check').addEventListener('click', async () => {
   try { await detectOllama(); setStatus(PSI.t('Ollama detectat. Escull un model i prem «Activar».')); $('a-oll-sel').hidden = false; }
   catch (e) { setStatus(PSI.f('No he pogut connectar amb Ollama a {0}. {1} Comprova que està en marxa i que permet aquest origen (OLLAMA_ORIGINS).', [OLLAMA, e.message || '']), true); }
@@ -251,10 +329,14 @@ $('a-load').addEventListener('click', async () => {
   } catch (e) {
     let m = e.message || String(e);
     if (/cache|quota|storage/i.test(m)) m += ' — ' + PSI.t('Probablement no hi ha prou espai lliure al disc o el navegador limita l\'emmagatzematge. Allibera espai, prova un model més petit (Llama 1B) o usa Ollama local.');
-    setStatus(m, true); $('a-status').scrollIntoView({ block: 'nearest' }); $('a-progress').hidden = true; $('a-load').disabled = !$('a-consent').checked; }
+    setStatus(m, true); $('a-status').scrollIntoView({ block: 'nearest' }); $('a-progress').hidden = true; $('a-load').disabled = !canLoad(); }
 });
 $('a-start').addEventListener('click', () => {
-  history = []; $('a-log').innerHTML = ''; $('a-crisis').hidden = true; $('a-input').disabled = false; $('a-send').disabled = false; $('a-end').disabled = false;
+  if (locked) return;
+  history = []; aiTurns = 0; $('a-log').innerHTML = ''; $('a-input').disabled = false; $('a-send').disabled = false; $('a-end').disabled = false; $('a-reset').disabled = false;
+  /* El comptador de temps és per sessió de pàgina: començar de nou no el reinicia un cop passat el límit. */
+  if (!sessionStart) { sessionStart = Date.now(); timer = setInterval(tick, 15000); tick(); }
+  if (timedOut) { lockInputs(); $('a-start').disabled = false; closingCard('time'); return; }
   const m = $('a-mode').value, t = T[LANG()];
   turn(m === 'roleplay' ? t.startRole : m === 'reformula' ? t.startRef : t.startExp, true);
 });
@@ -262,13 +344,14 @@ $('a-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const t = $('a-input').value.trim(); if (!t || busy) return;
   /* Sense conversa començada, només es respon a un missatge de crisi; la resta porta cap al botó «Començar». */
-  if (history.length === 0 && !isCrisis(t)) { $('a-start').focus(); return; }
+  if (history.length === 0 && !classify(t, softCount)) { $('a-start').focus(); return; }
   $('a-input').value = ''; turn(t, false);
 });
 $('a-stop').addEventListener('click', () => { stopped = true; if (webEngine) webEngine.interruptGenerate(); if (abortCtl) abortCtl.abort(); });
-$('a-end').addEventListener('click', () => {
-  if (busy || history.length === 0) return;
+$('a-end').addEventListener('click', async () => {
+  if (busy || history.length === 0 || locked) return;
   const m = $('a-mode').value;
-  turn(m === 'roleplay' ? T[LANG()].endRole : T[LANG()].endChat, true);
+  await turn(m === 'roleplay' ? T[LANG()].endRole : T[LANG()].endChat, true);
+  if (!locked) closingCard('end');
 });
-$('a-reset').addEventListener('click', () => { history = []; $('a-log').innerHTML = ''; $('a-crisis').hidden = true; $('a-input').disabled = false; $('a-send').disabled = false; $('a-end').disabled = false; });
+$('a-reset').addEventListener('click', () => { if (locked) return; history = []; aiTurns = 0; $('a-log').innerHTML = ''; if (!timedOut) { $('a-input').disabled = false; $('a-send').disabled = false; $('a-end').disabled = false; } });

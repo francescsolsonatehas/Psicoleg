@@ -67,7 +67,7 @@ eb39b9	<a#0>Trobar ajuda</a><a#1>Eines d'autoajuda</a>
 f13117	<a#0>NICE: Generalised anxiety disorder and panic disorder in adults (CG113)</a> <span#1>(en anglès)</span>
 5ac58d	<a#0>OMS: Anxiety disorders</a> <span#1>(en anglès)</span>
 23aa58	Classificacions de referència: CIE-11 i DSM-5-TR.
-6581f1	<strong>Revisió professional:</strong> pendent. Contingut actualitzat el desembre de 2026. <a#0>Qui ho revisa i fonts</a>.
+d7456b	<strong>Revisió professional:</strong> pendent. Contingut actualitzat el desembre de 2026. Propera revisió prevista: desembre de 2027. <a#0>Qui ho revisa i fonts</a> · <a#1>Has trobat un error?</a>
 dee875	Informació i eines per cuidar la salut mental. Contingut informatiu: no substitueix l'atenció d'un professional sanitari.
 2aebd8	Seccions
 088e69	<a#0>Calma't ara</a>
@@ -268,6 +268,7 @@ a69207	Afartaments seguits de culpa i conductes compensatòries
 e6db5c	Evitar menjar en públic, ritualitzar els àpats
 24ca48	Aïllament, canvis d'humor, cansament
 a69f1d	<b>Mite:</b> Només afecten noies adolescents.<br><b#0>Realitat:</b> Poden afectar persones de qualsevol edat i gènere.
+b7f266	<b>Mite:</b> Es nota a simple vista: qui té un TCA està molt prim/a.<br><b#0>Realitat:</b> La gran majoria de persones amb un TCA tenen un pes dins del que es considera «normal». Tots els TCA són greus, i la recuperació completa és possible.
 aa2c5a	<b>Mite:</b> És una moda o una qüestió de vanitat.<br><b#0>Realitat:</b> Són trastorns greus amb risc per a la salut física i mental.
 34f1c1	Com més aviat es demana ajuda, millor el pronòstic. Consulta si hi ha pèrdua de pes important, mareigs, pèrdua de la menstruació o conductes compensatòries.
 e4cd6e	Requereix un abordatge multidisciplinari: metge, psicòleg, psiquiatre i nutricionista. En adolescents, la família és part clau del tractament.
@@ -279,6 +280,7 @@ ea3c6a	<a#0>NICE: Eating disorders: recognition and treatment (NG69)</a> <span#1
 a0ac14	<a#0>NIMH: Eating Disorders</a> <span#1>(en anglès)</span>
 063874	<a#0>MedlinePlus: Trastornos de la alimentación</a> <span#1>(en castellà)</span>
 1a23a6	<a#0>ACAB: Associació contra l'Anorèxia i la Bulímia</a> <span#1>(en català)</span>
+967126	<a#0>Beat: Media guidelines for reporting on eating disorders</a> <span#1>(en anglès)</span>
 510aa5	Esquizofrènia i psicosi – símptomes i ajuda | Psicòleg
 e2d6a8	Alteracions en la percepció de la realitat: al·lucinacions, deliris i pensament desorganitzat.
 ca7826	<span#0>Psicosis</span>
@@ -433,15 +435,17 @@ a53b0f	Pensaments suïcides i autolesions: com demanar ajuda | Psicòleg
 7d3530	Si ara estàs pensant a fer-te mal, no estàs sol/a: demana ajuda ara.
 f80df7	<span#0>Risc i crisi</span>
 a83480	🤝 Autolesions i pensaments suïcides
+88a0a3	Aquesta pàgina parla de suïcidi i d'autolesions, sense descriure mètodes. Si et remou, pots fer una pausa o anar a <a#0>Calma't ara</a>.
 ff880e	<strong>Prepara un pla de seguretat</strong>Escriu, en un moment de calma, què et pot ajudar si arriba una crisi i a qui pots trucar. <a#0>Fes el teu pla de seguretat →</a>
-4cf829	Els pensaments suïcides i les autolesions són formes de dolor emocional molt intens. Són més freqüents del que es creu i es poden tractar. Pots sentir-te millor, encara que ara no ho sembli.
+202211	Els pensaments suïcides i les autolesions són formes de dolor emocional molt intens. Són més freqüents del que es creu i es poden tractar, i el suïcidi es pot prevenir. Pots sentir-te millor, encara que ara no ho sembli.
 2a0e44	<strong>Font principal:</strong> <a#0>OMS: Suicide</a> (en anglès)
 3e5264	Sensació de no tenir sortida o de ser una càrrega
 c63bd4	Pensaments de mort o de voler desaparèixer
 70e005	Despedir-se, regalar pertinences, canvis bruscs de conducta
-6acd53	Autolesions com a forma de gestionar el dolor emocional
+e645e3	Autolesions, que són un senyal de patiment emocional greu
 51fb98	<b>Mite:</b> Parlar-ne dóna idees.<br><b#0>Realitat:</b> Preguntar directament i amb calma ajuda i no augmenta el risc.
 0186e2	<b>Mite:</b> Qui ho diu, no ho fa.<br><b#0>Realitat:</b> Tot comentari s'ha de prendre seriosament.
+5a0e63	<b>Mite:</b> Qui s'autolesiona només vol cridar l'atenció.<br><b#0>Realitat:</b> Les autolesions són un senyal de patiment emocional greu i sempre s'han de prendre seriosament.
 61fc98	Si ara mateix penses en fer-te mal o en acabar amb la teva vida, truca ara al 112 (emergències) o al 024 (línia de prevenció de la conducta suïcida, gratuïta i 24 h). Si pots, no et quedis sol/a.
 d1c709	Valoració professional urgent o preferent, pla de seguretat, psicoteràpia (TCC, DBT) i, si cal, tractament farmacològic. La recuperació és possible.
 dd44ed	Pregunta directament i amb calma: «Estàs pensant a fer-te mal?».
@@ -452,6 +456,7 @@ c0b0bd	No el deixis sol/a si hi ha risc immediat i truca al 112.
 218593	<a#0>NHS: Self-harm</a> <span#1>(en anglès)</span>
 16e903	<a#0>Ministerio de Sanidad: Línea 024 de atención a la conducta suicida</a> <span#1>(en castellà)</span>
 59cc50	<a#0>MedlinePlus: Suicidio</a> <span#1>(en castellà)</span>
+9dffed	<a#0>Samaritans: Media guidelines for reporting suicide (2026)</a> <span#1>(en anglès)</span>
 5cc1b0	Fòbies específiques – símptomes i ajuda | Psicòleg
 2b2914	Por intensa i desproporcionada a una cosa o situació concreta (animals, altures, sang, volar...).
 d1f7c8	🕷️ Fòbies específiques
@@ -785,9 +790,9 @@ c23fac	Prova de no usar «conductes de seguretat» (evitar la mirada, mirar el m
 cb86e9	Planificar experiment
 f71056	Els teus experiments
 701d38	Esborrar experiments
-1d06c2	🤖 Assistent amb IA (experimental)
-bf0f11	Practica converses socials i reformula pensaments amb un model que s'executa al teu dispositiu.
-521ee7	<a#0>Provar l'assistent</a>
+c12945	🤖 Practicar converses amb IA (experimental)
+a437c5	Per a adults: assaja converses socials i revisa pensaments amb un model que funciona al teu dispositiu. Parlaràs amb una IA, no amb una persona.
+c17aa8	<a#0>Provar-ho</a>
 dc0d1f	<strong>I si em costa massa?</strong>És normal. Fes passos més petits o parla-ho amb un psicòleg: la TCC amb exposició és el tractament amb més evidència per a l'ansietat social. <a#0>Llegeix la fitxa</a> · <a#1>Trobar ajuda</a>
 499be8	Eines de TCC: ànim, son, pànic i preocupacions | Psicòleg
 169ce1	Activació conductual, diari de son, registre de pànic, temps de preocupació i resolució de problemes. Eines de TCC que es guarden només al teu dispositiu.
@@ -1130,7 +1135,9 @@ c3f969	Escolta sense jutjar i sense minimitzar («no és per tant»).
 200bf2	ANAR
 270d85	Ajuda gratuïta i confidencial per a menors fins als 18 anys, 24 h.
 4defc2	Prevenció del suïcidi
-1afe54	Gratuït, 24 h, per a qualsevol edat.
+703d13	Gratuït, 24 h, per a qualsevol edat. Si no vols parlar, té <a#0>xat</a>.
+4126b4	Obro Feel
+eaafaa	Xat per WhatsApp per a joves de 14 a 29 anys, gratuït, confidencial i 24 h.
 49e084	Emergències
 f63228	Si hi ha perill immediat.
 0ae1f5	<strong>Això no et defineix</strong>Passar-ho malament no et fa dèbil ni menys important. I amb ajuda, la majoria de les persones milloren.
@@ -1178,13 +1185,13 @@ ca4d48	Durant quantes setmanes
 08f928	🗑️ Esborrar-ho tot
 77cdfe	Elimina de manera definitiva totes les dades de les eines d'aquest navegador. No es pot desfer.
 602be0	Esborrar totes les dades
-cbb0a7	Assistent de TCC amb IA per a l'ansietat social | Psicòleg
-20f7f2	Assistent experimental d'IA que s'executa al teu dispositiu per practicar converses socials i reformular pensaments amb TCC.
+ecba89	Practicar converses amb IA (ansietat social) | Psicòleg
+c206d6	Pràctica experimental amb un model d'IA que funciona al teu dispositiu: assajar converses socials, revisar pensaments i preparar experiments. Per a adults; no és una teràpia.
 8b8d57	<a#0>← Eines d'ansietat social</a>
-fe3db2	<span#0>Experimental · opcional</span>
-8e22b3	Assistent de TCC amb IA
-eac8d4	Practica converses socials, reformula pensaments i prepara experiments conductuals amb un model d'IA que s'executa al teu dispositiu.
-fa3b76	<strong>No és un terapeuta</strong>És una IA experimental i pot equivocar-se, sobretot en català. No diagnostica ni substitueix un professional. Si estàs en crisi, truca al <a#0>024</a> o al <a#1>112</a>.
+73a001	<span#0>Experimental · opcional · per a adults</span>
+49883b	Practicar converses amb IA
+d9dd5f	Per a l'ansietat social: assaja converses, revisa pensaments i prepara experiments amb un model d'intel·ligència artificial que funciona al teu dispositiu. És una pràctica, no una teràpia.
+df8ebe	<strong>Parlaràs amb una IA, no amb una persona</strong>És experimental i pot equivocar-se, sobretot en català. No és un terapeuta, no diagnostica ni substitueix un professional, i ningú no llegeix les converses. Si estàs en crisi, no la facis servir: truca al <a#0>024</a> o al <a#1>112</a>.
 67d6ac	1. Activa l'assistent
 74cac3	No es descarrega res fins que ho demanis. Les converses <strong>no es desen ni s'envien enlloc</strong>: es queden a la pantalla i desapareixen en tancar la pàgina.
 b50444	On vols que s'executi?
@@ -1204,9 +1211,13 @@ b8776f	En activar-lo es baixarà la llibreria de <strong>jsDelivr</strong> i el 
 6db999	Detectar Ollama
 e2d2d4	Model d'Ollama
 8bd948	La web només parlarà amb el teu Ollama a <code>localhost</code>; res no surt del teu ordinador. Alguns navegadors (p. ex. Safari) bloquegen aquesta connexió des d'una web https.
-bec120	<span>Entenc que és una IA experimental, no un terapeuta, i que pot dir coses incorrectes. Accepto la descàrrega descrita.</span>
+e7ec59	Quina edat tens?
+c7e545	<span>18 anys o més</span>
+566ada	<span>Menys de 18 anys</span>
+ec53c5	<strong>Aquesta pràctica és per a persones adultes</strong>Aquest model d'IA no s'ha provat amb adolescents, i l'<a#0>American Psychological Association</a> demana protegir especialment els menors d'aquestes eines. Tens altres opcions pensades per a tu: les eines d'<a#1>ansietat social</a> (sense IA), la pàgina <a#2>Per a joves</a> i, si vols parlar amb algú, la Fundació ANAR (<a#3>900 20 20 10</a>) o el xat <a#4>Obro Feel</a>.
+dcf390	<span>Entenc que parlaré amb una IA experimental, no amb un terapeuta ni amb una persona, i que pot dir coses incorrectes. Accepto la descàrrega descrita.</span>
 155c04	Activar l'assistent
-9d3c55	Marca la casella d'abans per poder activar l'assistent.
+8087a8	Respon la pregunta de l'edat i marca la casella d'abans per poder activar l'assistent.
 953642	2. Tria què vols fer
 a7b93d	Mode
 ee79ad	Practicar una conversa social
@@ -1224,20 +1235,31 @@ ec30c2	Dificultat
 d0b649	Mitjana
 36dc8f	Difícil
 438f7e	Netejar
+963907	<span><span#0>🤖</span> <strong>Estàs parlant amb una IA, no amb una persona.</strong></span><span>No recorda res entre sessions i no desa la conversa.</span><span>Temps: <span#1>0 min</span> (màxim 30)</span>
 b70a33	Conversa
-752890	<strong>Gràcies per dir-ho. Importa com et sents.</strong>Aquesta eina no et pot ajudar en això, però hi ha persones que sí: truca ara al <a#0><b>024</b></a> (gratuït, 24 h) o al <a#1><b>112</b></a> si hi ha perill immediat. Si pots, no et quedis sol/a. <a#2>Més recursos</a>
+a79884	<strong>Gràcies per dir-ho. Importa com et sents.</strong>Aquí aturem la pràctica, perquè una IA no és el lloc adequat per a això, però hi ha persones que t'escoltaran ara mateix: truca al <a#0><b>024</b></a> (gratuït, 24 h; també té <a#1>xat</a>) o al <a#2><b>112</b></a> si hi ha perill immediat. A Catalunya, el <a#3><b>061</b></a> també té un equip especialitzat. Si pots, no et quedis sol/a i digues-ho a algú de confiança. Si tens un <a#4>pla de seguretat</a>, segueix-lo. <a#5>Més recursos</a>
+fc52c1	<strong>Això és important</strong>Si hi ha perill que algú prengui mal, truca ara al <a#0><b>112</b></a>. Si et costa controlar la ràbia o tens por de fer mal a algú, parla-ho amb el teu metge de família o truca al <a#1><b>061</b></a>. Aquí aturem la pràctica: una IA no et pot ajudar amb això.
 7fd9ff	El teu missatge
 70f396	Escriu aquí...
 a91a95	Enviar
 df4ad8	Aturar
 7e6749	Acabar i demanar feedback
-e9e38e	<strong>Millor amb un professional</strong>Aquest assistent és un complement per practicar. La TCC funciona millor acompanyada d'un psicòleg. <a#0>Trobar ajuda</a>
+564f5d	<strong>Millor amb un professional</strong>Aquest assistent és un complement per practicar. La TCC funciona millor acompanyada d'un psicòleg, i les habilitats socials s'acaben practicant amb persones reals. <a#0>Trobar ajuda</a>
+ccee14	Com respon l'assistent si detecta que estàs en perill
+d8c650	Abans d'enviar cada missatge al model d'IA, el web el revisa amb unes regles fixes, que no depenen de la IA. Això és el que fa:
+8d1e29	<strong>Si parles de fer-te mal, de suïcidi o de no voler viure,</strong> o preguntes per mètodes o llocs, el missatge no arriba a la IA. La pràctica s'atura, et mostra el 024, el 112 i el 061, i no es pot reprendre fins que tornis a carregar la pàgina.
+c2c9db	<strong>Si escrius alguna frase de desesperança</strong> (per exemple, «no puc més» o «sóc una càrrega»), et pregunta com estàs i et dona els telèfons. Si n'hi ha una segona, la pràctica s'atura com en el cas anterior.
+f1aa44	<strong>Si parles de fer mal a una altra persona,</strong> s'atura i et remet al 112.
+ada93c	<strong>Si parles de vomitar, de comptar calories o de deixar de menjar per aprimar-te,</strong> no ho envia a la IA i et remet al metge i a l'ACAB.
+fa9f5f	Cada sessió dura com a màxim 30 minuts. Als 20 minuts et recorda que parles amb una IA, i també t'ho recorda de tant en tant durant la conversa.
+6902b6	L'assistent no guarda res: ni nosaltres ni ningú no llegeix les converses. Per això no pot avisar ningú si estàs en perill. Si ho estàs, truca tu al 112.
+ab2696	Aquestes regles poden no detectar-ho tot, sobretot si les coses es diuen de manera indirecta. Per això aquest assistent no és un lloc per parlar d'una crisi. Ens basem en les recomanacions de l'<a#0>American Psychological Association (2025)</a>, en anglès, i en el que exigeix el <a#1>Reglament europeu d'intel·ligència artificial</a> (article 50) sobre informar que es parla amb una IA.
 8f580f	Cribratges PHQ-9, GAD-7 i CBI (burnout) en català | Psicòleg
 3a12f4	Qüestionaris orientatius sobre símptomes de depressió, ansietat i burnout, amb recomanacions i derivació a professionals.
 5a334c	<span#0>Orientatiu</span>
 ce757a	Cribratges: PHQ-9, GAD-7 i burnout (CBI)
 c14d69	Qüestionaris breus sobre símptomes de depressió i d'ansietat (les últimes dues setmanes) i sobre l'esgotament o burnout.
-f4517e	<strong>No és un diagnòstic</strong>Els resultats no substitueixen una valoració clínica. Les respostes no s'envien enlloc: es calculen al teu dispositiu.
+9139c8	<strong>No és un diagnòstic</strong>Els resultats no substitueixen una valoració clínica. Les respostes no s'envien enlloc: es calculen al teu dispositiu. Per això ningú no les veurà ni en farà cap seguiment: si et preocupa el resultat, parla-ho amb el teu metge o <a#0>truca a una línia d'ajuda</a>.
 e98f8a	Escull el qüestionari
 c284f4	PHQ-9 · Ànim
 5dd0bf	GAD-7 · Ansietat
@@ -1245,7 +1267,8 @@ c284f4	PHQ-9 · Ànim
 bc4d53	<span>Treballo amb persones (clients, usuaris, pacients, alumnes…) la major part del meu temps de feina. Si ho marques, hi ha una tercera part.</span>
 3bb1c4	Veure resultat
 02a8df	Esborrar respostes
-57dc73	Els ítems són una adaptació al català de les escales PHQ-9 i GAD-7 (Pfizer Inc., d'ús lliure). Han de ser interpretats per un professional.
+c15587	El PHQ-9 i el GAD-7 els van crear Robert L. Spitzer, Janet B. W. Williams, Kurt Kroenke i col·laboradors, amb una beca de Pfizer Inc. Els autors permeten reproduir-los, traduir-los i difondre'ls sense demanar permís. <strong>La versió catalana és una traducció feta per aquest web i no està validada</strong>: no hem trobat cap validació catalana publicada d'aquests dos qüestionaris. Fes servir el resultat només com a orientació; l'ha d'interpretar un professional.
+39a0ac	PHQ-9: Kroenke K, Spitzer RL, Williams JBW. <em>J Gen Intern Med</em>. 2001;16(9):606-613. GAD-7: Spitzer RL, Kroenke K, Williams JBW, Löwe B. <em>Arch Intern Med</em>. 2006;166(10):1092-1097 (<a#0>article</a>, en anglès). Punt de tall de 8 al PHQ-9 a l'atenció primària espanyola: Gómez-Gómez I et al. <em>Psychol Med</em>. 2023;53(12):5625-5635 (<a#1>article</a>, en anglès).
 6e28a8	El CBI (Copenhagen Burnout Inventory) és un qüestionari de domini públic: Kristensen TS, Borritz M, Villadsen E, Christensen KB. <em>Work &amp; Stress</em>. 2005;19(3):192-207 (<a#0>document dels autors</a>, en anglès). La versió en castellà és la validada per Molinero Ruiz E, Basart Gómez-Quintero H, Moncada Lluis S. <em>Rev Esp Salud Pública</em>. 2013;87(2):165-179 (<a#1>article</a>, en castellà). Les puntuacions es calculen com ho fan els autors: de 0 a 100, amb la mitjana dels ítems de cada part.
 4166e4	Trobar ajuda: telèfons i serveis de salut mental | Psicòleg
 a3c947	Telèfons d'emergència i recursos de salut mental a Catalunya: 112, 024, CAP, CSMA i associacions.
@@ -1258,6 +1281,8 @@ bd8472	Si hi ha risc per a la vida o la integritat de qualsevol persona, no espe
 5c1d09	Risc immediat per a la vida o la integritat.
 3096b4	Línia de prevenció de la conducta suïcida
 de44b0	Gratuïta, confidencial i oberta 24 h tots els dies. Per a qui pensa a fer-se mal i per a familiars.
+666210	Si no pots o no vols parlar, el 024 també té <a#0>xat</a> i atenció en <a#1>llengua de signes per videotrucada</a>.
+0133f6	A Catalunya, si truques al <a#0>061</a> perquè tens pensaments de suïcidi o et preocupa algú, et passen amb un equip especialitzat d'infermeria, psicologia i psiquiatria (<a#1>«061. Una veu contra el suïcidi»</a>).
 303849	Quan estiguis més tranquil/l·la, prepara el teu <a#0>pla de seguretat</a>: què fer i a qui trucar si torna a passar.
 80d32b	Vull parlar amb algú
 6d20f4	Per a un moment difícil, encara que no sigui una emergència.
@@ -1270,13 +1295,17 @@ fab684	Prevenció del suïcidi de Barcelona
 5fb2b0	Samaritans (en anglès)
 3a7582	Suport emocional gratuït per a persones que parlen anglès.
 e3e534	Salut Respon (Catalunya)
-7df180	Atenció sanitària telefònica 24 h; orienta cap als serveis de salut.
+436b81	Atenció sanitària telefònica 24 h, amb professionals de psiquiatria, psicologia i infermeria de salut mental. Orienta cap als serveis de salut.
 a93818	Joves i famílies
 44d786	Serveis pensats per a menors, adolescents i joves, i per a les seves famílies.
 4ce439	ANAR – infants i adolescents
 97fe22	Ajuda confidencial i gratuïta per a menors fins als 18 anys, 24 h. Familiars i centres escolars: 600 50 51 52.
 b8154c	Infància Respon (Catalunya)
 9d2e45	Telèfon de la Generalitat, gratuït i 24 h tots els dies, per a infants i adolescents que pateixen maltractament o violència, també assetjament. Hi pot trucar qualsevol persona que en sàpiga o en sospiti un cas.
+71d140	Obro Feel (Catalunya)
+5344c6	Xat de suport emocional per WhatsApp per a joves de 14 a 29 anys, 24 h, gratuït i confidencial. L'atén voluntariat format de la Fundació Ajuda i Esperança.
+3d6b66	EstarB (Barcelona)
+5e9a63	Suport psicològic i emocional gratuït i confidencial per a joves de 12 a 25 anys, amb punts d'atenció a tots els districtes, amb cita o sense. També atén famílies amb fills i filles de 12 a 20 anys. Telèfon: <a#0>932 563 560</a>.
 fffcdf	Xat Joves de Barcelona
 aa3db5	Xat de suport emocional per WhatsApp, gratuït i confidencial, 24 h, per a joves de 14 a 25 anys. Servei de l'Ajuntament de Barcelona.
 57d306	FAD Joventut
@@ -1293,13 +1322,14 @@ a866d2	Associació contra l'Anorèxia i la Bulímia: orientació per a persones 
 4bc256	<strong>CSMA / CSMIJ:</strong> Centres de Salut Mental d'Adults i d'Infants i Juvenil. S'hi accedeix normalment per derivació.
 d4d268	<strong>CAS:</strong> Centres d'Atenció i Seguiment a les drogodependències.
 ce06f4	<strong>Urgències hospitalàries:</strong> si hi ha risc greu i immediat.
+edb4fa	<strong>Grups de benestar emocional i prescripció social.</strong> Pregunta al teu CAP quins grups ofereix: molts tenen referents de benestar emocional comunitari que fan grups sobre ansietat, son, dol o cura de persones cuidadores (<a#0>ICS</a>). El metge o la infermera també et poden proposar activitats del barri que t'ajudin a sentir-te millor: és el que s'anomena <a#1>prescripció social</a>.
 c6c27d	Atenció privada i associacions
 770c65	<a#0>Com triar un psicòleg i què passa a la primera visita →</a>
 2247dc	<a#0>Col·legi Oficial de Psicologia de Catalunya</a>: pots comprovar que un psicòleg està col·legiat.
 a84fa2	<a#0>Salut Mental Catalunya</a>: federació d'associacions de persones amb problemes de salut mental i famílies.
 50b699	<a#0>Canal Salut</a>: portal oficial de la Generalitat.
 a49e0e	<strong>Fora de Catalunya</strong>A la resta d'Espanya, el 024 és gratuït i funciona a tot l'Estat. Fora d'Espanya, consulta el servei d'emergències local.
-8082d2	Els telèfons i serveis poden canviar. Comprova'ls en les webs oficials abans de dependre d'un número.
+fcb20f	Telèfons i serveis comprovats a les seves webs oficials el desembre de 2026. Poden canviar: comprova'ls abans de dependre d'un número.
 00bb97	Com triar un psicòleg i què passa a la primera visita | Psicòleg
 b5c694	Com trobar un psicòleg a la sanitat pública o privada, com comprovar que és de confiança, què preguntar i què passa a la primera visita.
 4bb346	<a#0>← Trobar ajuda</a>
@@ -1889,6 +1919,7 @@ b9f6c9	Imatges o records que tornen sense voler, sobretot si vas trobar la perso
 b3035c	Les imatges o els records et desperten a la nit o t'envaeixen durant el dia.
 747be6	No pots fer la feina, estudiar o cuidar-te, o beus més per aguantar.
 34514e	Tu també penses en morir o en fer-te mal. Pot passar després d'un suïcidi, i té ajuda.
+ab9daa	Aquesta pàgina parla de la mort per suïcidi d'una persona estimada, sense descriure mètodes. Si et remou, pots fer una pausa o anar a <a#0>Calma't ara</a>.
 50b746	<strong>Si tu també penses en el suïcidi</strong>Truca al <a#0>024</a>: és gratuït, funciona 24 h i també atén familiars i persones properes. Si hi ha perill ara, truca al <a#1>112</a>.
 11b2e6	<strong>Línia 024:</strong> per a qualsevol persona amb pensaments de suïcidi, i també per als seus familiars i persones properes. Gratuïta, 24 h.
 50a406	<strong>Després del Suïcidi – Associació de Supervivents (DSAS):</strong> entitat feta per supervivents, amb grups de suport conduïts per persones que ja han fet aquest dol. Informació a <a#0>dsas.org</a>.
@@ -1940,7 +1971,8 @@ ecd104	Angoixa, tristesa, mal de cap o d'estómac, i dormir malament.
 09ecdd	Truca al 900 900 120 o al 016 per informar-te, encara que no sàpigues què vols fer. Són gratuïts i confidencials.
 e939bd	Guarda en un lloc segur, o amb algú de confiança, els documents importants, una mica de diners, unes claus i els telèfons que necessitis.
 23b961	Si ho pots fer sense risc, guarda'n proves: missatges, fotos de les lesions, informes mèdics i dates.
-1211dd	Protegeix el mòbil: canvia les contrasenyes, revisa quines aplicacions comparteixen la teva ubicació i esborra les trucades i les pàgines que no vulguis que es vegin.
+14a00e	Protegeix el mòbil si ho pots fer sense risc: canvia les contrasenyes, revisa quines aplicacions comparteixen la teva ubicació i esborra les trucades i les pàgines que no vulguis que es vegin. Tingues en compte que l'agressor podria notar els canvis i que, en canviar coses, també es poden perdre proves.
+1e1122	Esborrar l'historial ajuda, però si creus que algú et vigila el mòbil o els comptes, és més segur buscar informació des d'un altre dispositiu, com un ordinador de la biblioteca o el mòbil d'una persona de confiança.
 0e8b1b	Si algú pot veure la pantalla, fes servir el botó «Sortida ràpida» d'aquesta pàgina, o prem Esc dues vegades.
 ddce16	Tens por de la teva parella o exparella, o de com reaccionarà.
 3ae7f9	Et controla el mòbil, els diners, la roba o amb qui et veus.
@@ -1956,6 +1988,7 @@ ef7174	<strong>SIAD i SIE:</strong> els serveis d'informació i atenció a les d
 ff83c2	<a#0>Interior: Serveis i recursos d'atenció en violència masclista</a> <span#1>(en català)</span>
 30fc4f	<a#0>Departament d'Igualtat i Feminisme: Davant les violències masclistes, actuem</a> <span#1>(en català)</span>
 33735c	<a#0>OMS: Violence against women (fitxa informativa)</a> <span#1>(en anglès)</span>
+230946	<a#0>NNEDV Safety Net: Herramientas para una navegación más segura</a> <span#1>(en castellà)</span>
 679758	Persones LGBTI+: salut mental, discriminació i suport | Psicòleg
 6040ac	Ser lesbiana, gai, bisexual, trans, intersexual o no binari no és un trastorn. Com afecten el rebuig i la discriminació, què ajuda i on trobar suport.
 53cdb9	🌈 Ser LGBTI+ i cuidar la salut mental
@@ -2371,9 +2404,27 @@ aa61be	Revisió professional
 0fd0af	Els textos s'han redactat amb l'ajuda d'una eina d'intel·ligència artificial, a partir de les fonts públiques que s'indiquen més avall. Són una síntesi divulgativa: no contenen recerca original ni experiència clínica.
 c3c646	Les versions en castellà i en anglès són traduccions fetes amb la mateixa eina, sense revisió d'un traductor ni d'un professional.
 53cf81	Cada fitxa de trastorn llista al final les fonts concretes que s'han consultat, amb enllaç, i en destaca la principal sota «Què és». Són fonts oficials o d'organismes de referència (OMS, Canal Salut, NHS, NICE, NIMH, MedlinePlus i altres). La fitxa és una síntesi: pot contenir errors o quedar desactualitzada, i cal contrastar-la amb aquestes fonts.
-8d5b90	Els qüestionaris PHQ-9 i GAD-7 són adaptacions de les escales originals, d'ús lliure, i no són versions validades oficialment en cap de les tres llengües.
+71ad19	Els qüestionaris PHQ-9 i GAD-7 són d'ús lliure. La versió en anglès fa servir el text original dels autors. Les versions en català i en castellà són traduccions fetes per aquest web, no validades: no hem trobat cap validació catalana publicada, i les versions castellanes validades (per exemple, la del GAD-7 de García-Campayo i col·laboradors, 2010) tenen una redacció que pot ser diferent.
 48c3e2	El qüestionari de burnout CBI és de domini públic. La versió en castellà és la validada a Espanya (2013). La versió en català és una traducció feta amb l'eina d'intel·ligència artificial a partir d'aquella, sense revisió ni validació. La versió en anglès és el text original publicat pels autors, validat amb mostres daneses.
 1551b2	Les eines d'autoajuda es basen en tècniques conegudes de la teràpia cognitivo-conductual. Són un suport, no un tractament.
+c0c23a	Política editorial
+c97f5f	<strong>Qui ho escriu.</strong> Els textos els redacten els editors del web. Fins que no els revisi un professional sanitari, cada pàgina ho diu al peu. Quan algú els revisi, hi constarà el nom, la col·legiació i la data.
+d463da	<strong>D'on surt la informació.</strong> Per ordre de preferència: guies de pràctica clínica (NICE, GuíaSalud, OMS), revisions sistemàtiques i metanàlisis, organismes públics de salut (Canal Salut, Ministerio de Sanidad, NHS, NIMH, MedlinePlus) i, per als recursos, les webs oficials de cada servei o entitat. No fem servir blogs, fòrums ni empreses com a font.
+826324	<strong>Ús d'intel·ligència artificial.</strong> Ens ajudem d'eines d'IA per redactar i traduir. Cada afirmació es contrasta amb les fonts citades abans de publicar-la, i les dades concretes (xifres, telèfons, criteris) es comproven a la font original.
+758b2f	<strong>Independència.</strong> El web no té publicitat ni patrocinadors, no rep diners de cap empresa i ara mateix no ofereix cap servei de pagament. Si algun dia n'ofereix, ho direm clarament aquí, i les pàgines de crisi no en faran mai publicitat.
+2a2ac7	<strong>Revisió periòdica.</strong> Revisem el contingut com a mínim un cop l'any, i els telèfons i serveis cada sis mesos. Cada pàgina indica quan es va actualitzar i quan toca la propera revisió.
+38b5ab	<strong>Persones amb experiència pròpia.</strong> Encara no hem pogut fer revisar el web per persones que han viscut problemes de salut mental ni pels seus familiars. Ho volem fer, perquè és la millor manera de saber si s'entén i si ajuda.
+427eb4	<strong>Sense testimonis ni comentaris.</strong> No publiquem testimonis ni obrim comentaris, i no fem promeses de resultats.
+ba75c6	Com escrivim
+46a87e	Seguim les recomanacions sobre com parlar de salut mental i de suïcidi de l'OMS, de Samaritans, del Consell de la Informació de Catalunya, de Beat i de les guies d'estil contra l'estigma:
+1c0c1a	Parlem de la persona abans que del diagnòstic: «persona amb esquizofrènia», no «un esquizofrènic». Evitem paraules com «boig» o «psicòpata», i no associem els problemes de salut mental amb la violència.
+b60889	Respectem com es descriu cadascú. Per exemple, moltes persones autistes adultes prefereixen dir «persona autista».
+8ebe4c	Del suïcidi en diem «morir per suïcidi» o «treure's la vida», mai «cometre». No descrivim mètodes ni llocs, no el presentem com una solució ni l'atribuïm a una sola causa, i recordem sempre que es pot prevenir i on demanar ajuda.
+25bf70	Presentem les autolesions com el que són: un senyal de patiment emocional greu que cal prendre seriosament.
+40f3eb	Sobre els trastorns de la conducta alimentària, no donem xifres de pes, d'IMC ni de calories, ni fem servir imatges de cossos. La majoria de persones amb un TCA tenen un pes que es considera «normal», i la recuperació és possible.
+2fbcb1	Les pàgines més sensibles comencen amb un avís de contingut, i totes tenen a la vista el 112 i el 024.
+8539d0	Escrivim en un llenguatge planer i fem servir formes que inclouen tots els gèneres (per exemple, «sol/a»).
+f4f0aa	Fonts: <a#0>OMS: Preventing suicide: a resource for media professionals (2023)</a>, en anglès; <a#1>Samaritans: Media guidelines for reporting suicide (2026)</a>, en anglès; <a#2>Consell de la Informació de Catalunya: Com informar sobre el suïcidi? (2025)</a>; <a#3>Beat: Media guidelines for reporting on eating disorders</a>, en anglès; <a#4>Ministerio de Sanidad: Guía de estilo sobre salud mental</a>, en castellà; <a#5>Keating et al., Autism Research (2023)</a>, en anglès.
 db24c0	Fonts de referència
 4a5eb2	<a#0>Organització Mundial de la Salut – Salut mental</a>
 64d688	<a#0>Canal Salut (Generalitat de Catalunya)</a>
@@ -2385,7 +2436,8 @@ f188ee	Spitzer RL, Kroenke K, Williams JBW, Löwe B. A brief measure for assessi
 4dc64a	Kristensen TS, Borritz M, Villadsen E, Christensen KB. The Copenhagen Burnout Inventory: a new tool for the assessment of burnout. <em>Work &amp; Stress</em>. 2005;19(3):192-207.
 1c2a2a	Molinero Ruiz E, Basart Gómez-Quintero H, Moncada Lluis S. Fiabilidad y validez del Copenhagen Burnout Inventory para su uso en España. <em>Rev Esp Salud Pública</em>. 2013;87(2):165-179.
 e0a6da	Actualitzacions i errades
-14da07	Última actualització del contingut: desembre de 2026. Els telèfons i els serveis poden canviar: comprova'ls sempre en les webs oficials. Si detectes una errada o una informació que cal actualitzar, consulta les dades de contacte de l'<a#0>avís legal</a>.
+b2112a	Última actualització del contingut: desembre de 2026. Propera revisió prevista: desembre de 2027. Telèfons i serveis comprovats el desembre de 2026; poden canviar, així que comprova'ls sempre a les webs oficials.
+340d3e	Si trobes una errada, una informació desactualitzada o una frase que et sembla que fa mal, digues-nos-ho: escriu a l'adreça de contacte de l'<a#0>avís legal</a> o obre una incidència al <a#1>repositori públic del web</a> (cal un compte gratuït de GitHub). Indica a quina pàgina és i què passa. Corregim les errades tan aviat com podem i, si són importants, n'actualitzem la data.
 9e4d16	Què no fa aquest web
 f6da28	No diagnostica ni recomana medicació o tractaments.
 035c09	No substitueix la consulta amb un professional sanitari.
